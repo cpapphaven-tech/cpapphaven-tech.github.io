@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - PlayMixGames Data Protection</title>
-    <meta name="description" content="Learn how PlayMixGames collects, uses, and protects your data, including Firebase Analytics, Adsterra, Google AdSense, GDPR, CCPA/CPRA, GPC, and DPDP Act controls.">
+    <title>Privacy Policy - PlayMixGames</title>
+    <meta name="description" content="Learn how PlayMixGames handles privacy, cookies, analytics, third-party advertising partners, and your regional privacy controls.">
     <link rel="icon" type="image/png" href="img/192.png">
     <link rel="stylesheet" href="portal-style.css">
     <script src="./consentManager.js"></script>
@@ -109,21 +109,14 @@
         <h1>Privacy Policy</h1>
         <p class="privacy-meta">Last updated: December 22, 2026 &bull; Website: <strong>https://playmixgames.in/</strong></p>
 
-        <p>At <strong>PlayMixGames</strong> (<strong>playmixgames.in</strong>), protecting player privacy is a core priority. This Privacy Policy explains what information is collected when you visit or play games on our site, which third-party services we use, how long data is retained, and how you can control or withdraw your consent at any time.</p>
+        <p>At <strong>PlayMixGames</strong> (<strong>playmixgames.in</strong>), protecting player privacy is a core priority. This Privacy Policy explains what information may be processed when you visit or play games on our site, how cookies and similar technologies are used, how long data is retained, and how you can manage your privacy preferences at any time.</p>
 
         <div class="privacy-actions">
             <button type="button" class="privacy-btn" data-pmg-consent="preferences">Cookie Settings</button>
             <button type="button" class="privacy-btn" data-pmg-consent="choices">Your Privacy Choices</button>
         </div>
 
-        <h2>1. Who We Are &amp; Contact Information</h2>
-        <p>PlayMixGames is an independent free HTML5 browser gaming portal operated at <strong>playmixgames.in</strong>. For privacy questions, data requests, or to withdraw consent, contact us at:</p>
-        <ul>
-            <li><strong>Email:</strong> <a href="mailto:cpapphaven@gmail.com">cpapphaven@gmail.com</a></li>
-            <li><strong>Support Form:</strong> <a href="contact.html">playmixgames.in/contact.html</a></li>
-        </ul>
-
-        <h2>2. Cookies &amp; Storage Categories</h2>
+        <h2>1. Cookies &amp; Storage Categories</h2>
         <table class="privacy-table">
             <thead>
                 <tr>
@@ -135,63 +128,60 @@
             <tbody>
                 <tr>
                     <td><strong>Strictly Necessary</strong><br>(Always active)</td>
-                    <td>Run HTML5 games, save local high scores/game state, and store your privacy consent choice so the banner does not reappear on every visit.</td>
-                    <td><code>pmg_consent</code> (localStorage &amp; cookie, 12 months), <code>pmg_geo_cache</code> (sessionStorage), game progress keys.</td>
+                    <td>Run HTML5 games, save local high scores and game progress, and store your privacy choice so the banner does not reappear on every visit.</td>
+                    <td><code>pmg_consent</code> (localStorage &amp; cookie, 12 months), session region preference, local game progress keys.</td>
                 </tr>
                 <tr>
                     <td><strong>Analytics</strong><br>(Optional / Opt-in in EU, UK &amp; EEA)</td>
-                    <td>Measure site stability, gameplay performance, and fix bugs. Never required to play games.</td>
-                    <td>Firebase Analytics / Google Analytics 4 (<code>G-CPN66STY2S</code>), Google Consent Mode v2, optional diagnostic telemetry.</td>
+                    <td>Measure site stability, gameplay performance, and fix issues so we can improve your gaming experience. Never required to play games.</td>
+                    <td>Aggregated usage and performance analytics tools.</td>
                 </tr>
                 <tr>
                     <td><strong>Advertising</strong><br>(Optional / Opt-in in EU, UK &amp; EEA; opt-out via GPC &amp; Privacy Choices)</td>
-                    <td>Display advertisements that fund free browser games. Blocked automatically when you reject non-essential cookies or opt out.</td>
-                    <td>Adsterra (Banner, Native Banner, Social Bar/Smartlink), Google AdSense (<code>ca-pub-6129521314653726</code>), Google Ads (<code>AW-17908156906</code>).</td>
+                    <td>Display advertisements from third-party advertising partners that help keep our browser games free. Blocked automatically when you reject non-essential cookies or opt out.</td>
+                    <td>Third-party display, banner, and interactive advertising partners.</td>
                 </tr>
             </tbody>
         </table>
 
-        <h2>3. Third-Party Services We Use</h2>
+        <h2>2. How We Use Third-Party Services</h2>
         <ul>
-            <li><strong>Google / Firebase Analytics (GA4) &amp; Google Consent Mode v2:</strong> We use Firebase Analytics to understand aggregated game usage, page views, and performance. In strict opt-in regions (EU/UK/EEA/Switzerland), Firebase is not loaded and Google Consent Mode v2 remains set to <code>denied</code> until you grant Analytics consent. Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
-            <li><strong>Firebase Cloud Messaging (Push Notifications):</strong> Optional browser push notifications are only requested after user interaction and only when Analytics/non-essential consent is enabled. You can revoke notifications anytime in your browser settings.</li>
-            <li><strong>Adsterra:</strong> When Advertising consent is active, we may display ads served by Adsterra (such as bottom banners, native banners, or smartlinks). Adsterra may use cookies, device identifiers, and approximate location to deliver and measure ads. Learn more in <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra's Privacy Policy</a>.</li>
-            <li><strong>Google AdSense &amp; Google Ads:</strong> When Advertising consent is active, Google may use cookies to serve and measure advertisements based on your visits to this and other websites. You can also manage Google ad personalization at <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
-            <li><strong>Hosting &amp; Technical Diagnostics:</strong> Our site is hosted on static web infrastructure (GitHub Pages) which maintains standard server access logs (IP address, browser type, timestamp, referring page). When Analytics is permitted, lightweight pre-init diagnostic events may also be sent to our Supabase endpoint to measure page load reliability.</li>
-            <li><strong>Region Detection:</strong> To apply the correct regional privacy rules (GDPR, CCPA/CPRA, or DPDP), we determine your approximate country via a lightweight IP-country lookup (<code>api.country.is</code> / <code>get.geojs.io</code>, or Cloudflare edge header if enabled) with device timezone fallback. The country code is cached only in <code>sessionStorage</code> for your browsing session and is not stored permanently on our servers.</li>
+            <li><strong>Analytics Services:</strong> We use third-party analytics services to understand aggregated game usage, page views, and site performance. In strict opt-in regions (EU, UK, EEA, and Switzerland), analytics remain disabled until you explicitly grant consent.</li>
+            <li><strong>Push Notifications:</strong> Optional browser push notifications are only requested after user interaction when permitted. You can disable notifications anytime in your browser settings.</li>
+            <li><strong>Advertising Partners:</strong> To keep our games free to play, we work with third-party advertising partners who may use cookies, JavaScript, web beacons, device identifiers, and approximate location to serve and measure advertisements. When Advertising consent is turned off or opted out, advertising scripts are not loaded.</li>
+            <li><strong>Standard Hosting Logs:</strong> Like most websites, our hosting provider processes standard technical logs (such as IP address, browser type, timestamp, and referring page) to deliver the website securely and reliably.</li>
+            <li><strong>Region Detection:</strong> To apply the right regional privacy experience, we detect your approximate country for the current session (with device timezone fallback). This value is kept only in temporary session storage and cleared when you close your tab.</li>
         </ul>
 
-        <h2>4. Regional Privacy Rights</h2>
+        <h2>3. Regional Privacy Rights</h2>
         <ul>
-            <li><strong>EU / UK / EEA / Switzerland (GDPR &amp; UK GDPR):</strong> Analytics and advertising scripts (Firebase/GA4, Adsterra, Google AdSense/Ads) are blocked by default before you give explicit opt-in consent. You may reject all non-essential scripts or customize categories with no loss of access to games. Your rights include access, rectification, erasure, restriction, portability, objection, and withdrawing consent at any time.</li>
-            <li><strong>United States / California (CCPA / CPRA):</strong> You do not see an arrival popup. You can opt out of targeted advertising and ad-related sharing anytime via <strong>Your Privacy Choices</strong> in the footer. We automatically honor the browser's <strong>Global Privacy Control (GPC)</strong> signal: if GPC is enabled, advertising scripts are automatically disabled for your session.</li>
-            <li><strong>India (DPDP Act 2023 Readiness):</strong> PlayMixGames maintains a DPDP-ready notice and consent mode (with itemized purpose notices and English/regional language support). When strict opt-in mode is enabled in India, non-essential analytics and advertising remain blocked until explicit consent is given. You may withdraw consent anytime via <strong>Cookie Settings</strong> or by emailing <a href="mailto:cpapphaven@gmail.com">cpapphaven@gmail.com</a>.</li>
-            <li><strong>All Other Regions:</strong> You can play games immediately with no arrival popup, and you can still adjust or disable analytics and advertising at any time through the footer links.</li>
+            <li><strong>EU / UK / EEA / Switzerland (GDPR &amp; UK GDPR):</strong> Non-essential analytics and advertising scripts are blocked by default until you give explicit opt-in consent. You may reject all non-essential cookies or customize categories without losing access to any game. Your rights include access, rectification, erasure, restriction, portability, objection, and withdrawing consent at any time.</li>
+            <li><strong>United States / California (CCPA / CPRA):</strong> No arrival popup is shown. You can opt out of targeted advertising and ad-related sharing anytime using <strong>Your Privacy Choices</strong> in the footer. We automatically respect the browser's <strong>Global Privacy Control (GPC)</strong> signal by disabling advertising scripts for your session when GPC is active.</li>
+            <li><strong>India (DPDP Act Readiness):</strong> PlayMixGames supports itemized plain-language notices and regional language options where required. You can manage or withdraw your consent anytime via <strong>Cookie Settings</strong> in the footer.</li>
+            <li><strong>All Other Regions:</strong> You can play games immediately without an arrival popup, and adjust analytics or advertising settings anytime using the footer controls.</li>
         </ul>
 
-        <h2>5. Data Retention</h2>
+        <h2>4. Data Retention</h2>
         <ul>
-            <li><strong>Consent record (<code>pmg_consent</code>):</strong> Stored locally in your browser for up to 12 months so we remember your preference (cleared sooner if you clear browser data or reset consent).</li>
-            <li><strong>Geo cache (<code>pmg_geo_cache</code>):</strong> Stored in <code>sessionStorage</code> and cleared automatically when you close your browser tab.</li>
-            <li><strong>Firebase Analytics / GA4 data:</strong> Retained according to our Google Analytics property retention settings (up to 14 months) in aggregated/pseudonymous form.</li>
-            <li><strong>Advertising partner data:</strong> Retained by Adsterra and Google according to their respective privacy policies.</li>
-            <li><strong>Support messages:</strong> Retained only as long as needed to respond to your inquiry or resolve reported bugs.</li>
+            <li><strong>Consent preference (<code>pmg_consent</code>):</strong> Stored locally in your browser for up to 12 months so your choice is remembered (cleared sooner if you clear browser data).</li>
+            <li><strong>Session region cache:</strong> Cleared automatically when you close your browser tab.</li>
+            <li><strong>Analytics &amp; diagnostic data:</strong> Retained in aggregated or pseudonymous form only as long as needed to measure and improve site performance.</li>
+            <li><strong>Advertising partner data:</strong> Retained by our third-party advertising partners in accordance with their respective privacy policies.</li>
         </ul>
 
-        <h2>6. How to Manage or Withdraw Consent</h2>
-        <p>You can change or withdraw your consent at any time with one click:</p>
+        <h2>5. How to Manage or Withdraw Consent</h2>
+        <p>You can update or withdraw your consent at any time in one click:</p>
         <ul>
             <li>Click <strong>Cookie Settings</strong> in the footer on any page to reopen the preference modal and turn Analytics or Advertising off.</li>
-            <li>Click <strong>Your Privacy Choices</strong> in the footer to opt out of advertising/ad-sharing scripts immediately.</li>
-            <li>Enable <strong>Global Privacy Control (GPC)</strong> in a supported browser (such as Firefox, Brave, or DuckDuckGo).</li>
-            <li>Contact us at <a href="mailto:cpapphaven@gmail.com">cpapphaven@gmail.com</a> with any privacy request.</li>
+            <li>Click <strong>Your Privacy Choices</strong> in the footer to opt out of advertising scripts immediately.</li>
+            <li>Enable <strong>Global Privacy Control (GPC)</strong> in a supported browser.</li>
         </ul>
 
-        <h2>7. Children's Privacy</h2>
-        <p>PlayMixGames does not knowingly collect personal contact information from children under 13. If you believe a child has submitted personal information through our support form, please contact us at <a href="mailto:cpapphaven@gmail.com">cpapphaven@gmail.com</a> and we will remove it promptly.</p>
+        <h2>6. Children's Privacy</h2>
+        <p>PlayMixGames aims to provide a safe, family-friendly gaming experience and does not knowingly collect personal contact information from children under 13.</p>
 
-        <h2>8. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time to reflect changes in legal requirements or third-party partners. Updates will be posted on this page with an updated revision date.</p>
+        <h2>7. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time to reflect legal or operational updates. Any changes will be posted on this page with an updated revision date.</p>
     </main>
 
     <footer>

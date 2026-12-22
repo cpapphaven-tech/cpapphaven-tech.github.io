@@ -34,10 +34,9 @@
         CONSENT_TTL_DAYS: 365,
         GEO_TIMEOUT_MS: 1500,
 
-        // Identity / contact shown in DPDP itemized notice & modals
+        // Site identity shown in privacy notices
         BRAND_NAME: 'PlayMixGames',
         SITE_URL: 'playmixgames.in',
-        CONTACT_EMAIL: 'cpapphaven@gmail.com',
 
         // Centralized third-party script registry
         SCRIPTS: {
@@ -92,7 +91,7 @@
     const I18N = {
         en: {
             bannerTitle: 'Your Privacy Choices',
-            bannerDesc: 'PlayMixGames uses strictly necessary storage to run games and remember your preferences. With your permission, we also use analytics (Firebase/GA4) and advertising (Adsterra & Google) to keep our games free.',
+            bannerDesc: 'PlayMixGames uses essential storage to run games and remember your preferences. With your permission, we and our partners also use analytics and advertising cookies to improve gameplay and keep our games free.',
             rejectBtn: 'Reject Non-Essential',
             manageBtn: 'Manage Preferences',
             acceptBtn: 'Accept All',
@@ -103,17 +102,17 @@
             necessaryBadge: 'Always On',
             necessaryDesc: 'Required to run HTML5 games, store local game progress/high scores, and remember your privacy choice.',
             analyticsTitle: 'Analytics',
-            analyticsDesc: 'Helps us understand gameplay performance and fix bugs using Firebase Analytics (Google Analytics 4).',
+            analyticsDesc: 'Helps us understand gameplay performance and fix issues so we can improve your experience.',
             adsTitle: 'Advertising',
-            adsDesc: 'Allows Adsterra and Google AdSense/Ads to display ads that support free browser games.',
+            adsDesc: 'Allows us and our third-party advertising partners to display ads that support free browser games.',
             privacyLink: 'Privacy Policy',
-            dpdpHeading: 'DPDP Privacy Notice (India)',
-            dpdpWho: 'Data Fiduciary: PlayMixGames (playmixgames.in)',
+            dpdpHeading: 'Privacy Notice (India)',
+            dpdpWho: 'Website: PlayMixGames (playmixgames.in)',
             dpdpWhat: 'Data collected: Gameplay events, browser/device type, approximate region, and ad interaction data.',
             dpdpPurpose: 'Purpose: Operate games (necessary), measure performance (analytics), and fund free games (advertising).',
-            dpdpWithdraw: 'Withdraw consent anytime via "Cookie Settings" in the footer or by emailing cpapphaven@gmail.com.',
+            dpdpWithdraw: 'Withdraw consent anytime via "Cookie Settings" in the footer.',
             choicesTitle: 'Your Privacy Choices',
-            choicesDesc: 'Under CCPA/CPRA and other privacy laws, you can opt out of targeted advertising and ad-related data sharing at any time.',
+            choicesDesc: 'Under applicable privacy laws, you can opt out of targeted advertising and ad-related data sharing at any time.',
             choicesOptOutBtn: 'Opt Out of Advertising',
             choicesSaveBtn: 'Save Choices',
             gpcActive: 'Global Privacy Control (GPC) detected — advertising scripts are automatically disabled for this session.',
@@ -123,7 +122,7 @@
         },
         hi: {
             bannerTitle: 'आपकी गोपनीयता विकल्प',
-            bannerDesc: 'PlayMixGames गेम चलाने और आपकी प्राथमिकताओं को सहेजने के लिए आवश्यक स्टोरेज का उपयोग करता है। आपकी अनुमति से, हम एनालिटिक्स (Firebase/GA4) और विज्ञापन (Adsterra और Google) का उपयोग करते हैं ताकि गेम निःशुल्क रहें।',
+            bannerDesc: 'PlayMixGames गेम चलाने और आपकी प्राथमिकताओं को सहेजने के लिए आवश्यक स्टोरेज का उपयोग करता है। आपकी अनुमति से, हम और हमारे साझेदार एनालिटिक्स और विज्ञापन कुकीज़ का उपयोग करते हैं ताकि गेम निःशुल्क रहें।',
             rejectBtn: 'गैर-आवश्यक अस्वीकार करें',
             manageBtn: 'प्राथमिकताएँ प्रबंधित करें',
             acceptBtn: 'सभी स्वीकार करें',
@@ -134,15 +133,15 @@
             necessaryBadge: 'हमेशा चालू',
             necessaryDesc: 'HTML5 गेम चलाने, स्थानीय स्कोर सहेजने और आपकी गोपनीयता पसंद को याद रखने के लिए आवश्यक।',
             analyticsTitle: 'एनालिटिक्स',
-            analyticsDesc: 'Firebase Analytics (GA4) के माध्यम से गेम प्रदर्शन सुधारने और समस्याएँ ठीक करने में मदद करता है।',
+            analyticsDesc: 'गेम प्रदर्शन सुधारने और समस्याएँ ठीक करने में मदद करता है ताकि आपका अनुभव बेहतर हो सके।',
             adsTitle: 'विज्ञापन',
-            adsDesc: 'मुफ़्त गेम का समर्थन करने के लिए Adsterra और Google AdSense/Ads के विज्ञापन दिखाने की अनुमति देता है।',
+            adsDesc: 'मुफ़्त गेम का समर्थन करने के लिए हमें और हमारे तृतीय-पक्ष विज्ञापन साझेदारों को विज्ञापन दिखाने की अनुमति देता है।',
             privacyLink: 'गोपनीयता नीति',
-            dpdpHeading: 'DPDP गोपनीयता सूचना (भारत)',
-            dpdpWho: 'डेटा फिड्यूशियरी: PlayMixGames (playmixgames.in)',
+            dpdpHeading: 'गोपनीयता सूचना (भारत)',
+            dpdpWho: 'वेबसाइट: PlayMixGames (playmixgames.in)',
             dpdpWhat: 'एकत्र डेटा: गेमप्ले इवेंट, ब्राउज़र/डिवाइस प्रकार, अनुमानित क्षेत्र और विज्ञापन इंटरैक्शन डेटा।',
             dpdpPurpose: 'उद्देश्य: गेम चलाना (आवश्यक), प्रदर्शन मापना (एनालिटिक्स), और मुफ़्त गेम का समर्थन (विज्ञापन)।',
-            dpdpWithdraw: 'फ़ुटर में "Cookie Settings" से या cpapphaven@gmail.com पर ईमेल करके कभी भी सहमति वापस लें।',
+            dpdpWithdraw: 'फ़ुटर में "Cookie Settings" से कभी भी सहमति वापस लें।',
             choicesTitle: 'आपकी गोपनीयता विकल्प',
             choicesDesc: 'आप किसी भी समय लक्षित विज्ञापन और विज्ञापन-संबंधी डेटा साझाकरण से ऑप्ट आउट कर सकते हैं।',
             choicesOptOutBtn: 'विज्ञापन से ऑप्ट आउट करें',
@@ -154,7 +153,7 @@
         },
         ta: {
             bannerTitle: 'உங்கள் தனியுரிமை விருப்பங்கள்',
-            bannerDesc: 'கேம்களை இயக்கவும் உங்கள் விருப்பங்களை சேமிக்கவும் PlayMixGames அவசியமான சேமிப்பகத்தை பயன்படுத்துகிறது. உங்கள் அனுமதியுடன், இலவச கேம்களை வழங்க அனலிடிக்ஸ் (Firebase/GA4) மற்றும் விளம்பரங்களை (Adsterra & Google) பயன்படுத்துகிறோம்.',
+            bannerDesc: 'கேம்களை இயக்கவும் உங்கள் விருப்பங்களை சேமிக்கவும் PlayMixGames அவசியமான சேமிப்பகத்தை பயன்படுத்துகிறது. உங்கள் அனுமதியுடன், இலவச கேம்களை வழங்க நாங்களும் எங்கள் கூட்டாளர்களும் அனலிடிக்ஸ் மற்றும் விளம்பர குக்கீகளை பயன்படுத்துகிறோம்.',
             rejectBtn: 'தேவையற்றதை நிராகரி',
             manageBtn: 'விருப்பங்களை நிர்வகி',
             acceptBtn: 'அனைத்தையும் ஏற்கவும்',
@@ -165,15 +164,15 @@
             necessaryBadge: 'எப்போதும் இயங்கும்',
             necessaryDesc: 'HTML5 கேம்களை இயக்கவும், மதிப்பெண்களை சேமிக்கவும், உங்கள் தனியுரிமை விருப்பத்தை நினைவில் கொள்ளவும் தேவை.',
             analyticsTitle: 'அனலிடிக்ஸ்',
-            analyticsDesc: 'Firebase Analytics (GA4) மூலம் கேம் செயல்திறனை மேம்படுத்த உதவுகிறது.',
+            analyticsDesc: 'கேம் செயல்திறனை மேம்படுத்தவும் சிக்கல்களை சரிசெய்யவும் உதவுகிறது.',
             adsTitle: 'விளம்பரங்கள்',
-            adsDesc: 'இலவச கேம்களை ஆதரிக்க Adsterra மற்றும் Google விளம்பரங்களை காட்ட அனுமதிக்கிறது.',
+            adsDesc: 'இலவச கேம்களை ஆதரிக்க மூன்றாம் தரப்பு விளம்பர கூட்டாளர்கள் விளம்பரங்களை காட்ட அனுமதிக்கிறது.',
             privacyLink: 'தனியுரிமைக் கொள்கை',
-            dpdpHeading: 'DPDP தனியுரிமை அறிவிப்பு (இந்தியா)',
-            dpdpWho: 'தரவு பொறுப்பாளர்: PlayMixGames (playmixgames.in)',
+            dpdpHeading: 'தனியுரிமை அறிவிப்பு (இந்தியா)',
+            dpdpWho: 'இணையதளம்: PlayMixGames (playmixgames.in)',
             dpdpWhat: 'சேகரிக்கப்படும் தரவு: கேம் நிகழ்வுகள், சாதன வகை, தோராயமான பகுதி மற்றும் விளம்பர தரவு.',
             dpdpPurpose: 'நோக்கம்: கேம்களை இயக்குதல், செயல்திறனை அளவிடுதல் மற்றும் இலவச கேம்களை ஆதரித்தல்.',
-            dpdpWithdraw: 'அடிக்குறிப்பில் உள்ள "Cookie Settings" அல்லது cpapphaven@gmail.com மூலம் எப்போது வேண்டுமானாலும் அனுமதியை திரும்பப் பெறலாம்.',
+            dpdpWithdraw: 'அடிக்குறிப்பில் உள்ள "Cookie Settings" மூலம் எப்போது வேண்டுமானாலும் அனுமதியை திரும்பப் பெறலாம்.',
             choicesTitle: 'உங்கள் தனியுரிமை விருப்பங்கள்',
             choicesDesc: 'விளம்பரம் தொடர்பான தரவு பகிர்விலிருந்து எப்போது வேண்டுமானாலும் விலகலாம்.',
             choicesOptOutBtn: 'விளம்பரத்திலிருந்து விலகு',
@@ -185,7 +184,7 @@
         },
         te: {
             bannerTitle: 'మీ గోప్యతా ఎంపికలు',
-            bannerDesc: 'గేమ్‌లను నడపడానికి మరియు మీ ప్రాధాన్యతలను సేవ్ చేయడానికి PlayMixGames అవసరమైన స్టోరేజీని ఉపయోగిస్తుంది. మీ అనుమతితో, గేమ్‌లను ఉచితంగా అందించడానికి అనలిటిక్స్ (Firebase/GA4) మరియు ప్రకటనలను (Adsterra & Google) ఉపయోగిస్తాము.',
+            bannerDesc: 'గేమ్‌లను నడపడానికి మరియు మీ ప్రాధాన్యతలను సేవ్ చేయడానికి PlayMixGames అవసరమైన స్టోరేజీని ఉపయోగిస్తుంది. మీ అనుమతితో, గేమ్‌లను ఉచితంగా అందించడానికి మేము మరియు మా భాగస్వాములు అనలిటిక్స్ మరియు ప్రకటన కుకీలను ఉపయోగిస్తాము.',
             rejectBtn: 'అవసరం లేనివి తిరస్కరించు',
             manageBtn: 'ప్రాధాన్యతలను నిర్వహించు',
             acceptBtn: 'అన్నీ అంగీకరించు',
@@ -196,15 +195,15 @@
             necessaryBadge: 'ఎల్లప్పుడూ ఆన్',
             necessaryDesc: 'HTML5 గేమ్‌లు నడపడానికి, స్కోర్లు సేవ్ చేయడానికి మరియు మీ గోప్యతా ఎంపికను గుర్తుంచుకోవడానికి అవసరం.',
             analyticsTitle: 'అనలిటిక్స్',
-            analyticsDesc: 'Firebase Analytics (GA4) ద్వారా గేమ్ పనితీరును మెరుగుపరచడానికి సహాయపడుతుంది.',
+            analyticsDesc: 'గేమ్ పనితీరును మెరుగుపరచడానికి మరియు సమస్యలను పరిష్కరించడానికి సహాయపడుతుంది.',
             adsTitle: 'ప్రకటనలు',
-            adsDesc: 'ఉచిత గేమ్‌లకు మద్దతు ఇవ్వడానికి Adsterra మరియు Google ప్రకటనలను చూపడానికి అనుమతిస్తుంది.',
+            adsDesc: 'ఉచిత గేమ్‌లకు మద్దతు ఇవ్వడానికి మూడవ పక్ష ప్రకటన భాగస్వాములు ప్రకటనలను చూపడానికి అనుమతిస్తుంది.',
             privacyLink: 'గోప్యతా విధానం',
-            dpdpHeading: 'DPDP గోప్యతా నోటీసు (భారతదేశం)',
-            dpdpWho: 'డేటా ఫిడ్యూషియరీ: PlayMixGames (playmixgames.in)',
+            dpdpHeading: 'గోప్యతా నోటీసు (భారతదేశం)',
+            dpdpWho: 'వెబ్‌సైట్: PlayMixGames (playmixgames.in)',
             dpdpWhat: 'సేకరించే డేటా: గేమ్‌ప్లే ఈవెంట్లు, పరికర రకం, సుమారు ప్రాంతం మరియు ప్రకటనల పరస్పర చర్యల డేటా.',
             dpdpPurpose: 'ఉద్దేశ్యం: గేమ్‌లు నడపడం, పనితీరును కొలవడం మరియు ఉచిత గేమ్‌లకు మద్దతు ఇవ్వడం.',
-            dpdpWithdraw: 'ఫుటర్‌లోని "Cookie Settings" ద్వారా లేదా cpapphaven@gmail.com కు ఇమెయిల్ చేసి ఎప్పుడైనా సమ్మతిని ఉపసంహరించుకోవచ్చు.',
+            dpdpWithdraw: 'ఫుటర్‌లోని "Cookie Settings" ద్వారా ఎప్పుడైనా సమ్మతిని ఉపసంహరించుకోవచ్చు.',
             choicesTitle: 'మీ గోప్యతా ఎంపికలు',
             choicesDesc: 'మీరు ఎప్పుడైనా లక్ష్య ప్రకటనల నుండి వైదొలగవచ్చు.',
             choicesOptOutBtn: 'ప్రకటనల నుండి వైదొలగు',
@@ -1321,7 +1320,6 @@
 
                 <div class="pmg-cm-footer">
                     <a href="${PRIVACY_URL}">${t('privacyLink')}</a>
-                    <span>${CONFIG.CONTACT_EMAIL}</span>
                 </div>
             </div>
         `;
