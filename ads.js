@@ -49,31 +49,92 @@ function getOSKey() {
     return "unknown";
 }
 
+function hasLegacyAdConsent() {
+    // If consentManager.js is not loaded on a legacy game page, still honor any saved opt-out
+    try {
+        const raw = localStorage.getItem("pmg_consent");
+        if (!raw) return true;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.advertising === "boolean") {
+            return parsed.advertising;
+        }
+    } catch (e) {}
+    return true;
+}
+
 function shouldLoadAds() {
     if (window.DEV_MODE) {
         console.log("🚧 System local mode — sync disabled");
         return false;
     }
 
+    // Gate through centralized PMGConsent helper (self or same-origin parent frame)
+    let consentApi = window.PMGConsent;
+    if (!consentApi) {
+        try {
+            if (window.top && window.top.PMGConsent) consentApi = window.top.PMGConsent;
+        } catch (e) {}
+    }
+
+    if (consentApi && typeof consentApi.canLoadAds === "function") {
+        if (!consentApi.canLoadAds()) {
+            console.log("🔒 Ads blocked by privacy/consent settings");
+            return false;
+        }
+    } else if (!hasLegacyAdConsent()) {
+        console.log("🔒 Ads blocked by saved privacy choice");
+        return false;
+    }
+
     return true;
 }
+
+// Re-sync ads immediately whenever consent state resolves or changes
+(function attachConsentListener() {
+    const syncForConsent = (consentState) => {
+        let targetDoc = document;
+        try {
+            targetDoc = window.top ? window.top.document : document;
+        } catch (e) {}
+
+        if (consentState && consentState.advertising) {
+            _executeSystemSync(true);
+        } else {
+            const bottomAd = targetDoc.getElementById("bottom-ad");
+            if (bottomAd) {
+                bottomAd.innerHTML = "";
+                bottomAd.dataset.loaded = "";
+                bottomAd.remove();
+            }
+            const sideBanner = targetDoc.getElementById("adsterra-banner");
+            if (sideBanner) {
+                sideBanner.innerHTML = "";
+                sideBanner.dataset.loaded = "";
+            }
+        }
+    };
+
+    window.addEventListener("pmg:consent-change", (e) => {
+        syncForConsent(e && e.detail);
+    });
+})();
 
 /**
  * System Core Initialization
  */
 function loadSocialBarAd() {
+    if (!shouldLoadAds()) {
+        console.log('🚧 [ADS] Skipping Social Bar ad (dev mode or no consent)');
+        return;
+    }
 
-
-    // // Only run on mobile screens (max-width 768px)
-    // if (window.matchMedia("(max-width: 768px)").matches) {
-
-    //     // Inject ad script (same as <script src=...>)
-    //     const script = document.createElement("script");
-    //     script.src = "https://pl28566875.effectivegatecpm.com/50/ce/d8/50ced8d3053d18abbee81fdcf51b4216.js";
-    //     document.head.appendChild(script);
-
-    // }
-
+    // Managed centrally in consentManager.js when enabled
+    if (window.PMGConsent && window.PMGConsent.config && window.PMGConsent.config.SCRIPTS.adsterraSocialBarEnabled) {
+        window.PMGConsent.loadScriptOnce(
+            "pmg-adsterra-social-bar",
+            window.PMGConsent.config.SCRIPTS.adsterraSocialBarSrc
+        );
+    }
 }
 /**
  * Internal Logic for UI Synchronization

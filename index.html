@@ -14,18 +14,8 @@
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PlayMixGames","url":"https://playmixgames.in/","potentialAction":{"@type":"SearchAction","target":"https://playmixgames.in/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 
-<!-- Early tracking -->
-<script>
-(function(){
-  const anonKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqcGdvdmZ6b25sbWpycnVhc3BwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNjA0MDQsImV4cCI6MjA4NTgzNjQwNH0.fwBaiOgXtnQVgq0IOdPmOskQHDqgOWWqr0mm3PSu57I";
-  const ep="https://bjpgovfzonlmjrruaspp.supabase.co/functions/v1/collect";
-  const p=new URLSearchParams(window.location.search);
-  const d={timestamp:new Date(Date.now()+19800000).toISOString().replace('Z','+05:30'),url:location.href,referrer:document.referrer,userAgent:navigator.userAgent,screen:{width:screen.width,height:screen.height},loadStage:"pre-init",placement_id:p.get('utm_content')||p.get('placementid')};
-  const send=s=>{d.loadStage=s;d.timestamp=new Date(Date.now()+19800000).toISOString().replace('Z','+05:30');fetch(ep,{method:"POST",headers:{"Content-Type":"application/json","apikey":anonKey,"Authorization":"Bearer "+anonKey},body:JSON.stringify(d),keepalive:true});};
-  send("pre-init");
-  window.addEventListener("pagehide",()=>{if(!window.FIREBASE_INITIALIZED)send("early-exit");});
-})();
-</script>
+<!-- Privacy & Cookie Consent Manager (gates Firebase, Adsterra, AdSense, gtag & telemetry) -->
+<script src="./consentManager.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,13 +23,8 @@
 <link rel="stylesheet" href="appstore-style.css">
 <link rel="stylesheet" href="loader.css">
 
-<script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6129521314653726" crossorigin="anonymous"></script>
 <script defer src="./analytics.js" type="module"></script>
 <script defer src="ads.js"></script>
-<script>
-  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17908156906');
-</script>
-<script defer src="https://www.googletagmanager.com/gtag/js?id=AW-17908156906"></script>
 </head>
 
 <body class="as-body portal-index ignore-pmg-sidebar">
@@ -198,6 +183,8 @@
     <a href="KidsGames/index.html">🎈 Kids</a>
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
+    <button type="button" class="pmg-footer-btn" data-pmg-consent="preferences">Cookie Settings</button>
+    <button type="button" class="pmg-footer-btn" data-pmg-consent="choices">Your Privacy Choices</button>
     <a href="terms.html">Terms</a>
     <a href="licenses.html">Licenses</a>
     <a href="contact.html">Contact</a>

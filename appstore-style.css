@@ -591,14 +591,21 @@ body.as-body {
     margin-bottom: 12px;
 }
 
-.as-footer-links a {
+.as-footer-links a,
+.as-footer-links .pmg-footer-btn {
     color: var(--as-text3);
     text-decoration: none;
     font-size: 0.78rem;
     transition: color 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.as-footer-links a:hover { color: var(--as-blue); }
+.as-footer-links a:hover,
+.as-footer-links .pmg-footer-btn:hover { color: var(--as-blue); }
 
 .as-footer-copy {
     font-size: 0.72rem;
