@@ -90,14 +90,15 @@
     // ═══════════════════════════════════════════════════════════════════
     const I18N = {
         en: {
-            bannerTitle: 'Your Privacy Choices',
-            bannerDesc: 'PlayMixGames uses essential storage to run games and remember your preferences. With your permission, we and our partners also use analytics and advertising cookies to improve gameplay and keep our games free.',
+            bannerTitle: 'Help keep PlayMixGames free',
+            bannerDesc: 'Ads and analytics help us keep our games 100% free and running smoothly. Choose your cookie preference below — you can change it anytime.',
+            trustNote: '100% Free · No Sign-up · Change Anytime',
             rejectBtn: 'Reject Non-Essential',
-            manageBtn: 'Manage Preferences',
-            acceptBtn: 'Accept All',
+            manageBtn: 'Preferences',
+            acceptBtn: 'Accept & Play',
             saveBtn: 'Save Preferences',
             modalTitle: 'Cookie & Privacy Settings',
-            modalIntro: 'Choose which categories you allow. You can play all games for free regardless of your choice and update these settings anytime from the footer.',
+            modalIntro: 'Choose which categories you allow. Enabling advertising helps keep PlayMixGames free for everyone. You can change these settings anytime from the footer.',
             necessaryTitle: 'Strictly Necessary',
             necessaryBadge: 'Always On',
             necessaryDesc: 'Required to run HTML5 games, store local game progress/high scores, and remember your privacy choice.',
@@ -117,18 +118,19 @@
             choicesSaveBtn: 'Save Choices',
             gpcActive: 'Global Privacy Control (GPC) detected — advertising scripts are automatically disabled for this session.',
             langLabel: 'Language',
-            previewPrefix: 'Preview region',
+            previewPrefix: 'Preview',
             closeLabel: 'Close',
         },
         hi: {
-            bannerTitle: 'आपकी गोपनीयता विकल्प',
-            bannerDesc: 'PlayMixGames गेम चलाने और आपकी प्राथमिकताओं को सहेजने के लिए आवश्यक स्टोरेज का उपयोग करता है। आपकी अनुमति से, हम और हमारे साझेदार एनालिटिक्स और विज्ञापन कुकीज़ का उपयोग करते हैं ताकि गेम निःशुल्क रहें।',
+            bannerTitle: 'PlayMixGames को मुफ़्त रखने में मदद करें',
+            bannerDesc: 'विज्ञापन और एनालिटिक्स हमें सभी गेम 100% मुफ़्त और तेज़ रखने में मदद करते हैं। नीचे अपनी पसंद चुनें — आप इसे कभी भी बदल सकते हैं।',
+            trustNote: '100% मुफ़्त · बिना साइन-अप · कभी भी बदलें',
             rejectBtn: 'गैर-आवश्यक अस्वीकार करें',
-            manageBtn: 'प्राथमिकताएँ प्रबंधित करें',
-            acceptBtn: 'सभी स्वीकार करें',
+            manageBtn: 'सेटिंग्स',
+            acceptBtn: 'स्वीकार करें और खेलें',
             saveBtn: 'प्राथमिकताएँ सहेजें',
             modalTitle: 'कुकी और गोपनीयता सेटिंग्स',
-            modalIntro: 'चुनें कि आप किन श्रेणियों की अनुमति देना चाहते हैं। आप अपनी पसंद की परवाह किए बिना सभी गेम मुफ्त में खेल सकते हैं और फ़ुटर से कभी भी सेटिंग बदल सकते हैं।',
+            modalIntro: 'चुनें कि आप किन श्रेणियों की अनुमति देना चाहते हैं। विज्ञापन चालू रखने से PlayMixGames सभी के लिए मुफ़्त रहता है।',
             necessaryTitle: 'अत्यंत आवश्यक',
             necessaryBadge: 'हमेशा चालू',
             necessaryDesc: 'HTML5 गेम चलाने, स्थानीय स्कोर सहेजने और आपकी गोपनीयता पसंद को याद रखने के लिए आवश्यक।',
@@ -148,18 +150,19 @@
             choicesSaveBtn: 'विकल्प सहेजें',
             gpcActive: 'Global Privacy Control (GPC) सक्रिय है — इस सत्र के लिए विज्ञापन स्क्रिप्ट बंद हैं।',
             langLabel: 'भाषा',
-            previewPrefix: 'पूर्वावलोकन क्षेत्र',
+            previewPrefix: 'पूर्वावलोकन',
             closeLabel: 'बंद करें',
         },
         ta: {
-            bannerTitle: 'உங்கள் தனியுரிமை விருப்பங்கள்',
-            bannerDesc: 'கேம்களை இயக்கவும் உங்கள் விருப்பங்களை சேமிக்கவும் PlayMixGames அவசியமான சேமிப்பகத்தை பயன்படுத்துகிறது. உங்கள் அனுமதியுடன், இலவச கேம்களை வழங்க நாங்களும் எங்கள் கூட்டாளர்களும் அனலிடிக்ஸ் மற்றும் விளம்பர குக்கீகளை பயன்படுத்துகிறோம்.',
+            bannerTitle: 'PlayMixGames-ஐ இலவசமாக வைத்திருக்க உதவுங்கள்',
+            bannerDesc: 'விளம்பரங்களும் அனலிடிக்ஸும் எங்கள் கேம்களை 100% இலவசமாக வழங்க உதவுகின்றன. கீழே உங்கள் விருப்பத்தைத் தேர்வுசெய்யவும் — எப்போது வேண்டுமானாலும் மாற்றலாம்.',
+            trustNote: '100% இலவசம் · பதிவு தேவையில்லை · எப்போதும் மாற்றலாம்',
             rejectBtn: 'தேவையற்றதை நிராகரி',
-            manageBtn: 'விருப்பங்களை நிர்வகி',
-            acceptBtn: 'அனைத்தையும் ஏற்கவும்',
+            manageBtn: 'அமைப்புகள்',
+            acceptBtn: 'ஏற்று விளையாடு',
             saveBtn: 'விருப்பங்களை சேமி',
             modalTitle: 'குக்கீ & தனியுரிமை அமைப்புகள்',
-            modalIntro: 'நீங்கள் அனுமதிக்கும் வகைகளை தேர்ந்தெடுக்கவும். எந்த விருப்பமாக இருந்தாலும் அனைத்து கேம்களையும் இலவசமாக விளையாடலாம்.',
+            modalIntro: 'நீங்கள் அனுமதிக்கும் வகைகளை தேர்ந்தெடுக்கவும். விளம்பரங்களை அனுமதிப்பது PlayMixGames-ஐ அனைவருக்கும் இலவசமாக வைத்திருக்க உதவும்.',
             necessaryTitle: 'மிக அவசியமானவை',
             necessaryBadge: 'எப்போதும் இயங்கும்',
             necessaryDesc: 'HTML5 கேம்களை இயக்கவும், மதிப்பெண்களை சேமிக்கவும், உங்கள் தனியுரிமை விருப்பத்தை நினைவில் கொள்ளவும் தேவை.',
@@ -179,18 +182,19 @@
             choicesSaveBtn: 'விருப்பங்களை சேமி',
             gpcActive: 'Global Privacy Control (GPC) கண்டறியப்பட்டது — இந்த அமர்விற்கு விளம்பரங்கள் முடக்கப்பட்டுள்ளன.',
             langLabel: 'மொழி',
-            previewPrefix: 'முன்னோட்ட பகுதி',
+            previewPrefix: 'முன்னோட்டம்',
             closeLabel: 'மூடு',
         },
         te: {
-            bannerTitle: 'మీ గోప్యతా ఎంపికలు',
-            bannerDesc: 'గేమ్‌లను నడపడానికి మరియు మీ ప్రాధాన్యతలను సేవ్ చేయడానికి PlayMixGames అవసరమైన స్టోరేజీని ఉపయోగిస్తుంది. మీ అనుమతితో, గేమ్‌లను ఉచితంగా అందించడానికి మేము మరియు మా భాగస్వాములు అనలిటిక్స్ మరియు ప్రకటన కుకీలను ఉపయోగిస్తాము.',
+            bannerTitle: 'PlayMixGames ని ఉచితంగా ఉంచడంలో సహాయపడండి',
+            bannerDesc: 'ప్రకటనలు మరియు అనలిటిక్స్ మా గేమ్‌లను 100% ఉచితంగా అందించడంలో సహాయపడతాయి. మీ ఎంపికను ఎంచుకోండి — ఎప్పుడైనా మార్చవచ్చు.',
+            trustNote: '100% ఉచితం · సైన్-అప్ లేదు · ఎప్పుడైనా మార్చవచ్చు',
             rejectBtn: 'అవసరం లేనివి తిరస్కరించు',
-            manageBtn: 'ప్రాధాన్యతలను నిర్వహించు',
-            acceptBtn: 'అన్నీ అంగీకరించు',
+            manageBtn: 'సెట్టింగ్‌లు',
+            acceptBtn: 'అంగీకరించి ఆడండి',
             saveBtn: 'ప్రాధాన్యతలను సేవ్ చేయి',
             modalTitle: 'కుకీ & గోప్యతా సెట్టింగ్‌లు',
-            modalIntro: 'మీరు అనుమతించాలనుకునే వర్గాలను ఎంచుకోండి. మీ ఎంపికతో సంబంధం లేకుండా అన్ని గేమ్‌లను ఉచితంగా ఆడవచ్చు.',
+            modalIntro: 'మీరు అనుమతించాలనుకునే వర్గాలను ఎంచుకోండి. ప్రకటనలను అనుమతించడం PlayMixGames ని అందరికీ ఉచితంగా ఉంచడంలో సహాయపడుతుంది.',
             necessaryTitle: 'తప్పనిసరి అవసరాలు',
             necessaryBadge: 'ఎల్లప్పుడూ ఆన్',
             necessaryDesc: 'HTML5 గేమ్‌లు నడపడానికి, స్కోర్లు సేవ్ చేయడానికి మరియు మీ గోప్యతా ఎంపికను గుర్తుంచుకోవడానికి అవసరం.',
@@ -210,7 +214,7 @@
             choicesSaveBtn: 'ఎంపికలను సేవ్ చేయి',
             gpcActive: 'Global Privacy Control (GPC) గుర్తించబడింది — ఈ సెషన్‌కు ప్రకటన స్క్రిప్ట్‌లు ఆపివేయబడ్డాయి.',
             langLabel: 'భాష',
-            previewPrefix: 'ప్రివ్యూ ప్రాంతం',
+            previewPrefix: 'ప్రివ్యూ',
             closeLabel: 'మూసివేయి',
         },
     };
@@ -741,30 +745,39 @@
                 text-decoration: underline;
             }
 
-            /* Consent Banner (fixed overlay = zero CLS) */
+            /* Smart Consent Dialog (fixed overlay = zero CLS, CrazyGames/Poki style) */
             #pmg-consent-banner {
                 position: fixed;
-                left: 12px;
-                right: 12px;
-                bottom: 12px;
+                left: 16px;
+                right: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
                 z-index: 40000;
-                max-width: 720px;
+                max-width: 580px;
                 margin: 0 auto;
-                background: rgba(28, 28, 30, 0.96);
-                backdrop-filter: saturate(180%) blur(20px);
-                -webkit-backdrop-filter: saturate(180%) blur(20px);
+                background: rgba(22, 24, 30, 0.97);
+                backdrop-filter: saturate(180%) blur(22px);
+                -webkit-backdrop-filter: saturate(180%) blur(22px);
                 border: 1px solid rgba(255, 255, 255, 0.14);
-                border-radius: 16px;
+                border-top: 2px solid rgba(10, 132, 255, 0.85);
+                border-radius: 18px;
                 padding: 16px 18px;
                 color: #f5f5f7;
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-                box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+                box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(10, 132, 255, 0.08);
                 box-sizing: border-box;
-                animation: pmgConsentSlideUp 0.24s ease-out;
+                animation: pmgConsentSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             }
             @keyframes pmgConsentSlideUp {
-                from { opacity: 0; transform: translateY(16px); }
+                from { opacity: 0; transform: translateY(22px); }
                 to   { opacity: 1; transform: translateY(0); }
+            }
+            .pmg-cb-handle {
+                display: none;
+                width: 36px;
+                height: 4px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.22);
+                margin: 0 auto 12px;
             }
             .pmg-cb-header {
                 display: flex;
@@ -774,17 +787,35 @@
                 margin-bottom: 6px;
                 flex-wrap: wrap;
             }
-            .pmg-cb-title {
+            .pmg-cb-title-wrap {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                flex-wrap: wrap;
+            }
+            .pmg-cb-icon {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                background: linear-gradient(135deg, rgba(10, 132, 255, 0.28), rgba(100, 210, 255, 0.18));
+                border: 1px solid rgba(100, 210, 255, 0.3);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
                 font-size: 0.98rem;
+                flex-shrink: 0;
+            }
+            .pmg-cb-title {
+                font-size: 1rem;
                 font-weight: 700;
                 color: #ffffff;
                 margin: 0;
-                letter-spacing: -0.2px;
+                letter-spacing: -0.25px;
             }
             .pmg-cb-preview-badge {
-                font-size: 0.68rem;
+                font-size: 0.66rem;
                 font-weight: 600;
-                padding: 2px 8px;
+                padding: 2px 7px;
                 border-radius: 999px;
                 background: rgba(10, 132, 255, 0.18);
                 color: #64d2ff;
@@ -792,13 +823,31 @@
             }
             .pmg-cb-desc {
                 font-size: 0.82rem;
-                line-height: 1.48;
+                line-height: 1.46;
                 color: rgba(235, 235, 245, 0.82);
-                margin: 0 0 12px;
+                margin: 0 0 8px;
             }
             .pmg-cb-desc a {
                 color: #64d2ff;
                 text-decoration: underline;
+            }
+            .pmg-cb-trust {
+                font-size: 0.72rem;
+                font-weight: 500;
+                color: rgba(235, 235, 245, 0.56);
+                margin: 0 0 13px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            .pmg-cb-trust-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #30d158;
+                display: inline-block;
+                flex-shrink: 0;
             }
             .pmg-dpdp-box {
                 background: rgba(255, 255, 255, 0.05);
@@ -835,40 +884,59 @@
             }
             .pmg-cb-actions {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: 1fr 0.9fr 1.15fr;
+                grid-template-areas: "reject manage accept";
                 gap: 8px;
             }
-            /* Equal-weight buttons — compliant, no dark patterns */
+            #pmg-cb-reject { grid-area: reject; }
+            #pmg-cb-manage { grid-area: manage; }
+            #pmg-cb-accept { grid-area: accept; }
+
+            /* Clean, touch-friendly buttons (42-46px targets) */
             .pmg-cbtn {
-                height: 40px;
-                padding: 0 12px;
-                border-radius: 10px;
-                border: 1px solid rgba(255, 255, 255, 0.22);
-                background: #2c2c2e;
-                color: #ffffff;
+                min-height: 42px;
+                padding: 8px 12px;
+                border-radius: 11px;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                background: rgba(255, 255, 255, 0.08);
+                color: #f5f5f7;
                 font-family: inherit;
-                font-size: 0.81rem;
+                font-size: 0.82rem;
                 font-weight: 600;
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 text-align: center;
-                transition: background 0.15s, border-color 0.15s, transform 0.1s;
+                transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
                 white-space: nowrap;
+                -webkit-tap-highlight-color: transparent;
             }
             .pmg-cbtn:hover,
             .pmg-cbtn:focus-visible {
-                background: #3a3a3c;
+                background: rgba(255, 255, 255, 0.14);
                 border-color: #64d2ff;
                 outline: none;
             }
             .pmg-cbtn:active {
                 transform: scale(0.98);
             }
+            .pmg-cbtn-primary {
+                background: linear-gradient(135deg, #0a84ff, #0066cc);
+                border-color: rgba(100, 210, 255, 0.45);
+                color: #ffffff;
+                font-weight: 700;
+                box-shadow: 0 4px 14px rgba(10, 132, 255, 0.35);
+            }
+            .pmg-cbtn-primary:hover,
+            .pmg-cbtn-primary:focus-visible {
+                background: linear-gradient(135deg, #1a8fff, #0a74e6);
+                border-color: #64d2ff;
+                box-shadow: 0 6px 18px rgba(10, 132, 255, 0.48);
+            }
             .pmg-cbtn-accent {
                 border-color: rgba(10, 132, 255, 0.65);
-                background: rgba(10, 132, 255, 0.2);
+                background: rgba(10, 132, 255, 0.22);
             }
             .pmg-cbtn-accent:hover,
             .pmg-cbtn-accent:focus-visible {
@@ -1100,15 +1168,66 @@
             }
 
             @media (max-width: 560px) {
+                /* Native bottom-sheet layout on phones */
                 #pmg-consent-banner {
-                    left: 8px;
-                    right: 8px;
-                    bottom: 8px;
-                    padding: 14px;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    max-width: none;
+                    border-radius: 20px 20px 0 0;
+                    border-left: none;
+                    border-right: none;
+                    border-bottom: none;
+                    padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
                 }
-                .pmg-cb-actions,
+                .pmg-cb-handle {
+                    display: block;
+                }
+                .pmg-cb-title {
+                    font-size: 0.96rem;
+                }
+                .pmg-cb-desc {
+                    font-size: 0.8rem;
+                    margin-bottom: 7px;
+                }
+                .pmg-cb-trust {
+                    font-size: 0.7rem;
+                    margin-bottom: 11px;
+                }
+                /* Primary thumb-friendly Accept button full width; Reject + Preferences clearly side-by-side */
+                .pmg-cb-actions {
+                    grid-template-columns: 1fr 1fr;
+                    grid-template-areas:
+                        "accept accept"
+                        "reject manage";
+                    gap: 8px;
+                }
+                #pmg-cb-accept {
+                    min-height: 46px;
+                    font-size: 0.9rem;
+                }
+                #pmg-cb-reject,
+                #pmg-cb-manage {
+                    min-height: 42px;
+                    font-size: 0.76rem;
+                    white-space: normal;
+                    line-height: 1.15;
+                }
+                .pmg-cm-dialog {
+                    border-radius: 20px 20px 0 0;
+                    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+                }
+                #pmg-consent-modal-backdrop {
+                    align-items: flex-end;
+                    padding: 0;
+                }
                 .pmg-cm-actions {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: 1fr 1fr;
+                }
+                .pmg-cm-actions #pmg-cm-accept {
+                    grid-column: 1 / -1;
+                    order: -1;
+                    min-height: 46px;
                 }
                 .pmg-cm-actions.two-col {
                     grid-template-columns: 1fr;
@@ -1183,8 +1302,10 @@
         banner.setAttribute('aria-label', t('bannerTitle'));
 
         banner.innerHTML = `
+            <div class="pmg-cb-handle" aria-hidden="true"></div>
             <div class="pmg-cb-header">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="pmg-cb-title-wrap">
+                    <span class="pmg-cb-icon" aria-hidden="true">🎮</span>
                     <h2 class="pmg-cb-title">${t('bannerTitle')}</h2>
                     ${previewBadge}
                 </div>
@@ -1194,11 +1315,15 @@
                 ${t('bannerDesc')}
                 <a href="${PRIVACY_URL}">${t('privacyLink')}</a>
             </p>
+            <div class="pmg-cb-trust">
+                <span class="pmg-cb-trust-dot" aria-hidden="true"></span>
+                <span>${t('trustNote')}</span>
+            </div>
             ${state.showDpdpNotice ? buildDpdpNoticeHTML() : ''}
             <div class="pmg-cb-actions">
                 <button type="button" class="pmg-cbtn" id="pmg-cb-reject">${t('rejectBtn')}</button>
                 <button type="button" class="pmg-cbtn" id="pmg-cb-manage">${t('manageBtn')}</button>
-                <button type="button" class="pmg-cbtn" id="pmg-cb-accept">${t('acceptBtn')}</button>
+                <button type="button" class="pmg-cbtn pmg-cbtn-primary" id="pmg-cb-accept">${t('acceptBtn')}</button>
             </div>
         `;
 
@@ -1308,13 +1433,13 @@
                 ${isChoicesMode ? `
                     <div class="pmg-cm-actions two-col">
                         <button type="button" class="pmg-cbtn" id="pmg-cm-optout-ads">${t('choicesOptOutBtn')}</button>
-                        <button type="button" class="pmg-cbtn pmg-cbtn-accent" id="pmg-cm-save">${t('choicesSaveBtn')}</button>
+                        <button type="button" class="pmg-cbtn pmg-cbtn-primary" id="pmg-cm-save">${t('choicesSaveBtn')}</button>
                     </div>
                 ` : `
                     <div class="pmg-cm-actions">
                         <button type="button" class="pmg-cbtn" id="pmg-cm-reject">${t('rejectBtn')}</button>
                         <button type="button" class="pmg-cbtn pmg-cbtn-accent" id="pmg-cm-save">${t('saveBtn')}</button>
-                        <button type="button" class="pmg-cbtn" id="pmg-cm-accept">${t('acceptBtn')}</button>
+                        <button type="button" class="pmg-cbtn pmg-cbtn-primary" id="pmg-cm-accept">${t('acceptBtn')}</button>
                     </div>
                 `}
 
