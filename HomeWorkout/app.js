@@ -43,10 +43,10 @@
   };
 
   const PLANS = [
-    { id: 'full', emoji: '🔥', name: 'Full Body', list: ['jacks','squat','pushup','lunge','crunch','climbers','plank'] },
-    { id: 'abs', emoji: '💪', name: 'Abs & Core', list: ['knees','crunch','raises','climbers','bridge','plank'] },
-    { id: 'legs', emoji: '🦵', name: 'Legs & Glutes', list: ['jacks','squat','lunge','bridge','knees','squat'] },
-    { id: 'upper', emoji: '🏋️', name: 'Chest & Arms', list: ['circles','pushup','dips','plank','pushup','dips'] }
+    { id: 'full', name: 'Full Body', list: ['jacks','squat','pushup','lunge','crunch','climbers','plank'] },
+    { id: 'abs', name: 'Abs & Core', list: ['knees','crunch','raises','climbers','bridge','plank'] },
+    { id: 'legs', name: 'Legs & Glutes', list: ['jacks','squat','lunge','bridge','knees','squat'] },
+    { id: 'upper', name: 'Chest & Arms', list: ['circles','pushup','dips','plank','pushup','dips'] }
   ];
   const LEVELS = { Beginner: { work: 20, rest: 15, rounds: 1 }, Intermediate: { work: 30, rest: 15, rounds: 2 }, Advanced: { work: 40, rest: 10, rounds: 3 } };
 
@@ -80,7 +80,7 @@
     $('levels').innerHTML = Object.keys(LEVELS).map((n) => `<button type="button" data-level="${n}" class="${n === level ? 'on' : ''}" aria-pressed="${n === level}">${n}</button>`).join('');
     $('plans').innerHTML = PLANS.map((p) => {
       const mins = Math.round(planSteps(p).reduce((a, s) => a + s.secs, 0) / 60);
-      return `<button type="button" class="plan" data-plan="${p.id}"><span class="emoji">${p.emoji}</span><span><b>${p.name}</b><small>${p.list.length} exercises · ${LEVELS[level].rounds} round(s) · about ${mins} min</small></span><span>▶</span></button>`;
+      return `<button type="button" class="plan" data-plan="${p.id}"><span class="plan-copy"><b>${p.name}</b><small>${p.list.length} exercises · ${LEVELS[level].rounds} round(s) · about ${mins} min</small></span><span class="plan-action">Start</span></button>`;
     }).join('');
   }
 
@@ -102,85 +102,85 @@
     osc.start(); osc.stop(audio.currentTime + 0.2);
   }
 
-  function figureMarkup(pose, small) {
-    const point = (i) => [pose[i * 2], pose[i * 2 + 1]];
-    const neck = point(1), hip = point(2);
-    const dx = hip[0] - neck[0], dy = hip[1] - neck[1];
-    const length = Math.hypot(dx, dy) || 1;
-    const px = -dy / length, py = dx / length;
-    const interpolate = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-    const centerAt = (t) => [neck[0] + dx * t, neck[1] + dy * t];
-    const sideAt = (t, width, side) => { const center = centerAt(t); return [center[0] + px * width * side, center[1] + py * width * side]; };
-    const fmt = (p) => p.join(' ');
-    const shoulderA = sideAt(.08, small ? 14 : 18, 1);
-    const shoulderB = sideAt(.08, small ? 14 : 18, -1);
-    const hipA = sideAt(.94, small ? 10 : 14, 1);
-    const hipB = sideAt(.94, small ? 10 : 14, -1);
-    const chestWidth = small ? 24 : 22, waistWidth = small ? 14 : 13;
-    const torso = `M${fmt(sideAt(.05, small ? 10 : 9, 1))}Q${fmt(sideAt(.12, small ? 22 : 22, 1))} ${fmt(sideAt(.24, chestWidth, 1))}L${fmt(sideAt(.62, waistWidth, 1))}Q${fmt(sideAt(.82, small ? 17 : 18, 1))} ${fmt(hipA)}L${fmt(hipB)}Q${fmt(sideAt(.82, small ? 17 : 18, -1))} ${fmt(sideAt(.62, waistWidth, -1))}L${fmt(sideAt(.24, chestWidth, -1))}Q${fmt(sideAt(.12, small ? 22 : 22, -1))} ${fmt(sideAt(.05, small ? 10 : 9, -1))}Z`;
-    const shirt = `M${fmt(sideAt(.12, small ? 12 : 19, 1))}Q${fmt(sideAt(.2, small ? 15 : 23, 1))} ${fmt(sideAt(.31, small ? 14 : 21, 1))}L${fmt(sideAt(.72, small ? 9 : 14, 1))}L${fmt(sideAt(.82, small ? 10 : 16, 1))}L${fmt(sideAt(.82, small ? 10 : 16, -1))}L${fmt(sideAt(.72, small ? 9 : 14, -1))}L${fmt(sideAt(.31, small ? 14 : 21, -1))}Q${fmt(sideAt(.2, small ? 15 : 23, -1))} ${fmt(sideAt(.12, small ? 12 : 19, -1))}Z`;
-    const limbWidth = small ? 15 : 14;
-    const head = point(0), headRadius = small ? 12 : 15;
-    const joint = (i, radius) => { const [x, y] = point(i); return `<circle cx="${x}" cy="${y}" r="${radius}" fill="url(#skin)" stroke="#737983" stroke-width="${small ? .7 : 1.2}"/>`; };
-    const segment = (a, b, width, color) => `<path d="M${fmt(a)}L${fmt(b)}" fill="none" stroke="#626872" stroke-width="${width + (small ? 2 : 4)}" stroke-linecap="round"/><path d="M${fmt(a)}L${fmt(b)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/><path d="M${fmt(a)}L${fmt(b)}" fill="none" stroke="url(#skinShine)" stroke-width="${Math.max(1, width * .2)}" stroke-linecap="round" opacity=".8"/>`;
-    const legArt = [
-      segment(hipA, point(7), limbWidth + 2, 'url(#skin)'), segment(point(7), point(8), limbWidth, 'url(#skin)'),
-      segment(hipB, point(9), limbWidth + 2, 'url(#skin)'), segment(point(9), point(10), limbWidth, 'url(#skin)')
-    ].join('');
-    const armArt = [
-      segment(shoulderA, point(3), limbWidth, 'url(#skin)'), segment(point(3), point(4), limbWidth - 2, 'url(#skin)'),
-      segment(shoulderB, point(5), limbWidth, 'url(#skin)'), segment(point(5), point(6), limbWidth - 2, 'url(#skin)')
-    ].join('');
-    const shorts = `M${fmt(hipA)}Q${fmt(sideAt(.99, small ? 8 : 14, 1))} ${fmt(interpolate(hipA, point(7), .28))}L${fmt(interpolate(hipB, point(9), .28))}Q${fmt(sideAt(.99, small ? 8 : 14, -1))} ${fmt(hipB)}Z`;
-    const shoe = (foot) => {
-      const end = [foot[0] + (small ? 7 : 10), foot[1] + 2];
-      return segment(foot, end, small ? 5 : 8, 'url(#shoe)') +
-        `<path d="M${foot[0] - 2} ${foot[1] + (small ? 3 : 5)}L${end[0] + 2} ${end[1] + (small ? 3 : 5)}" stroke="#e9e5e2" stroke-width="${small ? 1 : 1.5}" stroke-linecap="round"/>`;
-    };
-    const shoeA = point(8), shoeB = point(10);
-    const shoes = shoe(shoeA) + shoe(shoeB);
-    const headShape = `<circle cx="${head[0]}" cy="${head[1]}" r="${headRadius}" fill="url(#skin)" stroke="#737983" stroke-width="${small ? 1 : 1.4}"/>`;
-    const ears = `<circle cx="${head[0] - headRadius + 1}" cy="${head[1] + 1}" r="${small ? 3 : 4}" fill="url(#skin)" stroke="#88513e" stroke-width="${small ? .7 : 1}"/><circle cx="${head[0] + headRadius - 1}" cy="${head[1] + 1}" r="${small ? 3 : 4}" fill="url(#skin)" stroke="#88513e" stroke-width="${small ? .7 : 1}"/>`;
-    const eyes = small ? '' : `<g><ellipse cx="${head[0] - 4}" cy="${head[1] + 1}" rx="3.3" ry="4.3" fill="#fffaf4"/><ellipse cx="${head[0] + 4}" cy="${head[1] + 1}" rx="3.3" ry="4.3" fill="#fffaf4"/><ellipse cx="${head[0] - 3.4}" cy="${head[1] + 1.3}" rx="1.8" ry="2.6" fill="#68412e"/><ellipse cx="${head[0] + 4.6}" cy="${head[1] + 1.3}" rx="1.8" ry="2.6" fill="#68412e"/><circle cx="${head[0] - 3}" cy="${head[1]}" r="1" fill="#fff"/><circle cx="${head[0] + 5}" cy="${head[1]}" r="1" fill="#fff"/><path d="M${head[0] - 7} ${head[1] - 4}q3 -2 6 0M${head[0] + 1} ${head[1] - 4}q3 -2 6 0" fill="none" stroke="#38251f" stroke-width="1.5" stroke-linecap="round"/><path d="M${head[0] - 2} ${head[1] + 5}q2 1 4 0" fill="none" stroke="#9b5948" stroke-width="1" stroke-linecap="round"/><path d="M${head[0] - 8} ${head[1] + 5}q2 2 4 1M${head[0] + 4} ${head[1] + 6}q2 1 4 -1" fill="none" stroke="#e99d83" stroke-width="1.2" stroke-linecap="round" opacity=".75"/></g>`;
-    const hair = `<path d="M${head[0] - headRadius} ${head[1] + 1}Q${head[0] - headRadius - 2} ${head[1] - headRadius + 1} ${head[0] - 3} ${head[1] - headRadius}Q${head[0] + 12} ${head[1] - headRadius - 4} ${head[0] + headRadius} ${head[1] - 3}Q${head[0] + 9} ${head[1] - 5} ${head[0] + 1} ${head[1] - 8}Q${head[0] - 4} ${head[1] - 2} ${head[0] - headRadius} ${head[1] + 1}Z" fill="url(#hair)" stroke="#251e22" stroke-width="${small ? .7 : 1}"/><path d="M${head[0] - 8} ${head[1] - 11}Q${head[0] + 1} ${head[1] - 18} ${head[0] + 11} ${head[1] - 11}" fill="none" stroke="#78666b" stroke-width="${small ? 1 : 1.3}" stroke-linecap="round" opacity=".7"/>`;
-    const defs = `<defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f2f4"/><stop offset=".5" stop-color="#aeb4bd"/><stop offset="1" stop-color="#777e89"/></linearGradient><linearGradient id="skinShine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="shirt" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fffdf8"/><stop offset=".55" stop-color="#e4e6e9"/><stop offset="1" stop-color="#aeb6c0"/></linearGradient><linearGradient id="shorts" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555b65"/><stop offset=".55" stop-color="#353a43"/><stop offset="1" stop-color="#20242c"/></linearGradient><linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#606670"/><stop offset="1" stop-color="#30343c"/></linearGradient></defs>`;
-    const neckArt = segment(interpolate(head, point(1), .62), point(1), small ? 7 : 9, 'url(#skin)');
-    const joints = `${joint(3, small ? 3 : 4)}${joint(5, small ? 3 : 4)}${joint(7, small ? 3 : 4)}${joint(9, small ? 3 : 4)}${joint(4, small ? 3 : 4)}${joint(6, small ? 3 : 4)}`;
-    const shirtArt = `<path d="${shirt}" fill="url(#shirt)" stroke="#838b95" stroke-width="${small ? .8 : 1.4}" stroke-linejoin="round"/><path d="M${fmt(sideAt(.17, small ? 7 : 10, 1))}Q${fmt(centerAt(.25))} ${fmt(sideAt(.17, small ? 7 : 10, -1))}" fill="none" stroke="#a2aab2" stroke-width="${small ? 1 : 1.5}"/><path d="M${fmt(sideAt(.78, small ? 9 : 14, 1))}L${fmt(sideAt(.78, small ? 9 : 14, -1))}" fill="none" stroke="#fff" stroke-width="${small ? .8 : 1.2}" opacity=".75"/>${small ? '' : `<path d="M${fmt(centerAbs(.43, 0))}l0 6" stroke="#b3bac2" stroke-width="1.2" stroke-linecap="round"/><circle cx="${centerAbs(.43, 0)[0]}" cy="${centerAbs(.43, 0)[1] + 8}" r="1.2" fill="#f97316"/>`}`;
-    const shortsArt = `<path d="${shorts}" fill="url(#shorts)" stroke="#101720" stroke-width="${small ? 1 : 1.7}" stroke-linejoin="round"/><path d="M${fmt(hipA)}L${fmt(hipB)}" fill="none" stroke="#687485" stroke-width="${small ? 1 : 1.6}"/><path d="M${fmt(interpolate(hipA, point(7), .3))}L${fmt(interpolate(hipB, point(9), .3))}" fill="none" stroke="#586473" stroke-width="${small ? 1 : 1.3}"/>`;
-    return `${defs}${legArt}${shoes}<path d="${torso}" fill="url(#skin)" stroke="#737983" stroke-width="${small ? 1 : 1.5}" stroke-linejoin="round"/>${shortsArt}${armArt}${neckArt}${joints}${ears}${headShape}`;
-  }
-
-  const STEP_CAPTIONS = {
-    jacks: ['Stand tall', 'Open your arms', 'Reach wide', 'Close with control'],
-    knees: ['Run tall', 'Lift a knee', 'Switch sides', 'Set your foot down'],
-    squat: ['Stand tall', 'Sit back', 'Reach the bottom', 'Stand back up'],
-    lunge: ['Stand tall', 'Step forward', 'Lower both knees', 'Push back to start'],
-    bridge: ['Lie on your back', 'Drive hips up', 'Squeeze at the top', 'Lower with control'],
-    pushup: ['Start in plank', 'Bend your elbows', 'Lower your chest', 'Press back up'],
-    dips: ['Support your weight', 'Bend your elbows', 'Lower your hips', 'Press to start'],
-    circles: ['Raise your arms', 'Circle forward', 'Circle through', 'Return smoothly'],
-    crunch: ['Lie back', 'Curl shoulders up', 'Pause at the top', 'Lower slowly'],
-    raises: ['Start with legs low', 'Lift both legs', 'Reach the top', 'Lower slowly'],
-    climbers: ['Start in plank', 'Drive a knee in', 'Switch legs', 'Extend back'],
-    plank: ['Set forearms down', 'Brace your core', 'Hold steady', 'Keep breathing']
+  const STEP_INSTRUCTIONS = {
+    jacks: [
+      ['Stand tall', 'Stand upright with your feet together and arms relaxed at your sides.'],
+      ['Jump open', 'Jump your feet apart as you sweep both arms out and overhead.'],
+      ['Reach up', 'Land with feet wide, knees soft, and hands reaching above your head.'],
+      ['Close gently', 'Jump your feet together and lower your arms back to your sides.']
+    ],
+    knees: [
+      ['Get ready', 'Stand tall with your feet hip-width apart and elbows bent.'],
+      ['Lift one knee', 'Raise one knee toward hip height while bringing the opposite arm forward.'],
+      ['Switch sides', 'Set that foot down softly and lift the other knee with the opposite arm.'],
+      ['Keep alternating', 'Continue switching sides at a steady pace, staying upright and landing softly.']
+    ],
+    squat: [
+      ['Set your stance', 'Stand with feet about shoulder-width apart and toes turned slightly outward.'],
+      ['Sit back', 'Bend your knees and hips as if reaching your hips toward a chair behind you.'],
+      ['Reach a comfortable depth', 'Keep your chest lifted and knees tracking in the same direction as your toes.'],
+      ['Stand tall', 'Press through your whole foot to straighten your legs and return to standing.']
+    ],
+    lunge: [
+      ['Stand ready', 'Stand tall with feet hip-width apart and hands relaxed by your sides.'],
+      ['Step forward', 'Take a comfortable step forward while keeping your upper body upright.'],
+      ['Lower with control', 'Bend both knees until they are comfortably bent; keep the front knee over the foot.'],
+      ['Push back', 'Press through the front foot to return to standing, then switch legs next time.']
+    ],
+    bridge: [
+      ['Lie down', 'Lie on your back with knees bent, feet flat, and arms resting by your sides.'],
+      ['Lift your hips', 'Press through your heels and gently raise your hips toward the ceiling.'],
+      ['Make a straight line', 'Pause when your shoulders, hips, and knees form a comfortable diagonal line.'],
+      ['Lower slowly', 'Bring your hips back to the floor with control, then repeat.']
+    ],
+    pushup: [
+      ['Set your hands', 'Start in a high plank with hands just wider than your shoulders and body straight.'],
+      ['Bend your elbows', 'Bend your elbows back at an angle and lower your body as one unit.'],
+      ['Lower comfortably', 'Bring your chest toward the floor without letting your hips sag or rise.'],
+      ['Press back up', 'Push the floor away until your arms straighten; use your knees if needed.']
+    ],
+    dips: [
+      ['Sit and place your hands', 'Sit with knees bent and feet flat; place your hands on the floor beside your hips.'],
+      ['Bend your elbows', 'Shift your weight into your hands and bend your elbows to lower your hips slightly.'],
+      ['Lower carefully', 'Keep your shoulders relaxed and lower only as far as feels comfortable.'],
+      ['Press to start', 'Push through your hands to straighten your arms and lift your hips back up.']
+    ],
+    circles: [
+      ['Stand tall', 'Stand comfortably with your arms relaxed and shoulders down.'],
+      ['Raise your arms', 'Lift both arms out to the sides until they are near shoulder height.'],
+      ['Make small circles', 'Keep your arms long and draw small, controlled circles with your hands.'],
+      ['Reverse direction', 'Continue smoothly, then circle the other way without shrugging your shoulders.']
+    ],
+    crunch: [
+      ['Lie on your back', 'Bend your knees, place your feet flat, and rest your hands lightly across your chest.'],
+      ['Curl upward', 'Gently tighten your abdomen and lift your head and shoulders from the floor.'],
+      ['Pause briefly', 'Look toward the ceiling and keep your lower back comfortably supported.'],
+      ['Lower slowly', 'Bring your shoulders back down with control; do not pull on your neck.']
+    ],
+    raises: [
+      ['Lie flat', 'Lie on your back with legs extended and hands by your sides or under your hips.'],
+      ['Lift your legs', 'Keeping your legs together, raise them toward the ceiling without swinging.'],
+      ['Pause near the top', 'Stop at a comfortable height while keeping your lower back gently pressed down.'],
+      ['Lower with control', 'Slowly lower your legs without letting your back arch; bend your knees if needed.']
+    ],
+    climbers: [
+      ['Start in a high plank', 'Place your hands under your shoulders and make a straight line from head to heels.'],
+      ['Drive one knee forward', 'Bring one knee toward your chest while keeping your hands planted.'],
+      ['Switch legs', 'Send that foot back and bring the other knee forward in one smooth movement.'],
+      ['Keep your hips steady', 'Continue alternating at a controlled pace without bouncing your hips.']
+    ],
+    plank: [
+      ['Set your forearms', 'Place your forearms on the floor with elbows below your shoulders.'],
+      ['Extend your legs', 'Step your feet back and support your weight on your forearms and toes.'],
+      ['Make a straight line', 'Keep your head, back, hips, and heels aligned; gently brace your abdomen.'],
+      ['Breathe and hold', 'Keep breathing steadily and hold only as long as you can maintain good form.']
+    ]
   };
 
   function drawStepSequence(key) {
-    const [, , start, finish] = EX[key];
-    const frames = [0, .35, 1, .65];
-    $('step-board').innerHTML = frames.map((t, i) => {
-      const pose = start.map((value, point) => value + (finish[point] - value) * t);
-      const xs = [], ys = [];
-      for (let point = 0; point < pose.length; point += 2) {
-        xs.push(pose[point]);
-        ys.push(pose[point + 1]);
-      }
-      const minX = Math.min(...xs) - 18, maxX = Math.max(...xs) + 18;
-      const minY = Math.min(...ys) - 18, maxY = Math.max(...ys) + 14;
-      const viewBox = `${minX} ${minY} ${Math.max(70, maxX - minX)} ${Math.max(70, maxY - minY)}`;
-      return `<article class="step-card"><div class="step-heading"><span class="step-number">${i + 1}</span><strong>${STEP_CAPTIONS[key][i]}</strong></div><svg viewBox="${viewBox}" aria-hidden="true">${figureMarkup(pose, true)}</svg><span class="step-caption">${i === 3 ? 'Repeat the motion' : `Step ${i + 1} of 4`}</span></article>`;
-    }).join('');
+    $('step-board').innerHTML = STEP_INSTRUCTIONS[key].map(([title, description], i) =>
+      `<article class="step-card"><span class="step-number">${i + 1}</span><div class="step-copy"><h3>${title}</h3><p>${description}</p></div></article>`
+    ).join('');
   }
 
   function enter(i) {
