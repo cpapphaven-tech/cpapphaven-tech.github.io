@@ -540,16 +540,13 @@ body.as-body {
     text-overflow: ellipsis;
 }
 
-.as-list-rating {
+.as-list-price {
     display: flex;
     align-items: center;
-    gap: 3px;
     margin-top: 4px;
     font-size: 0.7rem;
     color: var(--as-text3);
 }
-
-.as-list-stars { color: var(--as-yellow); }
 
 .as-list-action {
     flex-shrink: 0;

@@ -14,7 +14,6 @@ window.PMG_APPS = [
     emoji: '🧘',
     href: 'Meditation/index.html',
     badge: 'new',
-    rating: '4.9',
     price: 'Free',
     gradient: 'linear-gradient(135deg, #2e1065 0%, #1e3a8a 52%, #0e7490 100%)',
     accent: '#a78bfa',
