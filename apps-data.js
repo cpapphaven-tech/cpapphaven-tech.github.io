@@ -19,5 +19,19 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #2e1065 0%, #1e3a8a 52%, #0e7490 100%)',
     accent: '#a78bfa',
     features: ['Daily calm session', 'Voice & duration picker', 'Background sounds', 'Sleep soundscapes']
+  },
+  {
+    id: 'home-workout',
+    name: 'Home Workout – No Equipment',
+    shortName: 'Home Workout',
+    tagline: 'Free bodyweight routines with clear written steps, a guided timer and plans for every fitness level.',
+    genre: 'Health & Fitness',
+    icon: 'HomeWorkout/icon.svg',
+    emoji: '🏋️',
+    href: 'HomeWorkout/index.html',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #0f766e 0%, #14532d 52%, #334155 100%)',
+    accent: '#5eead4',
+    features: ['Full-body plans', 'Clear written steps', 'Guided workout timer', 'All fitness levels']
   }
 ];
