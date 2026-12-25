@@ -145,20 +145,92 @@ body.as-body {
     background: rgba(10,132,255,0.1);
 }
 
-/* Mobile header: hide desktop tabs below 480px to avoid crowding */
-@media (max-width: 479px) {
-    .as-desktop-tabs {
-        display: none;
+/* ── HEADER TABS (always visible: 🎮 Games · 📱 Apps · 🔥 Trending) ── */
+.as-desktop-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.as-desktop-tab-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--as-text2);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--as-font);
+    padding: 7px 13px;
+    border-radius: 50px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.as-desktop-tab-btn.active {
+    color: #fff;
+    background: var(--as-blue);
+    border-color: transparent;
+}
+
+.as-desktop-tab-btn:hover:not(.active) {
+    color: var(--as-text);
+    background: rgba(255,255,255,0.12);
+}
+
+/* Mobile / tablet: two-row header — logo + search on top, tabs below */
+@media (max-width: 767px) {
+    .as-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 12px 0;
+        row-gap: 8px;
+        column-gap: 10px;
     }
+
     .as-header-logo {
-        font-size: 1.1rem;
+        order: 1;
+        font-size: 1.2rem;
+    }
+
+    .as-header-search {
+        order: 2;
+        flex: 1 1 140px;
+    }
+
+    .as-desktop-tabs {
+        order: 3;
+        flex: 1 0 100%;
+        overflow-x: auto;
+        padding: 0 0 8px;
+        gap: 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .as-desktop-tabs::-webkit-scrollbar { display: none; }
+
+    .as-desktop-tab-btn {
+        flex: 0 0 auto;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 14px;
     }
 }
 
-/* Desktop: cap search width */
+/* Desktop: cap search width + fit tabs on one row */
 @media (min-width: 768px) {
     .as-header-search {
         max-width: 400px;
+    }
+
+    .as-desktop-tab-btn {
+        font-size: 0.85rem;
+        padding: 7px 15px;
     }
 }
 
@@ -655,32 +727,21 @@ body.as-body {
     /* Desktop top tabs instead of bottom bar */
     .as-desktop-tabs {
         display: flex;
-        gap: 4px;
+        gap: 6px;
         flex-shrink: 0;
+        margin-right: auto;
+        overflow: visible;
+        padding: 0;
     }
 
     .as-desktop-tab-btn {
-        background: none;
-        border: none;
-        color: var(--as-text3);
+        padding: 7px 15px;
         font-size: 0.85rem;
-        font-weight: 600;
-        padding: 6px 16px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-family: var(--as-font);
-        transition: all 0.2s;
-        white-space: nowrap;
     }
 
     .as-desktop-tab-btn.active {
-        color: var(--as-text);
-        background: var(--as-bg3);
-    }
-
-    .as-desktop-tab-btn:hover:not(.active) {
-        color: var(--as-text2);
-        background: rgba(255,255,255,0.05);
+        color: #fff;
+        background: var(--as-blue);
     }
 
     .as-grid {
@@ -891,3 +952,238 @@ body.as-body {
 }
 
 /* Ad is flush to the absolute screen bottom on all screen sizes */
+
+/* ── APPS TAB ───────────────────────────────────── */
+.as-apps-head {
+    margin-top: 22px;
+}
+
+.as-apps-sub {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--as-text3);
+    line-height: 1.55;
+    max-width: 620px;
+}
+
+.as-apps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px 16px 0;
+}
+
+.as-app-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 24px;
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    min-height: 250px;
+    isolation: isolate;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.as-app-card::before,
+.as-app-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.as-app-card::before {
+    width: 230px;
+    height: 230px;
+    top: -115px;
+    right: -70px;
+}
+
+.as-app-card::after {
+    width: 160px;
+    height: 160px;
+    bottom: -85px;
+    left: -45px;
+    background: rgba(255,255,255,0.06);
+}
+
+.as-app-card:hover { transform: translateY(-2px); }
+.as-app-card:active { transform: scale(0.985); }
+
+.as-app-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.as-app-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.as-app-icon-fallback {
+    display: grid;
+    place-items: center;
+    font-size: 1.9rem;
+}
+
+.as-app-card-head {
+    flex: 1;
+    min-width: 0;
+}
+
+.as-app-card-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+}
+
+.as-app-card-genre {
+    margin-top: 3px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.78);
+}
+
+.as-app-card .as-badge { flex-shrink: 0; }
+
+.as-app-card-fullname {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: rgba(255,255,255,0.85);
+}
+
+.as-app-card-tagline {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.86);
+    max-width: 52ch;
+}
+
+.as-app-card-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.as-app-card-features span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 50px;
+    background: rgba(0,0,0,0.24);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.92);
+    white-space: nowrap;
+}
+
+.as-app-card-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.as-app-card-price {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.78);
+}
+
+.as-app-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: #fff;
+    color: #1b1240;
+    font-size: 0.86rem;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    transition: transform 0.15s ease;
+}
+
+.as-app-card:hover .as-app-open-btn { transform: translateX(2px); }
+
+.as-apps-more { margin-top: 18px; }
+
+.as-apps-more-box {
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.14);
+    color: var(--as-text3);
+    font-size: 0.84rem;
+}
+
+/* Apps in global search results */
+.as-search-apps-label {
+    padding: 14px 0 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--as-text3);
+}
+
+.as-app-result-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.08);
+    font-size: 1.6rem;
+}
+
+.as-app-result-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .as-apps-head { margin-top: 30px; }
+
+    .as-apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px 32px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .as-apps-grid {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}

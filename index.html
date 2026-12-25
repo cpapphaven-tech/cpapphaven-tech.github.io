@@ -41,15 +41,16 @@
 <header class="as-header">
   <a href="index.html" class="as-header-logo">PlayMix</a>
 
-  <!-- Only Games tab in header now; Wisdom moved to category pills -->
+  <!-- Top tabs: Games, Apps and Trending -->
   <div class="as-desktop-tabs" id="desktop-tabs">
     <button class="as-desktop-tab-btn active" onclick="switchTab('games',this)" id="dtab-games">🎮 Games</button>
+    <button class="as-desktop-tab-btn" onclick="switchTab('apps',this)" id="dtab-apps">📱 Apps</button>
     <a href="TrendingGames/index.html" class="as-desktop-tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🔥 Trending</a>
   </div>
 
   <div class="as-header-search">
     <span class="as-header-search-icon">🔍</span>
-    <input type="text" id="global-search" placeholder="Search games…" autocomplete="off" oninput="onSearch(this.value)">
+    <input type="text" id="global-search" placeholder="Search games &amp; apps…" autocomplete="off" oninput="onSearch(this.value)">
   </div>
 </header>
 
@@ -123,6 +124,11 @@
 
   </div>
 
+  <!-- APPS TAB -->
+  <div id="tab-apps" class="as-tab-panel">
+    <div id="apps-content"></div>
+  </div>
+
   <!-- REELS TAB -->
   <div id="tab-reels" class="as-tab-panel">
     <div id="reels-sections" style="padding-top:16px;"></div>
@@ -194,6 +200,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20260526_01"></script>
+<script src="apps-data.js?v=20261224_01"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -351,6 +358,55 @@ function renderSections() {
   }
 }
 
+// ── Apps tab ───────────────────────────────────────
+function appCardHTML(app) {
+  const badge = app.badge ? BADGE_MAP[app.badge] || '' : '';
+  const icon = app.icon
+    ? `<img src="${app.icon}" alt="" class="as-app-icon" loading="lazy" onerror="this.outerHTML='<span class=&quot;as-app-icon as-app-icon-fallback&quot;>${app.emoji || '📱'}</span>'">`
+    : `<span class="as-app-icon as-app-icon-fallback">${app.emoji || '📱'}</span>`;
+  return `
+    <a href="${app.href}" class="as-app-card" style="background:${app.gradient || '#1c1c1e'}">
+      <div class="as-app-card-top">
+        ${icon}
+        <div class="as-app-card-head">
+          <div class="as-app-card-name">${app.shortName || app.name}</div>
+          <div class="as-app-card-genre">${app.genre || 'App'}${app.rating ? ` · ★ ${app.rating}` : ''}</div>
+        </div>
+        ${badge}
+      </div>
+      <div class="as-app-card-fullname">${app.name}</div>
+      <p class="as-app-card-tagline">${app.tagline || ''}</p>
+      ${Array.isArray(app.features) && app.features.length ? `<div class="as-app-card-features">${app.features.map(f => `<span>${f}</span>`).join('')}</div>` : ''}
+      <div class="as-app-card-foot">
+        <span class="as-app-card-price">${app.price || 'Free'}</span>
+        <span class="as-app-open-btn">Open App ${app.ctaArrow || '→'}</span>
+      </div>
+    </a>
+  `;
+}
+
+function renderApps() {
+  const wrap = document.getElementById('apps-content');
+  if (!wrap) return;
+  const apps = window.PMG_APPS || [];
+  if (!apps.length) {
+    wrap.innerHTML = `<div class="as-section" style="padding-top:24px;"><div class="as-search-empty"><div class="icon">📱</div><h3>No apps yet</h3><p>New apps are coming soon</p></div></div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <div class="as-section as-apps-head">
+      <div class="as-section-header" style="margin-bottom:4px;">
+        <span class="as-section-title">📱 Apps</span>
+      </div>
+      <p class="as-apps-sub">Free browser apps from PlayMixGames — no download, no sign-up. Just open and use.</p>
+    </div>
+    <div class="as-apps-grid">${apps.map(appCardHTML).join('')}</div>
+    <div class="as-section as-apps-more">
+      <div class="as-apps-more-box">✨ More useful apps are on the way. Check back soon!</div>
+    </div>
+  `;
+}
+
 // ── Tab switching ──────────────────────────────────
 window.switchTab = function(tab, btnEl, mobBtnId) {
   activeTab = tab;
@@ -374,6 +430,7 @@ window.switchTab = function(tab, btnEl, mobBtnId) {
   if (si) si.value = '';
   document.getElementById('search-results')?.classList.remove('active');
   document.getElementById('tab-games')?.classList.toggle('active', tab==='games');
+  document.getElementById('tab-apps')?.classList.toggle('active', tab==='apps');
   document.getElementById('tab-reels')?.classList.toggle('active', tab==='reels');
 };
 
@@ -403,34 +460,65 @@ window.onSearch = function(val) {
   const list = document.getElementById('search-results-list');
   const title = document.getElementById('search-results-title');
   const mainContent = document.getElementById('tab-games');
+  const appsContent = document.getElementById('tab-apps');
   const reelsContent = document.getElementById('tab-reels');
 
   if (!q) {
     searchWrap.classList.remove('active');
     mainContent.classList.toggle('active', activeTab==='games');
+    appsContent?.classList.toggle('active', activeTab==='apps');
     reelsContent.classList.toggle('active', activeTab==='reels');
     return;
   }
 
   searchWrap.classList.add('active');
   mainContent.classList.remove('active');
+  appsContent?.classList.remove('active');
   reelsContent.classList.remove('active');
 
   const all = window.PMG_DATA.sections.flatMap(s => s.items);
   const results = all.filter(item =>
     item.name.toLowerCase().includes(q) || item.genre.toLowerCase().includes(q)
   );
+  const appResults = (window.PMG_APPS || []).filter(app =>
+    (app.name || '').toLowerCase().includes(q) ||
+    (app.genre || '').toLowerCase().includes(q) ||
+    (app.tagline || '').toLowerCase().includes(q) ||
+    (app.features || []).join(' ').toLowerCase().includes(q)
+  );
 
-  title.textContent = results.length ? `Results for "${val}"` : 'No results found';
-  list.innerHTML = results.length
-    ? renderTopList(results, 20)
-    : `<div class="as-search-empty"><div class="icon">🔍</div><h3>No games found</h3><p>Try a different keyword</p></div>`;
+  const total = results.length + appResults.length;
+  title.textContent = total ? `Results for "${val}"` : 'No results found';
+  list.innerHTML = total ? `
+    ${results.length ? renderTopList(results, 20) : ''}
+    ${appResults.length ? `
+      <div class="as-search-apps-label">📱 Apps</div>
+      ${appResults.map(app => `
+        <a href="${app.href}" class="as-list-item as-app-result">
+          <span class="as-app-result-icon">${app.icon ? `<img src="${app.icon}" alt="" loading="lazy">` : (app.emoji || '📱')}</span>
+          <div class="as-list-info">
+            <div class="as-list-name">${app.name}</div>
+            <div class="as-list-genre">${app.genre || 'App'} · ${app.tagline || ''}</div>
+            <div class="as-list-rating"><span class="as-list-stars">★★★★★</span><span>Free</span></div>
+          </div>
+          <div class="as-list-action"><button class="as-play-btn">OPEN</button></div>
+        </a>`).join('')}
+    ` : ''}
+  ` : `<div class="as-search-empty"><div class="icon">🔍</div><h3>No games or apps found</h3><p>Try a different keyword</p></div>`;
 };
 
 // ── Init ───────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   renderFeatured();
   renderSections();
+  renderApps();
+
+  // Deep link: index.html?tab=apps opens the Apps tab
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'apps') switchTab('apps', document.getElementById('dtab-apps'));
+    else if (params.get('tab') === 'reels') switchTab('reels', document.getElementById('dtab-reels'));
+  } catch (e) {}
   
   // Calculate and display real total games count
   const allItems = window.PMG_DATA.sections.flatMap(s => s.items);

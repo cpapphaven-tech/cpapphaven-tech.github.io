@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painterly misty green forest valley with sunbeams and a stream">
+  <defs>
+    <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ccfbf1"/>
+      <stop offset=".5" stop-color="#99f6e4"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="fGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff7cc" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#fde68a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fHillA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="fHillB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="fHillC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#065f46"/>
+      <stop offset="1" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="fStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="fGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .08 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="600" fill="url(#fSky)"/>
+
+  <!-- sun + glow -->
+  <circle cx="820" cy="120" r="190" fill="url(#fGlow)"/>
+  <circle cx="820" cy="120" r="58" fill="#fef3c7"/>
+
+  <!-- soft clouds -->
+  <g fill="#fff" opacity=".8">
+    <path d="M90 130 q16 -34 58 -28 q22 -28 68 -14 q42 -6 52 26 q40 4 36 28 q-4 22 -50 20 l-136 0 q-42 0 -28 -32z"/>
+    <path d="M420 80 q12 -24 44 -20 q18 -20 48 -10 q30 -4 38 20 q30 2 26 20 l-140 0 q-26 0 -16 -10z" opacity=".75"/>
+  </g>
+
+  <!-- sunbeams -->
+  <g fill="#fef9c3" opacity=".22">
+    <path d="M800 130 L420 600 L560 600 Z"/>
+    <path d="M830 130 L650 600 L780 600 Z"/>
+    <path d="M860 130 L900 600 L1010 600 Z"/>
+  </g>
+
+  <!-- misty far hills -->
+  <path d="M0 320 C140 260 260 296 400 272 C540 248 660 300 800 284 C920 270 1020 290 1100 268 L1100 600 L0 600 Z" fill="#99f6e4" opacity=".85"/>
+  <path d="M0 352 C160 300 300 336 460 314 C620 292 760 338 920 320 C1000 310 1060 318 1100 312 L1100 600 L0 600 Z" fill="url(#fHillA)" opacity=".92"/>
+
+  <!-- distant pines row -->
+  <g fill="#0d9488" opacity=".8">
+    <path d="M60 340 l18 -52 18 52z M104 334 l16 -46 16 46z M300 322 l18 -50 18 50z M344 318 l15 -44 15 44z M560 322 l18 -52 18 52z M604 326 l16 -46 16 46z M900 332 l18 -50 18 50z M944 330 l15 -42 15 42z"/>
+  </g>
+
+  <!-- mid hills -->
+  <path d="M0 420 C150 366 300 402 460 384 C620 366 780 410 950 388 C1010 380 1060 386 1100 380 L1100 600 L0 600 Z" fill="url(#fHillB)"/>
+  <path d="M0 420 C150 366 300 402 460 384 C620 366 780 410 950 388 C1010 380 1060 386 1100 380" fill="none" stroke="#6ee7b7" stroke-width="7" opacity=".45" stroke-linecap="round"/>
+
+  <!-- mist band -->
+  <g fill="#ecfeff" opacity=".28">
+    <ellipse cx="280" cy="420" rx="320" ry="26"/>
+    <ellipse cx="820" cy="404" rx="300" ry="24"/>
+  </g>
+
+  <!-- mid pines -->
+  <g fill="#065f46">
+    <path d="M40 470 l30 -84 30 84z M70 416 l24 -66 24 66z M150 456 l26 -74 26 74z M196 462 l24 -66 24 66z"/>
+    <path d="M900 470 l30 -86 30 86z M944 418 l24 -68 24 68z M1010 462 l28 -78 28 78z"/>
+  </g>
+
+  <!-- stream -->
+  <path d="M520 392 C500 440 610 462 570 506 C532 548 420 560 360 600 L640 600 C640 558 690 528 660 486 C628 442 566 430 556 392 Z" fill="url(#fStream)" opacity=".92"/>
+  <path d="M536 420 q40 30 20 66 M620 500 q-20 38 -90 70" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+
+  <!-- near hills -->
+  <path d="M0 500 C130 456 260 486 400 474 C470 468 510 480 540 492 L500 600 L0 600 Z" fill="url(#fHillC)"/>
+  <path d="M1100 478 C990 462 870 488 740 506 C686 514 650 540 630 600 L1100 600 Z" fill="url(#fHillC)"/>
+  <path d="M0 500 C130 456 260 486 400 474 C460 468 500 478 530 490" fill="none" stroke="#34d399" stroke-width="7" opacity=".45" stroke-linecap="round"/>
+
+  <!-- foreground pines (left) -->
+  <g>
+    <rect x="86" y="520" width="14" height="80" rx="5" fill="#3f2d1f"/>
+    <path d="M93 380 L152 484 L34 484 Z" fill="#064e3b"/>
+    <path d="M93 428 L164 548 L22 548 Z" fill="#065f46"/>
+    <path d="M93 474 L176 600 L10 600 Z" fill="#022c22"/>
+    <path d="M60 470 L93 420 L126 470" fill="none" stroke="#34d399" stroke-width="5" opacity=".5" stroke-linecap="round"/>
+  </g>
+  <!-- foreground pines (right) -->
+  <g>
+    <rect x="1016" y="530" width="14" height="70" rx="5" fill="#3f2d1f"/>
+    <path d="M1023 400 L1078 500 L968 500 Z" fill="#064e3b"/>
+    <path d="M1023 448 L1090 560 L956 560 Z" fill="#065f46"/>
+    <path d="M1023 494 L1100 600 L946 600 Z" fill="#022c22"/>
+    <path d="M992 486 L1023 440 L1054 486" fill="none" stroke="#34d399" stroke-width="5" opacity=".5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ferns + flowers -->
+  <g>
+    <path d="M210 600 C206 566 214 540 232 518 C246 544 242 574 230 600 Z" fill="#10b981"/>
+    <path d="M250 600 C244 570 250 548 266 528 C278 550 274 578 264 600 Z" fill="#34d399"/>
+    <path d="M860 600 C856 572 866 548 884 530 C896 552 890 578 878 600 Z" fill="#10b981"/>
+    <path d="M520 560 q30 40 100 40 q60 0 100 -22" fill="none" stroke="#0b3b2e" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+  </g>
+  <g>
+    <circle cx="320" cy="566" r="7" fill="#fde047"/><circle cx="352" cy="588" r="6" fill="#fbcfe8"/><circle cx="762" cy="578" r="7" fill="#fde047"/><circle cx="800" cy="592" r="6" fill="#f9a8d4"/><circle cx="440" cy="588" r="6" fill="#fde68a"/><circle cx="660" cy="590" r="6" fill="#fbcfe8"/>
+  </g>
+
+  <!-- tiny fireflies -->
+  <g fill="#fef08a">
+    <circle cx="360" cy="330" r="4"/><circle cx="700" cy="316" r="4"/><circle cx="620" cy="360" r="3.4"/><circle cx="450" cy="370" r="3.4"/><circle cx="840" cy="340" r="4"/>
+  </g>
+
+  <rect width="1100" height="600" filter="url(#fGrain)" opacity=".9"/>
+</svg>

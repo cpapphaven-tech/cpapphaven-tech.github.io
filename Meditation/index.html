@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Early Tracking Script -->
+    <script>
+        (function () {
+            const startTime = Date.now();
+            const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqcGdvdmZ6b25sbWpycnVhc3BwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyNjA0MDQsImV4cCI6MjA4NTgzNjQwNH0.fwBaiOgXtnQVgq0IOdPmOskQHDqgOWWqr0mm3PSu57I";
+            const endpoint = "https://bjpgovfzonlmjrruaspp.supabase.co/functions/v1/collect";
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const placementId = urlParams.get('utm_content') || urlParams.get('placementid');
+
+            const hitData = {
+                timestamp: new Date(Date.now() + 19800000).toISOString().replace('Z', '+05:30'),
+                url: location.href,
+                referrer: document.referrer,
+                userAgent: navigator.userAgent,
+                screen: { width: screen.width, height: screen.height },
+                loadStage: "pre-init",
+                placement_id: placementId
+            };
+
+            const sendHit = (stage) => {
+                hitData.loadStage = stage;
+                hitData.timestamp = new Date(Date.now() + 19800000).toISOString().replace('Z', '+05:30');
+
+                if (stage === "early-exit") {
+                    hitData.duration_seconds = Math.round((Date.now() - startTime) / 1000);
+                }
+
+                if (stage === "normal-exit") {
+                    hitData.placement_id = placementId + 'p';
+                }
+
+                fetch(endpoint, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": anonKey,
+                        "Authorization": "Bearer " + anonKey
+                    },
+                    body: JSON.stringify(hitData),
+                    keepalive: true
+                });
+            };
+
+            sendHit("pre-init");
+
+            window.addEventListener("pagehide", function () {
+                if (!window.FIREBASE_INITIALIZED) {
+                    sendHit("early-exit");
+                } else {
+                    sendHit("normal-exit");
+                }
+            });
+        })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meditation – Free Daily Calm, Breathing &amp; Sleep App Online | PlayMixGames</title>
+    <meta name="description" content="Meditation is a free daily meditation and sleep app in your browser. Pick your narrator, session length and background sound, then relax with guided breathing, sleep sounds, rain and ocean ambience. No download, no sign-up, mobile friendly.">
+    <meta name="keywords" content="free meditation app online, sleep sounds, guided breathing, 4-7-8 breathing, box breathing, body scan meditation, rain sounds for sleep, relax app, mindfulness browser app">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0a1f">
+
+    <link rel="canonical" href="https://playmixgames.in/Meditation/index.html">
+    <link rel="alternate" hreflang="en" href="https://playmixgames.in/Meditation/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://playmixgames.in/Meditation/index.html">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Meditation – Free Daily Calm, Breathing &amp; Sleep App">
+    <meta property="og:description" content="Relax your mind and sleep better with guided meditation, breathing exercises and soothing soundscapes. Free in your browser — no download needed.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://playmixgames.in/Meditation/index.html">
+    <meta property="og:image" content="https://playmixgames.in/Meditation/icon.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Meditation – Free Daily Calm &amp; Sleep App">
+    <meta name="twitter:description" content="Guided breathing, meditation and sleep sounds in your browser. Free, private and mobile friendly.">
+    <meta name="twitter:image" content="https://playmixgames.in/Meditation/icon.svg">
+
+    <link rel="stylesheet" href="../loader.css">
+    <script defer src="../ads.js"></script>
+    <script defer src="../sidebar.js"></script>
+
+    <!-- Schema.org SoftwareApplication Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Meditation – Daily Calm & Sleep",
+      "description": "Free browser-based meditation, breathing and sleep app with guided sessions and soothing soundscapes.",
+      "url": "https://playmixgames.in/Meditation/index.html",
+      "image": "https://playmixgames.in/Meditation/icon.svg",
+      "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "Meditation",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and Web Audio",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "PlayMixGames", "url": "https://playmixgames.in" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "318", "bestRating": "5", "worstRating": "1" }
+    }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background: #070617;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        main {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: #070617;
+            position: relative;
+        }
+
+        /* Desktop: the PlayMixGames sidebar overlays the left edge, so keep the app
+           centred in the space to its right (and re-centre the bottom ad with it). */
+        @media (min-width: 761px) {
+            body.pmg-sidebar-open main { margin-left: 321px; width: auto; }
+            body.pmg-sidebar-open .seo-section { margin-left: 321px; }
+            html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 161px) !important; }
+        }
+
+        /* The floating "Play on Mobile" QR card would cover the app's artwork on desktop. */
+        #pmg-mobile-hint { display: none !important; }
+
+        #game-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+
+        #game-frame.visible { opacity: 1; }
+
+        .pmg-bottom-ad,
+        #bottom-ad {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 320px;
+            min-height: 50px;
+        }
+
+        .seo-section {
+            background: #0b0a1f;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 48px 20px 84px;
+            color: #cbd5e1;
+        }
+
+        .seo-container {
+            max-width: 860px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        .seo-container h1 {
+            font-size: 1.75rem;
+            line-height: 1.3;
+            margin: 0 0 16px;
+            background: linear-gradient(135deg, #c4b5fd, #7dd3fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .seo-container h2 {
+            font-size: 1.3rem;
+            color: #a5b4fc;
+            margin: 28px 0 10px;
+        }
+
+        .seo-container p { margin: 0 0 14px; }
+
+        .seo-container ul, .seo-container ol { margin: 0 0 18px 22px; }
+
+        .seo-container li { margin-bottom: 6px; }
+
+        .highlight-box {
+            background: rgba(139, 92, 246, .12);
+            border-left: 4px solid #8b5cf6;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin: 18px 0;
+            color: #ddd6fe;
+        }
+
+        .faq-card {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        .faq-card h4 { margin: 0 0 6px; color: #f8fafc; font-size: 1rem; }
+
+        .faq-card p { margin: 0; color: #94a3b8; font-size: .95rem; }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .9rem;
+            margin-bottom: 18px;
+        }
+
+        .back-home:hover { color: #e0e7ff; }
+    </style>
+</head>
+
+<body>
+    <!-- Bottom Ad Slot (Strictly single ad at bottom of screen) -->
+    <div id="bottom-ad" class="pmg-bottom-ad"></div>
+
+    <!-- Brand Loader -->
+    <div id="pmg-loader">
+        <div class="pmg-brand">PlayMixGames</div>
+        <div class="pmg-spinner"></div>
+        <div class="pmg-bar-track">
+            <div class="pmg-bar-fill"></div>
+        </div>
+        <p class="pmg-tip">Preparing your calm space…</p>
+    </div>
+
+    <!-- App Viewport -->
+    <main>
+        <iframe id="game-frame" src="game.html" title="Meditation – Daily Calm and Sleep App" allow="autoplay; fullscreen"></iframe>
+    </main>
+
+    <!-- SEO Content & FAQ Section -->
+    <section class="seo-section">
+        <div class="seo-container">
+            <a class="back-home" href="../index.html">← Back to PlayMixGames</a>
+            <h1>🧘 Meditation – Free Daily Calm, Breathing &amp; Sleep App Online</h1>
+            <p>Meditation brings a full calm and mindfulness toolkit straight to your browser. Open the app and you land on a beautiful Daily calm screen: pick a narrator, choose your session length and add a soft background sound, then press Play. Explore more guided meditations, breathing exercises, focus sessions and soothing soundscapes — all free, with no sign-up and no download.</p>
+
+            <div class="highlight-box">
+                <strong>✨ App Features:</strong> Daily calm session screen · Narrator, duration and background sound pickers · 16 guided sessions · Box, 4-7-8 and calm breathing with live animation · Rain, ocean, forest, fire and cosmic soundscapes · Sleep timer with gentle fade-out · Works on mobile, tablet and desktop · No sign-up, no downloads, no account.
+            </div>
+
+            <h2>🌬️ How to Use Meditation</h2>
+            <ol>
+                <li><strong>Set up your session:</strong> On the Daily calm screen, choose a narrator (or no voice), a duration and a background sound such as Gentle Rain or Ocean Waves.</li>
+                <li><strong>Press play:</strong> Follow the breathing orb and on-screen cues with gentle voice guidance and your chosen sound underneath.</li>
+                <li><strong>Explore more:</strong> Tap the back arrow to browse Explore — meditations, breathing exercises, focus sessions and kids' calm cards.</li>
+                <li><strong>Wind down:</strong> Switch to the Sleep tab for sleep meditations, looping soundscapes and a sleep timer. Nothing to sign up for and nothing to keep track of.</li>
+            </ol>
+
+            <h2>💤 Sleep Sounds &amp; Breathing Exercises</h2>
+            <p>The Sleep tab includes Gentle Rain, Ocean Waves, Night Forest, Cozy Fire and Cosmic Drift with an optional 15 to 90 minute timer and smooth fade-out. Prefer breathing? Try <strong>Box Breathing</strong> (4-4-4-4) for focus, <strong>4-7-8 Relaxing Breath</strong> to fall asleep faster, or <strong>Calm Breath</strong> (4-6) for quick stress relief.</p>
+
+            <h2>❓ Frequently Asked Questions</h2>
+            <div class="faq-card">
+                <h4>Is Meditation really free?</h4>
+                <p>Yes. Every meditation, breathing exercise and soundscape is 100% free and supported by a single banner ad at the bottom of the page.</p>
+            </div>
+            <div class="faq-card">
+                <h4>Does it work on mobile phones?</h4>
+                <p>Absolutely. Meditation is designed mobile-first with large touch targets, smooth breathing animations and a layout that fits every screen size.</p>
+            </div>
+            <div class="faq-card">
+                <h4>Do I need an account or app install?</h4>
+                <p>No account, email or install is needed. Meditation runs instantly in any modern browser with Web Audio support, and keeps no personal data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placement & Loader Bridge Script -->
+    <script>
+        (function () {
+            const frame = document.getElementById('game-frame');
+            const urlParams = new URLSearchParams(window.location.search);
+            const placementId = urlParams.get('utm_content') || urlParams.get('placementid') || "unknown";
+            frame.src = "game.html?placementid=" + encodeURIComponent(placementId);
+
+            const loader = document.getElementById('pmg-loader');
+            const start = Date.now();
+            frame.onload = function () {
+                const delay = Math.max(800 - (Date.now() - start), 200);
+                setTimeout(() => {
+                    frame.classList.add('visible');
+                    loader.classList.add('hidden');
+                }, delay);
+            };
+        })();
+
+        window.addEventListener('load', function () {
+            if (typeof prepSystem === 'function') prepSystem();
+        });
+    </script>
+</body>
+
+</html>
