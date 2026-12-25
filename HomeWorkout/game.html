@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#120d0a">
+    <meta name="robots" content="noindex">
+    <title>Home Workout | PlayMixGames</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="../analytics.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <main id="home" class="screen">
+        <header>
+            <h1>Home Workout</h1>
+            <p>No equipment. Pick a plan and press start.</p>
+        </header>
+        <div class="stats">
+            <div><b id="stat-workouts">0</b><span>Workouts</span></div>
+            <div><b id="stat-minutes">0</b><span>Minutes</span></div>
+            <div><b id="stat-streak">0</b><span>Day streak</span></div>
+        </div>
+        <div class="levels" id="levels" role="group" aria-label="Level"></div>
+        <div id="plans"></div>
+        <p class="note">Warm up first. Stop if you feel pain, dizziness or chest discomfort, and check with a doctor before starting if you have a health condition.</p>
+    </main>
+
+    <main id="player" class="screen" hidden>
+        <div class="top">
+            <button id="quit" class="ghost" type="button">✕ Quit</button>
+            <span id="count"></span>
+            <button id="voice" class="ghost" type="button"></button>
+        </div>
+        <div class="bar"><i id="progress"></i></div>
+        <p id="phase" aria-live="polite"></p>
+        <h2 id="name"></h2>
+        <div class="demo-stage">
+            <span class="demo-label" aria-hidden="true">EXERCISE STEPS</span>
+            <div id="step-board" role="group" aria-label="Four illustrated exercise steps"></div>
+        </div>
+        <p id="tip"></p>
+        <div id="time"></div>
+        <div class="controls">
+            <button id="prev" class="ghost" type="button">⏮ Back</button>
+            <button id="pause" class="main" type="button">Pause</button>
+            <button id="skip" class="ghost" type="button">Skip ⏭</button>
+        </div>
+    </main>
+
+    <main id="done" class="screen" hidden>
+        <div class="trophy">🏆</div>
+        <h2>Workout complete!</h2>
+        <p id="summary"></p>
+        <button id="home-btn" class="main" type="button">Done</button>
+    </main>
+</body>
+</html>
