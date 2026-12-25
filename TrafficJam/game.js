@@ -134,11 +134,11 @@ let dragPlane = new THREE.Plane();
 let startGridX, startGridZ;
 
 // DOM
-const levelEl = document.getElementById('level-indicator');
+const levelEl = document.getElementById('current-level');
 const mainMenu = document.getElementById('main-menu');
-const gameOverMenu = document.getElementById('game-over');
+const gameOverMenu = document.getElementById('game-over') || document.getElementById('level-complete-screen');
 const startBtn = document.getElementById('start-btn');
-const nextBtn = document.getElementById('next-btn');
+const nextBtn = document.getElementById('next-btn') || document.getElementById('next-level-btn');
 
 function init() {
     scene = new THREE.Scene();
@@ -192,16 +192,16 @@ function init() {
     // Auto-start
     setTimeout(() => {
         gameState = 'PLAYING';
-        mainMenu.classList.add('hidden');
+        if (mainMenu) mainMenu.classList.add('hidden');
     }, 800);
 
     // Events
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
-    startBtn.addEventListener('click', () => {
+    if (startBtn) startBtn.addEventListener('click', () => {
         gameState = 'PLAYING';
-        mainMenu.classList.add('hidden');
+        if (mainMenu) mainMenu.classList.add('hidden');
         if (window.trackGameEvent) {
             window.trackGameEvent("game_start", {
                 game_name: "Traffic Jam",
@@ -209,10 +209,10 @@ function init() {
             });
         }
     });
-    nextBtn.addEventListener('click', () => {
+    if (nextBtn) nextBtn.addEventListener('click', () => {
         currentLevelIdx = (currentLevelIdx + 1) % levels.length;
         loadLevel(currentLevelIdx);
-        gameOverMenu.classList.add('hidden');
+        if (gameOverMenu) gameOverMenu.classList.add('hidden');
         gameState = 'PLAYING';
     });
 }
@@ -241,7 +241,7 @@ function loadLevel(idx) {
         cars.push({ ...c, node: car });
     });
 
-    levelEl.innerText = `Level ${idx + 1}`;
+    if (levelEl) levelEl.innerText = idx + 1;
 }
 
 function createCarMesh(c) {
@@ -524,7 +524,7 @@ function checkWin() {
     const c = selectedCar.userData;
     if (c.isPlayer && c.x === 4) {
         gameState = 'GAMEOVER';
-        gameOverMenu.classList.remove('hidden');
+        if (gameOverMenu) gameOverMenu.classList.remove('hidden');
 
         // Render Game Scroller
         if (window.renderGameScroller) {

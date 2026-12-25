@@ -70,56 +70,56 @@ window.PMG_DATA = {
       more: true,
       tab: "games",
       items: [
-        { name: "Laser Brick Blaster", genre: "Arcade", icon: "", href: "LaserBrickBlaster/index.html", badge: "new", emoji: "🔴" },
+        { name: "Laser Brick Blaster", genre: "Arcade", icon: "assets/game-icons/LaserBrickBlaster.png", href: "LaserBrickBlaster/index.html", badge: "new", emoji: "🔴" },
 
-        { name: "Virus Shooter - Microscopic Hexa Puzzle!", genre: "Arcade", icon: "", href: "VirusShooter/index.html", badge: "new", emoji: "🎮" },
+        { name: "Virus Shooter - Microscopic Hexa Puzzle!", genre: "Arcade", icon: "assets/game-icons/VirusShooter.png", href: "VirusShooter/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Traffic Jam 3D - Puzzle Challenge", genre: "Arcade", icon: "", href: "TrafficJam/index.html", badge: "new", emoji: "🎮" },
+        { name: "Traffic Jam 3D - Puzzle Challenge", genre: "Arcade", icon: "assets/game-icons/TrafficJam.png", href: "TrafficJam/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Planet Shooter - Galactic Space Puzzle!", genre: "Arcade", icon: "", href: "PlanetShooter/index.html", badge: "new", emoji: "🎮" },
+        { name: "Planet Shooter - Galactic Space Puzzle!", genre: "Arcade", icon: "assets/game-icons/PlanetShooter.png", href: "PlanetShooter/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Odd One Out – Brain Puzzle Game", genre: "Arcade", icon: "", href: "OddOneOut/index.html", badge: "new", emoji: "🎮" },
+        { name: "Odd One Out – Brain Puzzle Game", genre: "Arcade", icon: "assets/game-icons/OddOneOut.png", href: "OddOneOut/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Marble Blast - Classic Glass Marbles!", genre: "Arcade", icon: "", href: "MarbleBlast/index.html", badge: "new", emoji: "🎮" },
+        { name: "Marble Blast - Classic Glass Marbles!", genre: "Arcade", icon: "assets/game-icons/MarbleBlast.png", href: "MarbleBlast/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Gem Shooter - Sparkling Jewel Puzzle!", genre: "Arcade", icon: "", href: "GemShooter/index.html", badge: "new", emoji: "🎮" },
+        { name: "Gem Shooter - Sparkling Jewel Puzzle!", genre: "Arcade", icon: "assets/game-icons/GemShooter.png", href: "GemShooter/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Candy Bubble Pop - Sweet Puzzle Adventure!", genre: "Arcade", icon: "", href: "CandyBubblePop/index.html", badge: "new", emoji: "🎮" },
+        { name: "Candy Bubble Pop - Sweet Puzzle Adventure!", genre: "Arcade", icon: "assets/game-icons/CandyBubblePop.png", href: "CandyBubblePop/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Gravity Flip Runner", genre: "Arcade", icon: "", href: "GravityFlipRunner/index.html", badge: "new", emoji: "🚀" },
+        { name: "Gravity Flip Runner", genre: "Arcade", icon: "assets/game-icons/GravityFlipRunner.png", href: "GravityFlipRunner/index.html", badge: "new", emoji: "🚀" },
 
 
-        { name: "Cyber Reflex Sprint", genre: "Arcade", icon: "", href: "CyberReflexSprint/index.html", badge: "new", emoji: "⚡" },
+        { name: "Cyber Reflex Sprint", genre: "Arcade", icon: "assets/game-icons/CyberReflexSprint.png", href: "CyberReflexSprint/index.html", badge: "new", emoji: "⚡" },
 
-        { name: "Neon Maze Escape", genre: "Arcade", icon: "", href: "NeonMaze/index.html", badge: "new", emoji: "🎮" },
+        { name: "Neon Maze Escape", genre: "Arcade", icon: "assets/game-icons/NeonMaze.png", href: "NeonMaze/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Color Bounce Switch", genre: "Arcade", icon: "", href: "ColorBounce/index.html", badge: "new", emoji: "⚡" },
+        { name: "Color Bounce Switch", genre: "Arcade", icon: "assets/game-icons/ColorBounce.png", href: "ColorBounce/index.html", badge: "new", emoji: "⚡" },
 
-        { name: "Subway Runner 3D", genre: "Runner", icon: "", href: "SubwayRunner/index.html", badge: "hot", emoji: "🚇" },
+        { name: "Subway Runner 3D", genre: "Runner", icon: "assets/game-icons/SubwayRunner.png", href: "SubwayRunner/index.html", badge: "hot", emoji: "🚇" },
 
-        { name: "Cyber Dino: Double Jump", genre: "Arcade", icon: "", href: "DinoRun/index.html", badge: "hot", emoji: "🦖" },
+        { name: "Cyber Dino: Double Jump", genre: "Arcade", icon: "assets/game-icons/DinoRun.png", href: "DinoRun/index.html", badge: "hot", emoji: "🦖" },
 
-        { name: "Slope Game 3D", genre: "Action", icon: "", href: "SlopeGame/index.html", badge: "hot", emoji: "⚡" },
+        { name: "Slope Game 3D", genre: "Action", icon: "assets/game-icons/SlopeGame.png", href: "SlopeGame/index.html", badge: "hot", emoji: "⚡" },
 
-        { name: "Piano Tiles", genre: "Rhythm", icon: "", href: "PianoTiles/index.html", badge: "hot", emoji: "🎹" },
+        { name: "Piano Tiles", genre: "Rhythm", icon: "assets/game-icons/PianoTiles.png", href: "PianoTiles/index.html", badge: "hot", emoji: "🎹" },
 
-        { name: "Whack-a-Mole", genre: "Arcade", icon: "", href: "WhackAMole/index.html", badge: "hot", emoji: "🔨" },
+        { name: "Whack-a-Mole", genre: "Arcade", icon: "assets/game-icons/WhackAMole.png", href: "WhackAMole/index.html", badge: "hot", emoji: "🔨" },
 
-        { name: "Geometry Jump",    genre: "Action",   icon: "",                                 href: "GeometryDash/game.html",         badge: "new",     emoji: "🔺" },
-        { name: "Knife Hit",        genre: "Arcade",   icon: "",                                 href: "KnifeHit/game.html",             badge: "new",     emoji: "🎯" },
+        { name: "Geometry Jump",    genre: "Action",   icon: "assets/game-icons/GeometryDash.png",                                 href: "GeometryDash/game.html",         badge: "new",     emoji: "🔺" },
+        { name: "Knife Hit",        genre: "Arcade",   icon: "assets/game-icons/KnifeHit.png",                                 href: "KnifeHit/game.html",             badge: "new",     emoji: "🎯" },
         { name: "Balloon Ninja",    genre: "Arcade",   icon: "assets/ninja200.png",             href: "NeonSlicer/index.html",          badge: "hot",     emoji: "🗡️" },
         { name: "Highway Rush",     genre: "Racing",   icon: "assets/highwayrushcar200.png",     href: "HighwayRush/index.html",         badge: "trend",   emoji: "🏎️" },
         { name: "Crossy Road Hop",  genre: "Arcade",   icon: "assets/crossroad200.png",          href: "CrossyRoad/index.html",          badge: "",        emoji: "🐔" },
-        { name: "Galaxy Shooter",   genre: "Shooter",  icon: "assets/aleign200.png",             href: "GalaxyAssault/index.html",       badge: "",        emoji: "👾" },
+        { name: "Galaxy Shooter",   genre: "Shooter",  icon: "assets/game-icons/GalaxyAssault.png",             href: "GalaxyAssault/index.html",       badge: "",        emoji: "👾" },
         { name: "Flappy Rise Bird", genre: "Arcade",   icon: "assets/Flappyrisebird200.png",     href: "FlappyRise/index.html",          badge: "hot",     emoji: "🐦" },
         { name: "Doodle Jump",      genre: "Platform", icon: "assets/doodlejump200.png",         href: "DoodleJump/index.html",          badge: "new",     emoji: "😊" },
-        { name: "Idle Ball Escape", genre: "Casual",   icon: "",                                 href: "IdleBallEscape/index.html",      badge: "new",     emoji: "🌀" },
-        { name: "Kids Balloon Pop", genre: "Kids",     icon: "",                                 href: "KidsBalloonPop/index.html",      badge: "new",     emoji: "🎈" },
-        { name: "Coloring for Kids", genre: "Kids",    icon: "",                                 href: "ColoringKids/index.html",        badge: "new",     emoji: "🎨" },
+        { name: "Idle Ball Escape", genre: "Casual",   icon: "assets/game-icons/IdleBallEscape.png",                                 href: "IdleBallEscape/index.html",      badge: "new",     emoji: "🌀" },
+        { name: "Kids Balloon Pop", genre: "Kids",     icon: "assets/game-icons/KidsBalloonPop.png",                                 href: "KidsBalloonPop/index.html",      badge: "new",     emoji: "🎈" },
+        { name: "Coloring for Kids", genre: "Kids",    icon: "assets/game-icons/ColoringKids.png",                                 href: "ColoringKids/index.html",        badge: "new",     emoji: "🎨" },
         { name: "Brick Breaker",    genre: "Classic",  icon: "assets/brickbreaker200.png",       href: "BrickBreaker/game.html",         badge: "",        emoji: "🧱" },
-        { name: "Bubble Shooter",   genre: "Arcade",   icon: "assets/bubble_shooter.png",        href: "BubbleShooter/index.html",       badge: "",        emoji: "🔵" },
-        { name: "Number Master",    genre: "Arcade",   icon: "",                                 href: "NumberMaster/game.html",         badge: "new",     emoji: "🔢" },
-        { name: "Dancing Line",     genre: "Rhythm",   icon: "",                                 href: "DancingLine/index.html",         badge: "new",     emoji: "🎵" },
+        { name: "Bubble Shooter",   genre: "Arcade",   icon: "assets/game-icons/BubbleShooter.png",        href: "BubbleShooter/index.html",       badge: "",        emoji: "🔵" },
+        { name: "Number Master",    genre: "Arcade",   icon: "assets/game-icons/NumberMaster.png",                                 href: "NumberMaster/game.html",         badge: "new",     emoji: "🔢" },
+        { name: "Dancing Line",     genre: "Rhythm",   icon: "assets/game-icons/DancingLine.png",                                 href: "DancingLine/index.html",         badge: "new",     emoji: "🎵" },
       ]
     },
     {
@@ -130,8 +130,8 @@ window.PMG_DATA = {
       items: [
         { name: "Striker League",   genre: "Football", icon: "assets/Strikerleague200.png",      href: "StrikerLeague/index.html",       badge: "new",   emoji: "⚽" },
         { name: "8 Ball Pool",      genre: "Sports",   icon: "assets/pool200.png",               href: "Pool/index.html",                badge: "",      emoji: "🎱" },
-        { name: "Cricket Master",   genre: "Cricket",  icon: "assets/cricket_master_icon.png",   href: "CricketMaster/index.html",       badge: "new",   emoji: "🏏" },
-        { name: "Head Football",    genre: "Football", icon: "assets/head_football_icon.png",    href: "HeadFootball/index.html",        badge: "",      emoji: "⚽" },
+        { name: "Cricket Master",   genre: "Cricket",  icon: "assets/game-icons/CricketMaster.png",   href: "CricketMaster/index.html",       badge: "new",   emoji: "🏏" },
+        { name: "Head Football",    genre: "Football", icon: "assets/game-icons/HeadFootball.png",    href: "HeadFootball/index.html",        badge: "",      emoji: "⚽" },
         { name: "Volleyball 3D",    genre: "Sports",   icon: "assets/volley200.png",             href: "VolleyballArena/index.html",     badge: "new",   emoji: "🏐" },
         { name: "Tennis Master 3D", genre: "Sports",   icon: "assets/Tennis200.png",             href: "Tennis/game.html",               badge: "new",   emoji: "🎾" },
         { name: "Air Hockey 3D",    genre: "Sports",   icon: "assets/airhockey200.png",          href: "AirHockey3D/index.html",         badge: "",      emoji: "🏑" },
@@ -141,7 +141,7 @@ window.PMG_DATA = {
         { name: "Football 3D",      genre: "Sports",   icon: "assets/football3d.png",            href: "Football3D/index.html",          badge: "",      emoji: "⚽" },
         { name: "Pocket Golf",      genre: "Sports",   icon: "assets/pocket_golf_icon.png",      href: "PocketGolf/index.html",          badge: "",      emoji: "⛳" },
         { name: "Bottle Shoot",     genre: "Skill",    icon: "assets/bottle200.png",             href: "BottleShoot3D/index.html",       badge: "",      emoji: "🍾" },
-        { name: "Archery Master",   genre: "Skill",    icon: "assets/Archeryshooting200.png",    href: "ArcheryMaster/index.html",       badge: "new",   emoji: "🏹" },
+        { name: "Archery Master",   genre: "Skill",    icon: "assets/game-icons/ArcheryMaster.png",    href: "ArcheryMaster/index.html",       badge: "new",   emoji: "🏹" },
         { name: "Car Racer 3D",     genre: "Racing",   icon: "assets/carrace200.png",            href: "RetroRacer/index.html",          badge: "new",   emoji: "🏎️" },
       ]
     },
@@ -152,24 +152,24 @@ window.PMG_DATA = {
       tab: "games",
       items: [
 
-        { name: "Watermelon Drop", genre: "Physics", icon: "", href: "WatermelonDrop/index.html", badge: "hot", emoji: "🍉" },
-        { name: "Memory Card Match", genre: "Memory", icon: "", href: "MemoryMatch/index.html", badge: "hot", emoji: "🃏" },
+        { name: "Watermelon Drop", genre: "Physics", icon: "assets/game-icons/WatermelonDrop.png", href: "WatermelonDrop/index.html", badge: "hot", emoji: "🍉" },
+        { name: "Memory Card Match", genre: "Memory", icon: "assets/game-icons/MemoryMatch.png", href: "MemoryMatch/index.html", badge: "hot", emoji: "🃏" },
 
-        { name: "Hangman",          genre: "Word",     icon: "",                                 href: "Hangman/index.html",             badge: "hot",  emoji: "🔤" },
-        { name: "Word Guess",       genre: "Word",     icon: "",                                 href: "WordGuess/index.html",           badge: "hot",  emoji: "🅰️" },
-        { name: "Tetris",           genre: "Puzzle",   icon: "",                                 href: "Tetris/index.html",              badge: "hot",  emoji: "🧩" },
-        { name: "2048",             genre: "Puzzle",   icon: "",                                 href: "Game2048/index.html",            badge: "hot",  emoji: "🔢" },
-        { name: "Marble Sort",      genre: "Puzzle",   icon: "",                                 href: "MarbleSort/game.html",           badge: "new",  emoji: "🔮" },
-        { name: "Crossmath",        genre: "Math",     icon: "",                                 href: "Crossmath/game.html",            badge: "new",  emoji: "➕" },
-        { name: "Hidden Word",      genre: "Word",     icon: "",                                 href: "HiddenWord/index.html",          badge: "new",  emoji: "🔎" },
-        { name: "Dot Connect",      genre: "Puzzle",   icon: "",                                 href: "DotConnect/index.html",          badge: "new",  emoji: "🔴" },
+        { name: "Hangman",          genre: "Word",     icon: "assets/game-icons/Hangman.png",                                 href: "Hangman/index.html",             badge: "hot",  emoji: "🔤" },
+        { name: "Word Guess",       genre: "Word",     icon: "assets/game-icons/WordGuess.png",                                 href: "WordGuess/index.html",           badge: "hot",  emoji: "🅰️" },
+        { name: "Tetris",           genre: "Puzzle",   icon: "assets/game-icons/Tetris.png",                                 href: "Tetris/index.html",              badge: "hot",  emoji: "🧩" },
+        { name: "2048",             genre: "Puzzle",   icon: "assets/game-icons/Game2048.png",                                 href: "Game2048/index.html",            badge: "hot",  emoji: "🔢" },
+        { name: "Marble Sort",      genre: "Puzzle",   icon: "assets/game-icons/MarbleSort.png",                                 href: "MarbleSort/game.html",           badge: "new",  emoji: "🔮" },
+        { name: "Crossmath",        genre: "Math",     icon: "assets/game-icons/Crossmath.png",                                 href: "Crossmath/game.html",            badge: "new",  emoji: "➕" },
+        { name: "Hidden Word",      genre: "Word",     icon: "assets/game-icons/HiddenWord.png",                                 href: "HiddenWord/index.html",          badge: "new",  emoji: "🔎" },
+        { name: "Dot Connect",      genre: "Puzzle",   icon: "assets/game-icons/DotConnect.png",                                 href: "DotConnect/index.html",          badge: "new",  emoji: "🔴" },
         { name: "Merge Numbers",    genre: "Puzzle",   icon: "assets/mergenumber200.png",        href: "MergeNumbers/game.html",         badge: "",     emoji: "🔢" },
         { name: "Block Puzzle",     genre: "Puzzle",   icon: "assets/block_puzzle_thumbnail_1772348265891.png", href: "BlockPuzzle/game.html", badge: "", emoji: "🧩" },
         { name: "Numpuz",           genre: "Sliding",  icon: "assets/numberpuzzlenumpad200.png", href: "Numpuz/index.html",              badge: "new",  emoji: "🧩" },
-        { name: "NumMatch",         genre: "Logic",    icon: "assets/numberballoon200.png",      href: "NumMatch/index.html",            badge: "new",  emoji: "🔢" },
+        { name: "NumMatch",         genre: "Logic",    icon: "assets/game-icons/NumMatch.png",      href: "NumMatch/index.html",            badge: "new",  emoji: "🔢" },
         { name: "Sudoku Daily",     genre: "Logic",    icon: "assets/sudoku200.png",             href: "Sudoku/index.html",              badge: "",     emoji: "🧩" },
         { name: "Word Search",      genre: "Word",     icon: "assets/wordsrarch200.png",         href: "WordSearch/index.html",          badge: "",     emoji: "🔍" },
-        { name: "Hidden Objects",   genre: "Puzzle",   icon: "assets/hiddenobjects.png",         href: "HiddenObjects/index.html",       badge: "new",  emoji: "🔎" },
+        { name: "Hidden Objects",   genre: "Puzzle",   icon: "assets/game-icons/HiddenObjects.png",         href: "HiddenObjects/index.html",       badge: "new",  emoji: "🔎" },
         { name: "Word Crossword",   genre: "Word",     icon: "assets/wordcrossword200.png",      href: "WordCrossword/index.html",       badge: "new",  emoji: "🔤" },
         { name: "Tic Tac Toe",      genre: "Classic",  icon: "assets/Tictactoe200.png",          href: "TicTacToe/index.html",           badge: "new",  emoji: "❌" },
         { name: "Minesweeper",      genre: "Puzzle",   icon: "assets/minesweeper200.png",        href: "Minesweeper/index.html",         badge: "new",  emoji: "💣" },
@@ -179,9 +179,9 @@ window.PMG_DATA = {
         { name: "Color Match",      genre: "Reaction", icon: "assets/colormatch.png",            href: "ColorMatch/index.html",          badge: "",     emoji: "🎨" },
         { name: "Helix Bounce",     genre: "Arcade",   icon: "assets/helixbounce.png",           href: "HelixBounce/index.html",         badge: "",     emoji: "🧬" },
         { name: "Stack 3D",         genre: "Physics",  icon: "assets/stack3d.png",               href: "Stack3D/index.html",             badge: "",     emoji: "🧱" },
-        { name: "All in Hole",      genre: "Puzzle",   icon: "",                                 href: "AllInHole/index.html",           badge: "new",  emoji: "🕳️" },
-        { name: "Zen Bounce",       genre: "Puzzle",   icon: "",                                 href: "ZenBounce/index.html",           badge: "new",  emoji: "⚪" },
-        { name: "Jigsaw Puzzle",    genre: "Puzzle",   icon: "",                                 href: "JigsawPuzzle/game.html",          badge: "new",  emoji: "🧩" },
+        { name: "All in Hole",      genre: "Puzzle",   icon: "assets/game-icons/AllInHole.png",                                 href: "AllInHole/index.html",           badge: "new",  emoji: "🕳️" },
+        { name: "Zen Bounce",       genre: "Puzzle",   icon: "assets/game-icons/ZenBounce.png",                                 href: "ZenBounce/index.html",           badge: "new",  emoji: "⚪" },
+        { name: "Jigsaw Puzzle",    genre: "Puzzle",   icon: "assets/game-icons/JigsawPuzzle.png",                                 href: "JigsawPuzzle/game.html",          badge: "new",  emoji: "🧩" },
       ]
     },
     {
@@ -190,21 +190,21 @@ window.PMG_DATA = {
       more: false,
       tab: "games",
       items: [
-        { name: "Four Colors", genre: "Card", icon: "", href: "FourColors/index.html", badge: "hot", emoji: "🌈" },
+        { name: "Four Colors", genre: "Card", icon: "assets/game-icons/FourColors.png", href: "FourColors/index.html", badge: "hot", emoji: "🌈" },
 
-        { name: "Checkers", genre: "Board", icon: "", href: "Checkers/index.html", badge: "hot", emoji: "👑" },
+        { name: "Checkers", genre: "Board", icon: "assets/game-icons/Checkers.png", href: "Checkers/index.html", badge: "hot", emoji: "👑" },
 
-        { name: "Connect Four", genre: "Board", icon: "", href: "ConnectFour/index.html", badge: "hot", emoji: "🔴" },
+        { name: "Connect Four", genre: "Board", icon: "assets/game-icons/ConnectFour.png", href: "ConnectFour/index.html", badge: "hot", emoji: "🔴" },
 
         { name: "Chess Master",     genre: "Board",    icon: "assets/chess200.png",              href: "Chess/index.html",               badge: "",     emoji: "♟" },
         { name: "Ludo Classic",     genre: "Board",    icon: "assets/ludo200.png",               href: "Ludo/index.html",                badge: "",     emoji: "🎲" },
-        { name: "Snakes & Ladders", genre: "Board",    icon: "",                                 href: "SnakesAndLadders/index.html",    badge: "new",  emoji: "🎲" },
-        { name: "Backgammon Classic", genre: "Board",  icon: "",                                 href: "Backgammon/index.html",          badge: "new",  emoji: "🎲" },
+        { name: "Snakes & Ladders", genre: "Board",    icon: "assets/game-icons/SnakesAndLadders.png",                                 href: "SnakesAndLadders/index.html",    badge: "new",  emoji: "🎲" },
+        { name: "Backgammon Classic", genre: "Board",  icon: "assets/game-icons/Backgammon.png",                                 href: "Backgammon/index.html",          badge: "new",  emoji: "🎲" },
         { name: "Neon Pac-Man",     genre: "Classic",  icon: "assets/pacman200.png",             href: "NeonPacman/game.html",           badge: "new",  emoji: "👾" },
         { name: "Neon Snake",       genre: "Classic",  icon: "assets/snake200.png",              href: "NeonSnake/index.html",           badge: "",     emoji: "🐍" },
         { name: "SkiFree Classic",  genre: "Retro",    icon: "assets/Skyfigame200.png",          href: "SkiFree/index.html",             badge: "",     emoji: "⛷️" },
         { name: "Sushi Match",      genre: "Memory",   icon: "assets/sushimatch3d.png",          href: "SushiMatch/index.html",          badge: "",     emoji: "🍣" },
-        { name: "Burger Stack",     genre: "Physics",  icon: "",                                 href: "BurgerStack/index.html",         badge: "",     emoji: "🍔" },
+        { name: "Burger Stack",     genre: "Physics",  icon: "assets/game-icons/BurgerStack.png",                                 href: "BurgerStack/index.html",         badge: "",     emoji: "🍔" },
         { name: "Family Tree",      genre: "Logic",    icon: "assets/familytree200.png",         href: "FamilyTree/index.html",          badge: "new",  emoji: "🌳" },
         { name: "Stickman Warriors",genre: "Action",   icon: "assets/stckduels.png",             href: "StickDuel/index.html",           badge: "new",  emoji: "⚔️" },
       ]
@@ -215,19 +215,19 @@ window.PMG_DATA = {
       more: false,
       tab: "games",
       items: [
-        { name: "Personality Test", genre: "Quiz",     icon: "",                                 href: "PersonalityTest/index.html",     badge: "trend",emoji: "🧠" },
-        { name: "AI Readiness",     genre: "Quiz",     icon: "",                                 href: "AIReadiness/index.html",         badge: "new",  emoji: "🤖" },
-        { name: "Travel Destiny",   genre: "Quiz",     icon: "",                                 href: "TravelDestiny/index.html",       badge: "new",  emoji: "✈️" },
-        { name: "Anime Archetype",  genre: "Quiz",     icon: "",                                 href: "AnimeArchetype/index.html",      badge: "new",  emoji: "🗡️" },
-        { name: "Leadership Style", genre: "Quiz",     icon: "",                                 href: "LeadershipStyle/index.html",     badge: "new",  emoji: "👑" },
-        { name: "Hidden Talent",    genre: "Quiz",     icon: "",                                 href: "HiddenTalent/index.html",        badge: "new",  emoji: "✨" },
+        { name: "Personality Test", genre: "Quiz",     icon: "assets/game-icons/PersonalityTest.png",                                 href: "PersonalityTest/index.html",     badge: "trend",emoji: "🧠" },
+        { name: "AI Readiness",     genre: "Quiz",     icon: "assets/game-icons/AIReadiness.png",                                 href: "AIReadiness/index.html",         badge: "new",  emoji: "🤖" },
+        { name: "Travel Destiny",   genre: "Quiz",     icon: "assets/game-icons/TravelDestiny.png",                                 href: "TravelDestiny/index.html",       badge: "new",  emoji: "✈️" },
+        { name: "Anime Archetype",  genre: "Quiz",     icon: "assets/game-icons/AnimeArchetype.png",                                 href: "AnimeArchetype/index.html",      badge: "new",  emoji: "🗡️" },
+        { name: "Leadership Style", genre: "Quiz",     icon: "assets/game-icons/LeadershipStyle.png",                                 href: "LeadershipStyle/index.html",     badge: "new",  emoji: "👑" },
+        { name: "Hidden Talent",    genre: "Quiz",     icon: "assets/game-icons/HiddenTalent.png",                                 href: "HiddenTalent/index.html",        badge: "new",  emoji: "✨" },
         { name: "Health Hero",      genre: "Quiz",     icon: "assets/healthhro200.png",          href: "HealthHeroTrivia/index.html",    badge: "new",  emoji: "🏥" },
         { name: "English Grammar",  genre: "Learning", icon: "assets/Englishgrammquiz200.png",   href: "EnglishGrammarQuiz/index.html",  badge: "new",  emoji: "📚" },
-        { name: "Nutrition Quiz",   genre: "Health",   icon: "",                                 href: "NutritionQuiz/index.html",       badge: "new",  emoji: "🥗" },
-        { name: "ABC Tracing",      genre: "Learning", icon: "",                                 href: "ABCTracing/index.html",          badge: "new",  emoji: "✍️" },
-        { name: "Simply Draw",      genre: "Learning", icon: "",                                 href: "SimplyDraw/index.html",          badge: "new",  emoji: "🎨" },
-        { name: "Coloring for Kids", genre: "Learning", icon: "",                                href: "ColoringKids/index.html",        badge: "new",  emoji: "🖍️" },
-        { name: "Balloon Pop Kids", genre: "Learning", icon: "",                                 href: "KidsBalloonPop/index.html",      badge: "new",  emoji: "🎈" },
+        { name: "Nutrition Quiz",   genre: "Health",   icon: "assets/game-icons/NutritionQuiz.png",                                 href: "NutritionQuiz/index.html",       badge: "new",  emoji: "🥗" },
+        { name: "ABC Tracing",      genre: "Learning", icon: "assets/game-icons/ABCTracing.png",                                 href: "ABCTracing/index.html",          badge: "new",  emoji: "✍️" },
+        { name: "Simply Draw",      genre: "Learning", icon: "assets/game-icons/SimplyDraw.png",                                 href: "SimplyDraw/index.html",          badge: "new",  emoji: "🎨" },
+        { name: "Coloring for Kids", genre: "Learning", icon: "assets/game-icons/ColoringKids.png",                                href: "ColoringKids/index.html",        badge: "new",  emoji: "🖍️" },
+        { name: "Balloon Pop Kids", genre: "Learning", icon: "assets/game-icons/KidsBalloonPop.png",                                 href: "KidsBalloonPop/index.html",      badge: "new",  emoji: "🎈" },
         { name: "Math Quiz",        genre: "Learning", icon: "assets/Mathlearningquiz200.png",   href: "DailyMathEquator/index.html",    badge: "new",  emoji: "🔢" },
         { name: "Typing Speed",     genre: "Skill",    icon: "assets/typingtest200.png",         href: "TypingSpeedTest/index.html",     badge: "new",  emoji: "⌨️" },
       ]
@@ -238,11 +238,11 @@ window.PMG_DATA = {
       more: false,
       tab: "games",
       items: [
-        { name: "Knowledge Reels",  genre: "Facts",    icon: "",                                 href: "KnowledgeReels/index.html",      badge: "trend",emoji: "📱" },
-        { name: "Life Skills",      genre: "Growth",   icon: "",                                 href: "LifeSkillsReels/index.html",     badge: "new",  emoji: "💡" },
-        { name: "Football Reels",   genre: "Sports",   icon: "",                                 href: "FootballReels/index.html",       badge: "new",  emoji: "⚽" },
-        { name: "Fitness Reels",    genre: "Health",   icon: "",                                 href: "FitnessReels/index.html",        badge: "new",  emoji: "💪" },
-        { name: "Wellness Reels",   genre: "Mental",   icon: "",                                 href: "WellnessReels/index.html",       badge: "new",  emoji: "🧘" },
+        { name: "Knowledge Reels",  genre: "Facts",    icon: "assets/game-icons/KnowledgeReels.png",                                 href: "KnowledgeReels/index.html",      badge: "trend",emoji: "📱" },
+        { name: "Life Skills",      genre: "Growth",   icon: "assets/game-icons/LifeSkillsReels.png",                                 href: "LifeSkillsReels/index.html",     badge: "new",  emoji: "💡" },
+        { name: "Football Reels",   genre: "Sports",   icon: "assets/game-icons/FootballReels.png",                                 href: "FootballReels/index.html",       badge: "new",  emoji: "⚽" },
+        { name: "Fitness Reels",    genre: "Health",   icon: "assets/game-icons/FitnessReels.png",                                 href: "FitnessReels/index.html",        badge: "new",  emoji: "💪" },
+        { name: "Wellness Reels",   genre: "Mental",   icon: "assets/game-icons/WellnessReels.png",                                 href: "WellnessReels/index.html",       badge: "new",  emoji: "🧘" },
       ]
     },
   ]

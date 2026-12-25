@@ -557,10 +557,12 @@
 
     playAgainBtn.addEventListener('click', resetGame);
     restartBtn.addEventListener('click', resetGame);
-    undoBtn.addEventListener('click', function () {
-        // Quick restart for board safety
-        resetGame();
-    });
+    if (undoBtn) {
+        undoBtn.addEventListener('click', function () {
+            // Quick restart for board safety
+            resetGame();
+        });
+    }
 
     // Initial Start
     resetGame();
