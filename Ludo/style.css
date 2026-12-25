@@ -66,6 +66,13 @@ header {
     align-items: center;
     justify-content: center;
     padding-bottom: 70px;
+    padding-top: 10px; /* Add space at top */
+}
+
+@media (max-width: 767px) {
+    #game-container {
+        padding-top: 20px; /* More space for mobile devices */
+    }
 }
 
 /* Ludo Board */

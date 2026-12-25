@@ -16,7 +16,13 @@ body {
     height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 8px 10px 65px; /* 65px ensures bottom ad never covers canvas */
+    padding: 8px 10px 70px; /* Increased padding to prevent overlap with bottom ad */
+}
+
+@media screen and (max-width: 767px) {
+    .game-wrapper {
+        padding-bottom: 75px; /* Extra space for mobile devices */
+    }
 }
 .game-hud {
     height: 54px;
