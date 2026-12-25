@@ -569,11 +569,29 @@
         document.head.appendChild(s);
     }
 
+    function isLocalDevHost(hostname) {
+        const h = String(hostname || '').toLowerCase();
+        if (!h) return false;
+        return (
+            h === 'localhost' ||
+            h === '::1' || h === '[::1]' ||
+            h === '0.0.0.0' ||
+            /^127\./.test(h) ||
+            /^10\./.test(h) ||
+            /^192\.168\./.test(h) ||
+            /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+            /^169\.254\./.test(h) ||
+            h.endsWith('.local') ||
+            h.endsWith('.lan') ||
+            h.endsWith('.home.arpa') ||
+            /^[^.]+$/.test(h)
+        );
+    }
+
     function isDevEnvironment() {
         return (
             location.protocol === 'file:' ||
-            location.hostname === 'localhost' ||
-            location.hostname === '127.0.0.1' ||
+            isLocalDevHost(location.hostname) ||
             urlParams.get('dev') === 'true' ||
             document.cookie.includes('noads=true')
         );

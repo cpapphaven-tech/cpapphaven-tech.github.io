@@ -14,18 +14,38 @@
  * Disable ads for testing:
  *   1. Via cookie: document.cookie = "noads=true; path=/";
  *   2. Via URL: add ?dev=true to any page
- *   3. On localhost: automatically disabled
+ *   3. On localhost or a private LAN address (e.g. http://192.168.1.6:8000): automatically disabled
  * 
  * Re-enable ads:
  *   document.cookie = "noads=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
  */
 
+// Local development hosts: localhost, loopback, private LAN ranges (e.g. 192.168.x.x, 10.x.x.x, 172.16-31.x.x),
+// link-local, mDNS (.local/.lan) and single-label hostnames.
+function isLocalDevHost(hostname) {
+    const h = String(hostname || "").toLowerCase();
+    if (!h) return false;
+    return (
+        h === "localhost" ||
+        h === "::1" || h === "[::1]" ||
+        h === "0.0.0.0" ||
+        /^127\./.test(h) ||
+        /^10\./.test(h) ||
+        /^192\.168\./.test(h) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+        /^169\.254\./.test(h) ||
+        h.endsWith(".local") ||
+        h.endsWith(".lan") ||
+        h.endsWith(".home.arpa") ||
+        /^[^.]+$/.test(h)
+    );
+}
+
 // 🔧 DEV MODE FLAG
 // 🔧 GLOBAL DEV MODE FLAG
 window.DEV_MODE =
     location.protocol === "file:" ||
-    location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1" ||
+    isLocalDevHost(location.hostname) ||
     new URLSearchParams(location.search).get("dev") === "true" ||
     document.cookie.includes("noads=true");
 
@@ -137,11 +157,43 @@ function loadSocialBarAd() {
     }
 }
 /**
+ * On local/LAN dev hosts ads are disabled. Show a sized placeholder in the bottom ad slot
+ * so the layout keeps the same reserved space as production.
+ */
+function injectDevAdPlaceholder(targetDoc, targetWindow) {
+    try {
+        const loc = targetWindow.location;
+        const isLocalDev = loc.protocol === 'file:' || isLocalDevHost(loc.hostname);
+        if (!isLocalDev) return;
+        if (loc.pathname.includes('/NewsHub/') || loc.pathname.includes('/WeatherMap/')) return;
+
+        let bottomAd = targetDoc.getElementById('bottom-ad');
+        if (!bottomAd) {
+            if (!targetDoc.body) return;
+            bottomAd = targetDoc.createElement('div');
+            bottomAd.id = 'bottom-ad';
+            bottomAd.className = 'pmg-bottom-ad';
+            targetDoc.body.appendChild(bottomAd);
+        }
+        if (bottomAd.querySelector('.pmg-ad-placeholder')) return;
+
+        bottomAd.innerHTML = '';
+        bottomAd.dataset.loaded = 'dev-placeholder';
+
+        const ph = targetDoc.createElement('div');
+        ph.className = 'pmg-ad-placeholder';
+        ph.setAttribute('role', 'note');
+        ph.setAttribute('aria-label', 'Ad placeholder - ads disabled on local server');
+        ph.textContent = 'AD SPACE 320 × 50 · DISABLED ON LOCAL SERVER';
+        ph.style.cssText = 'width:320px;height:50px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;box-sizing:border-box;font:700 10px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:0.5px;color:#94a3b8;background:rgba(148,163,184,0.10);border:1px dashed rgba(148,163,184,0.45);border-radius:8px;pointer-events:none;';
+        bottomAd.appendChild(ph);
+    } catch (e) {}
+}
+
+/**
  * Internal Logic for UI Synchronization
  */
 function _executeSystemSync(hardSync = false) {
-    if (!shouldLoadAds()) return;
-
     // 🚀 CRITICAL FIX: Inject the ad into the parent/top document, NOT the iframe!
     // This ensures the ad sticks to the actual device screen and doesn't scroll away when the user scrolls the page.
     let targetDoc;
@@ -152,6 +204,11 @@ function _executeSystemSync(hardSync = false) {
     } catch(e) {
         targetDoc = document;
         targetWindow = window;
+    }
+
+    if (!shouldLoadAds()) {
+        injectDevAdPlaceholder(targetDoc, targetWindow);
+        return;
     }
 
     // Skip bottom ads for NewsHub and WeatherMap as requested
@@ -267,7 +324,7 @@ function loadSmartlinkAd() {
  */
 function displayAdInfo() {
     const info = {
-        localhost: location.hostname === "localhost" || location.hostname === "127.0.0.1",
+        localhost: isLocalDevHost(location.hostname),
         cookieDisabled: document.cookie.includes("noads=true"),
         urlDevFlag: new URLSearchParams(location.search).get("dev") === "true",
         adsEnabled: shouldLoadAds(),
