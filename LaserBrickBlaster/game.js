@@ -67,8 +67,9 @@
             this.dom.scoreVal.textContent = '0';
             this.dom.livesVal.textContent = '❤️❤️❤️';
 
-            this.paddle = { x: 160, y: 590, width: 80, height: 12 };
-            this.ball = { x: 200, y: 575, vx: 0, vy: 0, r: 6, speed: 6 };
+            this.paddle = { x: 160, y: 548, width: 80, height: 12 };
+            this.ball = { x: 200, y: 533, vx: 0, vy: 0, r: 6, speed: 6 };
+            this.bottomOutY = this.paddle.y + this.paddle.height + 42;
 
             this.initBricks();
             this.dom.tapHint.style.opacity = '1';
@@ -123,7 +124,13 @@
             };
 
             this.canvas.addEventListener('pointermove', (e) => { movePaddle(e.clientX); });
-            this.canvas.addEventListener('pointerdown', (e) => { movePaddle(e.clientX); launch(); });
+            this.canvas.addEventListener('pointerdown', (e) => {
+                movePaddle(e.clientX);
+                launch();
+                if (e.pointerId != null && this.canvas.setPointerCapture) {
+                    try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                }
+            });
 
             window.addEventListener('keydown', (e) => {
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.paddle.x = Math.max(10, this.paddle.x - 25);
@@ -178,16 +185,18 @@
                 }
             }
 
-            // Bottom out
-            if (this.ball.y > this.V_HEIGHT + 20) {
+            // Bottom out — once the ball drops clearly below the paddle
+            if (this.ball.y - this.ball.r > this.bottomOutY) {
                 this.lives--;
                 this.dom.livesVal.textContent = '❤️'.repeat(this.lives);
                 if (this.lives <= 0) {
                     this.triggerGameOver(false);
                 } else {
                     this.started = false;
-                    this.ball.y = 575;
+                    this.ball.y = this.paddle.y - 15;
                     this.ball.x = this.paddle.x + this.paddle.width / 2;
+                    this.ball.vx = 0;
+                    this.ball.vy = 0;
                     this.dom.tapHint.style.opacity = '1';
                 }
             }
