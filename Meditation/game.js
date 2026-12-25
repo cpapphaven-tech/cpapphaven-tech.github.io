@@ -27,15 +27,18 @@
 
   const CATEGORIES = ['All', 'Meditation', 'Breathing', 'Sleep', 'Focus', 'Kids'];
 
+  // Warm, soft, unhurried delivery. `voices` lists the favourites, best first;
+  // the first one installed on the listener's device is used.
   const NARRATORS = [
-    // Aria – natural Siri-style American female voice (Apple Samantha/Ava family when available)
-    { id: 'aria', name: 'Aria', lang: 'en-US', rate: 0.84, pitch: 1.0, female: true,
-      prefer: /(siri|samantha|ava|zoe|nicky|joelle|allison|susan|victoria|vicki|aria|jenny|michelle|google us english)/i },
-    { id: 'james', name: 'James', lang: 'en-GB', rate: 0.88, pitch: 0.94, female: false,
-      prefer: /(siri|daniel|oliver|arthur|aaron|george|ryan|guy|david|mark|google uk english male)/i },
-    // Maya – natural Siri-style British female voice (Apple Serena/Kate/Libby/Sonia family when available)
-    { id: 'maya', name: 'Maya', lang: 'en-GB', rate: 0.86, pitch: 1.02, female: true,
-      prefer: /(siri|serena|kate|libby|sonia|fiona|moira|tessa|martha|catherine|stephanie|google uk english female)/i },
+    // Aria - silky, breathy-soft American female
+    { id: 'aria', name: 'Aria', lang: 'en-US', rate: 0.78, pitch: 0.92, female: true,
+      voices: ['microsoft ava', 'microsoft aria', 'microsoft emma', 'ava', 'samantha', 'microsoft jenny', 'google us english', 'microsoft zira'] },
+    // James - deep, velvety British male
+    { id: 'james', name: 'James', lang: 'en-GB', rate: 0.80, pitch: 0.82, female: false,
+      voices: ['microsoft ryan', 'microsoft thomas', 'arthur', 'daniel', 'oliver', 'google uk english male', 'microsoft george'] },
+    // Maya - low, smooth British female
+    { id: 'maya', name: 'Maya', lang: 'en-GB', rate: 0.76, pitch: 0.88, female: true,
+      voices: ['microsoft sonia', 'microsoft libby', 'serena', 'kate', 'martha', 'google uk english female', 'microsoft hazel', 'microsoft susan'] },
     { id: 'off', name: 'No voice', off: true }
   ];
   const NARRATOR_MAP = {};
@@ -630,12 +633,18 @@
         if (vl === want) s += 60;
         else if (vl.indexOf(base) === 0) s += 10; // other accent is a fallback only
         else return -100; // never fall back to a non-English voice
-        if (profile.prefer && profile.prefer.test(nm)) s += 35;
+        // The narrator's own favourites outrank everything else, in list order
+        const rank = (profile.voices || []).findIndex(function (f) {
+          return new RegExp('\\b' + f + '\\b', 'i').test(nm);
+        });
+        if (rank >= 0) s += 300 - rank * 10;
         if (profile.female) {
           if (femaleRe.test(nm) && !/\bmale\b/i.test(nm)) s += 25;
           else if (maleRe.test(nm) && !/female/i.test(nm)) s -= 60;
         } else if (maleRe.test(nm) && !/female/i.test(nm)) {
           s += 25;
+        } else if (femaleRe.test(nm)) {
+          s -= 60;
         }
         // Priority: Apple Siri-family voices > enhanced/premium > other natural cloud voices > built-in
         if (siriRe.test(nm) || /\bsiri\b/i.test(nm)) s += 80;
@@ -654,8 +663,53 @@
       return pick && best > -100 ? pick : null;
     }
 
+    // Recorded clips (made by generate_voices.py) sound the same on every device.
+    // Without them the browser's own speech voices are used.
+    let clip = null;
+    function clipId(text) {
+      let h = 0x811c9dc5;
+      new TextEncoder().encode(text).forEach(function (byte) {
+        h = Math.imul(h ^ byte, 0x01000193) >>> 0;
+      });
+      return h.toString(16).padStart(8, '0');
+    }
+
+    function stopClip() {
+      if (!clip) return;
+      clip.onended = clip.onerror = null;
+      clip.pause();
+    }
+
     function speak(text, profile) {
-      if (!('speechSynthesis' in window) || !text || !profile || profile.off) return;
+      if (!text || !profile || profile.off) return;
+      const id = clipId(String(text));
+      const have = (window.VOICE_CLIPS || {})[profile.id];
+      if (!have || have.indexOf(id) === -1) { speakWithBrowser(text, profile); return; }
+
+      stopSpeaking();
+      const gen = speakGen;
+      // One reused element: mobile browsers keep it unlocked after the first tap
+      clip = clip || new Audio();
+      const done = function () {
+        if (gen !== speakGen) return;
+        speakGen++;
+        duckAmbient(false);
+      };
+      const fallback = function () {
+        if (gen !== speakGen) return;
+        stopClip();
+        speakWithBrowser(text, profile);
+      };
+      clip.onended = done;
+      clip.onerror = fallback;
+      clip.src = 'audio/' + profile.id + '/' + id + '.mp3';
+      duckAmbient(true);
+      const playing = clip.play();
+      if (playing) playing.catch(fallback);
+    }
+
+    function speakWithBrowser(text, profile) {
+      if (!('speechSynthesis' in window)) { duckAmbient(false); return; }
       try {
         const synth = window.speechSynthesis;
         clearSpeakTimers();
@@ -699,6 +753,7 @@
     function stopSpeaking() {
       speakGen++;
       clearSpeakTimers();
+      stopClip();
       try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
       duckAmbient(false);
     }
