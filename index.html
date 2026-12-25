@@ -294,10 +294,7 @@ function renderTopList(items, limit) {
       <div class="as-list-info">
         <div class="as-list-name">${item.name}</div>
         <div class="as-list-genre">${item.genre}</div>
-        <div class="as-list-rating">
-          <span class="as-list-stars">★★★★★</span>
-          <span>Free</span>
-        </div>
+        <div class="as-list-price">Free</div>
       </div>
       <div class="as-list-action">
         <button class="as-play-btn">PLAY</button>
@@ -370,7 +367,7 @@ function appCardHTML(app) {
         ${icon}
         <div class="as-app-card-head">
           <div class="as-app-card-name">${app.shortName || app.name}</div>
-          <div class="as-app-card-genre">${app.genre || 'App'}${app.rating ? ` · ★ ${app.rating}` : ''}</div>
+          <div class="as-app-card-genre">${app.genre || 'App'}</div>
         </div>
         ${badge}
       </div>
@@ -499,7 +496,7 @@ window.onSearch = function(val) {
           <div class="as-list-info">
             <div class="as-list-name">${app.name}</div>
             <div class="as-list-genre">${app.genre || 'App'} · ${app.tagline || ''}</div>
-            <div class="as-list-rating"><span class="as-list-stars">★★★★★</span><span>Free</span></div>
+            <div class="as-list-price">Free</div>
           </div>
           <div class="as-list-action"><button class="as-play-btn">OPEN</button></div>
         </a>`).join('')}
