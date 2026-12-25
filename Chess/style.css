@@ -127,10 +127,11 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 8px 16px;
+    padding: 10px 16px;
     background: rgba(8,11,24,0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(77,121,255,0.2);
+    min-height: 56px; /* Ensure minimum height */
 }
 .hud-left { display: flex; align-items: center; gap: 10px; }
 .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -453,11 +454,16 @@ body {
     .board-labels-top { width: min(94vw, 380px); font-size: 0.6rem; }
     .chess-title { font-size: 0.95rem; }
     .chess-btn { padding: 5px 10px; font-size: 0.78rem; }
-    .turn-label { font-size: 0.8rem; }
-    .game-screen { padding: 56px 8px 100px; }
+    .turn-label { font-size: 0.8rem; padding: 4px 10px; }
+    .game-screen { padding: 70px 8px 100px; } /* Increased top padding for mobile */
+    .chess-hud { padding: 8px 12px; gap: 6px; }
+    .mode-badge { font-size: 0.7rem; padding: 2px 8px; }
 }
 @media (max-width: 380px) {
     .board { width: min(98vw, 300px); height: min(98vw, 300px); }
     .piece { font-size: clamp(1.1rem, 4vw, 1.8rem); }
-    .chess-hud { padding: 6px 10px; }
+    .chess-hud { padding: 6px 10px; flex-direction: column; align-items: flex-start; }
+    .game-screen { padding: 90px 8px 100px; } /* More padding for very small screens */
+    .hud-left { flex-wrap: wrap; }
+    .hud-right { width: 100%; justify-content: space-between; }
 }

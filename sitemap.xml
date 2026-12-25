@@ -453,15 +453,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://playmixgames.in/TrafficJam/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://playmixgames.in/TrafficJam/index.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://playmixgames.in/TrafficJam/index.html" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://playmixgames.in/TrafficJam/index.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://playmixgames.in/TrafficJam/index.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmixgames.in/TrafficJam/index.html" />
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://playmixgames.in/HighwayRush/index.html</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://playmixgames.in/HighwayRush/index.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://playmixgames.in/HighwayRush/index.html" />
