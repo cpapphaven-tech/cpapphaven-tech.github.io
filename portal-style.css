@@ -15,6 +15,9 @@
     top: 0;
     left: -280px;
     width: 280px;
+    /* Keep the sidebar exactly 280px wide so the edge toggle (left: 280px)
+       and page offsets line up with its right edge. */
+    box-sizing: border-box;
     height: 100vh;
     background: rgba(15, 17, 26, 0.98);
     /* Almost solid for visibility */
@@ -33,6 +36,10 @@
 
 .sidebar-container.open {
     left: 0;
+}
+
+.sidebar-container * {
+    box-sizing: border-box;
 }
 
 .sidebar-toggle {
