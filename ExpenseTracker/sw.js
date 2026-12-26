@@ -1,7 +1,7 @@
 /* Offline support for Offline Money Manager. Uses the internet copy when there is one,
    so updates show up at once, and the saved copy when there is not. */
-const CACHE = 'pmg-money-v1';
-const FILES = ['./', 'index.html', 'app.js', 'currencies.js', 'icon.svg'];
+const CACHE = 'pmg-money-v2';
+const FILES = ['./', 'index.html', 'app.js', 'currencies.js', 'app-icon.svg'];
 const HOME = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => {

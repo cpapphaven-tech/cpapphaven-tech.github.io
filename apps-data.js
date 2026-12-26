@@ -58,7 +58,7 @@ window.PMG_APPS = [
     shortName: 'Offline Money Manager',
     tagline: '100% private offline expense, income & budget tracker stored only on your device with a built-in spreadsheet and Excel/CSV export. No sign-in required.',
     genre: 'Finance',
-    icon: 'ExpenseTracker/icon.svg',
+    icon: 'ExpenseTracker/app-icon.svg',
     emoji: '💰',
     href: 'ExpenseTracker/index.html',
     badge: 'new',
