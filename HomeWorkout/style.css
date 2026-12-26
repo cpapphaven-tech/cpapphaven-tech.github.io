@@ -39,3 +39,11 @@ button:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
 #demo { display: block; width: min(100%, 260px); margin: 6px auto; border: 1px solid rgba(253, 186, 116, .18); border-radius: 18px; background: #2a1d15; }
 #demo3d { display: block; width: min(100%, 320px); height: min(32vh, 290px); min-height: 190px; margin: 6px auto; border-radius: 18px; background: #f4f5f7; touch-action: pan-y; cursor: grab; }
 #player.screen { padding-top: 10px; }
+.levels button { min-width: 0; padding-left: 4px; padding-right: 4px; }
+.gear { display: block; margin: 3px 0; color: #fdba74; font-size: .82rem; font-weight: 700; }
+.gear.none { color: #86efac; }
+p.gear { margin: -2px 0 4px; }
+#ready-list { list-style: none; margin: 0; padding: 0; }
+#ready-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+#ready-list b { color: #fdba74; }
+#ready-list small { display: block; color: var(--muted); margin-top: 4px; }

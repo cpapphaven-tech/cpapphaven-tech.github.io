@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="style.css">
     <script type="module" src="../analytics.js"></script>
     <script defer src="demo.js"></script>
+    <script defer src="moves2.js"></script>
     <script defer src="three.min.js"></script>
     <script defer src="demo3d.js"></script>
     <script defer src="app.js"></script>
@@ -18,7 +19,7 @@
     <main id="home" class="screen">
         <header>
             <h1>Home Workout</h1>
-            <p>No equipment. Pick a plan and press start.</p>
+            <p>Bodyweight, weights and yoga. Pick a plan and press start.</p>
         </header>
         <div class="stats">
             <div><b id="stat-workouts">0</b><span>Workouts</span></div>
@@ -27,7 +28,18 @@
         </div>
         <div class="levels" id="levels" role="group" aria-label="Level"></div>
         <div id="plans"></div>
-        <p class="note">Warm up first. Stop if you feel pain, dizziness or chest discomfort, and check with a doctor before starting if you have a health condition.</p>
+        <p class="note">Warm up first. Stop if you feel pain, dizziness or chest discomfort, and check with a doctor before starting if you have a health condition. For barbell and dumbbell exercises, start very light and learn the form with a trainer.</p>
+    </main>
+
+    <main id="ready" class="screen" hidden>
+        <h2 id="ready-name"></h2>
+        <p>Keep these ready before you start:</p>
+        <ul id="ready-list"></ul>
+        <p class="note">Start with light weights and clear the floor around you.</p>
+        <div class="controls">
+            <button id="home-btn2" class="ghost" type="button">Back</button>
+            <button id="ready-start" class="main" type="button">I am ready, start</button>
+        </div>
     </main>
 
     <main id="player" class="screen" hidden>
@@ -39,6 +51,7 @@
         <div class="bar"><i id="progress"></i></div>
         <p id="phase" aria-live="polite"></p>
         <h2 id="name"></h2>
+        <p id="gear" class="gear" hidden></p>
         <canvas id="demo3d" role="img" aria-label="3D demonstration of the exercise" hidden></canvas>
         <svg id="demo" viewBox="0 0 200 195" role="img"></svg>
         <p id="tip"></p>

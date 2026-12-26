@@ -48,6 +48,35 @@
     { id: 'legs', name: 'Legs & Glutes', list: ['jacks','squat','lunge','bridge','knees','squat'] },
     { id: 'upper', name: 'Chest & Arms', list: ['circles','pushup','dips','plank','pushup','dips'] }
   ];
+  // Plans that use equipment or are yoga. "kit" is shown under the plan name.
+  PLANS.push(
+    { id: 'chesttri', name: 'Chest & Triceps', kit: 'Weights, bench, wall', list: ['wallpush','inclinepush','floorpress','dbpress','fly','benchdip','overhead','skullbar','skulldb','kickback'] },
+    { id: 'backbi', name: 'Back & Biceps', kit: 'Weights, bench', list: ['bbrow','dbrow','onearm','curlbar','curlalt','hammer','conc','deadlift'] },
+    { id: 'delts', name: 'Shoulders', kit: 'Weights', list: ['press','lateral','frontraise','bentlateral','upright'] },
+    { id: 'legsw', name: 'Legs with Weights', kit: 'Weights, bench', list: ['squat','lunge','hack','legcurl','hipthrust','calfstand','calfseat'] },
+    { id: 'core2', name: 'Core Strength', kit: 'No equipment', list: ['superman','hipdip','sideplank','twist','bicycle','plank'] },
+    { id: 'yoga', name: 'Yoga & Stretch', kit: 'Mat', list: ['catcow','child','cobra','backtwist'] }
+  );
+  // One or two cool-down stretches, done once after all rounds.
+  const COOLDOWN = {
+    full: ['hamstretch','cheststretch'], abs: ['cobra','child'], legs: ['quadstretch','hamstretch'], upper: ['cheststretch','tricepsstretch'],
+    chesttri: ['cheststretch','tricepsstretch'], backbi: ['child','cheststretch'], delts: ['shoulderstretch','cheststretch'],
+    legsw: ['quadstretch','calfstretch'], core2: ['cobra','child'], yoga: ['hamstretch','cheststretch']
+  };
+  PLANS.forEach((p) => { p.stretch = COOLDOWN[p.id]; });
+  const STRETCH_SECS = 30, TWO_SIDES = ['tricepsstretch','shoulderstretch','quadstretch','calfstretch','hamstretch','sideplank','onearm','conc'];
+
+  // Equipment for each exercise.
+  const GEAR = {
+    wallpush: ['Wall'], inclinepush: ['Bench or step'], benchdip: ['Bench or step'],
+    floorpress: ['Barbell'], skullbar: ['Barbell'], bbrow: ['Barbell'], curlbar: ['Barbell'], deadlift: ['Barbell'], press: ['Barbell'], frontraise: ['Barbell'], hack: ['Barbell'], hipthrust: ['Barbell','Bench or step'],
+    dbpress: ['Dumbbells'], fly: ['Dumbbells'], skulldb: ['Dumbbells'], kickback: ['Dumbbells'], dbrow: ['Dumbbells'], curlalt: ['Dumbbells'], lateral: ['Dumbbells'], bentlateral: ['Dumbbells'], upright: ['Dumbbells'], calfstand: ['Dumbbells'],
+    overhead: ['Dumbbells','Bench or step'], onearm: ['Dumbbells','Bench or step'], hammer: ['Dumbbells','Bench or step'], conc: ['Dumbbells','Bench or step'], calfseat: ['Dumbbells','Bench or step'],
+    legcurl: ['Dumbbells'], quadstretch: ['Wall'], calfstretch: ['Wall']
+  };
+  const GEAR_ORDER = ['Dumbbells','Barbell','Bench or step','Wall'];
+  const planGear = (p) => GEAR_ORDER.filter((g) => p.list.concat(p.stretch).some((k) => (GEAR[k] || []).includes(g)));
+  const needsCheck = (p) => planGear(p).some((g) => g !== 'Wall');
   const LEVELS = { Beginner: { work: 20, rest: 15, rounds: 1 }, Intermediate: { work: 30, rest: 15, rounds: 2 }, Advanced: { work: 40, rest: 10, rounds: 3 } };
 
   const $ = (id) => document.getElementById(id);
@@ -67,10 +96,14 @@
       out.push({ key, rest: true, secs: out.length ? l.rest : 10 });
       out.push({ key, rest: false, secs: l.work });
     });
+    p.stretch.forEach((key) => {
+      out.push({ key, rest: true, stretch: true, secs: l.rest });
+      out.push({ key, rest: false, stretch: true, secs: STRETCH_SECS });
+    });
     return out;
   };
 
-  function show(id) { ['home', 'player', 'done'].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function show(id) { ['home', 'ready', 'player', 'done'].forEach((s) => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
 
   function renderHome() {
     const stats = load('stats', { workouts: 0, seconds: 0, streak: 0, last: '' });
@@ -80,7 +113,9 @@
     $('levels').innerHTML = Object.keys(LEVELS).map((n) => `<button type="button" data-level="${n}" class="${n === level ? 'on' : ''}" aria-pressed="${n === level}">${n}</button>`).join('');
     $('plans').innerHTML = PLANS.map((p) => {
       const mins = Math.round(planSteps(p).reduce((a, s) => a + s.secs, 0) / 60);
-      return `<button type="button" class="plan" data-plan="${p.id}"><span class="plan-copy"><b>${p.name}</b><small>${p.list.length} exercises · ${LEVELS[level].rounds} round(s) · about ${mins} min</small></span><span class="plan-action">Start</span></button>`;
+      const gear = planGear(p);
+      const needs = gear.length ? `<span class="gear">Needs: ${gear.join(', ')}</span>` : '<span class="gear none">No equipment</span>';
+      return `<button type="button" class="plan" data-plan="${p.id}"><span class="plan-copy"><b>${p.name}</b>${needs}<small>${p.list.length} exercises + ${p.stretch.length} stretches · ${LEVELS[level].rounds} round(s) · about ${mins} min</small></span><span class="plan-action">Start</span></button>`;
     }).join('');
   }
 
@@ -177,6 +212,8 @@
     ]
   };
 
+  Object.entries(window.PMG_EXTRA).forEach(([key, m]) => { EX[key] = [m.name, m.tip]; STEP_INSTRUCTIONS[key] = m.steps; });
+
   function drawStepSequence(key) {
     $('step-board').innerHTML = STEP_INSTRUCTIONS[key].map(([title, description], i) =>
       `<article class="step-card"><span class="step-number">${i + 1}</span><div class="step-copy"><h3>${title}</h3><p>${description}</p></div></article>`
@@ -187,14 +224,18 @@
     index = i;
     const step = steps[i], [name, tip] = EX[step.key];
     left = step.secs;
-    $('phase').textContent = step.rest ? (i ? 'Rest · next up' : 'Get ready') : 'Go!';
+    $('phase').textContent = step.rest ? (step.stretch ? 'Rest · cool-down next' : i ? 'Rest · next up' : 'Get ready') : step.stretch ? 'Cool-down stretch' : 'Go!';
+    const gear = GEAR[step.key] || [];
+    $('gear').textContent = gear.length ? 'Needs: ' + gear.join(' + ') : '';
+    $('gear').hidden = !gear.length;
     $('name').textContent = name;
     $('tip').textContent = tip;
     drawStepSequence(step.key);
     PMGDemo.play(step.key, $('demo'), () => paused);
-    $('count').textContent = `Exercise ${Math.floor(i / 2) + 1} of ${steps.length / 2}`;
+    const main = steps.length / 2 - plan.stretch.length, n = Math.floor(i / 2);
+    $('count').textContent = step.stretch ? `Stretch ${n - main + 1} of ${plan.stretch.length}` : `Exercise ${n + 1} of ${main}`;
     $('time').textContent = step.secs;
-    say(step.rest ? (i ? 'Rest. Next, ' : 'Get ready. First, ') + name : 'Start ' + name);
+    say(step.rest ? (i ? 'Rest. Next, ' : 'Get ready. First, ') + name + (gear.length ? '. You need: ' + gear.join(' and ') : '') : 'Start ' + name);
   }
 
   function tick(now) {
@@ -208,6 +249,7 @@
     $('time').textContent = secs;
     $('progress').style.width = (index + 1 - left / step.secs) / steps.length * 100 + '%';
     if (secs !== before && secs > 0 && secs <= 3) beep(660);
+    if (secs !== before && secs === Math.round(step.secs / 2) && !step.rest && TWO_SIDES.includes(step.key)) { beep(660); say('Switch sides'); }
     if (left <= 0) { beep(990); next(); }
   }
 
@@ -226,6 +268,19 @@
     PMGDemo.stop();
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (lock) { lock.release().catch(() => {}); lock = null; }
+  }
+
+  // Weight plans first show what to collect.
+  function prepare(id) {
+    plan = PLANS.find((p) => p.id === id);
+    if (!needsCheck(plan)) { start(id); return; }
+    $('ready-name').textContent = plan.name;
+    $('ready-list').innerHTML = planGear(plan).map((g) => {
+      const used = [...new Set(plan.list.concat(plan.stretch))].filter((k) => (GEAR[k] || []).includes(g)).map((k) => EX[k][0]);
+      return `<li><b>${g}</b><small>For: ${used.join(', ')}</small></li>`;
+    }).join('');
+    $('ready-start').dataset.go = id;
+    show('ready');
   }
 
   function start(id) {
@@ -256,12 +311,13 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.level) { level = b.dataset.level; save('level', level); renderHome(); }
-    else if (b.dataset.plan) start(b.dataset.plan);
+    else if (b.dataset.plan) prepare(b.dataset.plan);
+    else if (b.dataset.go) start(b.dataset.go);
     else if (b.id === 'pause') setPaused(!paused);
     else if (b.id === 'skip') next();
     else if (b.id === 'prev') enter(Math.max(0, index - 1));
     else if (b.id === 'voice') { voiceOn = !voiceOn; save('voice', voiceOn); voiceLabel(); if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); }
-    else if (b.id === 'quit' || b.id === 'home-btn') { stop(); renderHome(); show('home'); }
+    else if (b.id === 'quit' || b.id === 'home-btn' || b.id === 'home-btn2') { stop(); renderHome(); show('home'); }
   });
   document.addEventListener('visibilitychange', () => {
     if ($('player').hidden) return;
