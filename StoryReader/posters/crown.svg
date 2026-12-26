@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142347"/><stop offset="1" stop-color="#4b6ea8"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<g fill="#fff" opacity=".65"><circle cx="80" cy="180" r="2.5"/><circle cx="320" cy="195" r="2"/><circle cx="110" cy="380" r="2"/><circle cx="295" cy="360" r="2.5"/></g>
+<ellipse cx="200" cy="405" rx="135" ry="26" fill="#d9ecff" opacity=".25"/>
+<polygon points="105,340 130,220 170,275 200,195 230,275 270,220 295,340" fill="#a8d8ff" fill-opacity=".45" stroke="#e6f4ff" stroke-width="4" stroke-linejoin="round"/>
+<rect x="102" y="340" width="196" height="22" rx="6" fill="#cbe8ff" stroke="#fff" stroke-width="3"/>
+<circle cx="200" cy="245" r="8" fill="#ffe89e"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="28">THE GLASS</text><text x="200" y="108" font-size="44" font-weight="bold">CROWN</text><text x="200" y="518" font-size="17" font-style="italic">A sky palace. A sleeping prince.</text></g>
+</svg>

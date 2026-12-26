@@ -3,63 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Story Library — Read or Listen | PlayMixGames</title>
-<meta name="description" content="Multi-chapter fiction library across Romance, Mystery, Sci-Fi, Adventure, Cozy, and Folklore. Read or listen with Aria voice. Free.">
+<title>Story Library — Free Stories to Read or Listen | PlayMixGames</title>
+<meta name="description" content="Free multi-chapter fiction library across Romance, Mystery, Sci-Fi, Adventure, Cozy, and Folklore. No coins or paywalls. Read or listen with Aria voice.">
 <script type="module" src="../analytics.js"></script>
 <script defer src="../ads.js"></script>
 <script defer src="stories.js"></script>
 <script defer src="audio/manifest.js"></script>
 <script defer src="app.js"></script>
 <style>
+:root {
+  --bg: #17111a;
+  --surface: #271c2b;
+  --surface2: #322536;
+  --surface-hover: #3b2c40;
+  --border: #38283e;
+  --text: #f6eef4;
+  --muted: #bda9b9;
+  --accent: #ff7a9c;
+  --accent-ink: #2a0a14;
+  --speak-bg: #4a2a40;
+}
+body[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --surface: #eadec4;
+  --surface2: #e2d3b3;
+  --surface-hover: #d8c6a1;
+  --border: #cbb994;
+  --text: #2c2218;
+  --muted: #6b5842;
+  --accent: #b84a62;
+  --accent-ink: #fff8f5;
+  --speak-bg: #dfd0af;
+}
+body[data-theme="light"] {
+  --bg: #f8f7fa;
+  --surface: #ece9f2;
+  --surface2: #e2deeb;
+  --surface-hover: #d7d1e3;
+  --border: #cfcadb;
+  --text: #1b1724;
+  --muted: #5d556b;
+  --accent: #d94872;
+  --accent-ink: #ffffff;
+  --speak-bg: #e9d7e4;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #17111a; color: #f6eef4; font: 16px/1.5 system-ui, sans-serif; }
-main { max-width: 1040px; margin: 0 auto; padding: 12px 12px 160px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; transition: background .2s, color .2s; }
+main { max-width: 1040px; margin: 0 auto; padding: 12px 12px 165px; }
 #reader { max-width: 680px; margin: 0 auto; }
-h1 { font-size: 1.35rem; margin: 0 0 2px; }
+h1 { font-size: 1.35rem; margin: 0; }
 h2 { margin: 12px 0 4px; }
-.muted, small { color: #bda9b9; }
-.home-sub { margin: 0 0 8px; font-size: .88rem; }
-button { font: inherit; border: 0; border-radius: 10px; padding: 9px 13px; cursor: pointer; background: #322536; color: inherit; transition: background .15s, transform .1s; }
+.muted, small { color: var(--muted); }
+.home-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.stats-pill { font-size: .76rem; padding: 3px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.home-sub { margin: 3px 0 8px; font-size: .84rem; }
+button { font: inherit; border: 0; border-radius: 10px; padding: 8px 12px; cursor: pointer; background: var(--surface2); color: inherit; transition: background .15s, transform .1s; }
 button:active { transform: scale(.98); }
-button.main { background: #ff7a9c; color: #2a0a14; font-weight: 700; }
+button.main { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 button:disabled { opacity: .35; cursor: default; transform: none; }
 .card { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px 12px; }
+#featured { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+#featured img { width: 66px; aspect-ratio: 5 / 7; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+#featured .feat-body { flex: 1; min-width: 0; }
+#featured .feat-tag { font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); text-transform: uppercase; }
+#featured b { display: block; font-size: 1rem; margin: 2px 0; }
+#featured p { margin: 0 0 6px; font-size: .82rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#featured .feat-btn { padding: 6px 12px; font-size: .82rem; }
 .search-wrap { margin-top: 8px; }
-#search { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid #3c2b42; background: #221927; color: #f6eef4; font-size: .92rem; outline: none; }
-#search:focus { border-color: #ff7a9c; }
-#search::placeholder { color: #8f7b8c; }
+#search { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .92rem; outline: none; }
+#search:focus { border-color: var(--accent); }
+#search::placeholder { color: var(--muted); }
 #topics { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-top: 8px; padding-bottom: 2px; scrollbar-width: none; }
 #topics::-webkit-scrollbar { display: none; }
-.topic-btn { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: .8rem; background: #271c2b; color: #d8c7d4; border: 1px solid #38283e; }
-.topic-btn.active { background: #ff7a9c; color: #2a0a14; font-weight: 700; border-color: #ff7a9c; }
-#topic-tagline { margin: 6px 0 0; font-size: .82rem; color: #bda9b9; }
+.topic-btn { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: .8rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.topic-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; border-color: var(--accent); }
+#topic-tagline { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
 #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
 @media (max-width: 520px) { #list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; } }
-#list .card { margin: 0; padding: 6px; display: flex; flex-direction: column; justify-content: flex-start; border: 1px solid #2f2234; border-radius: 10px; position: relative; }
-#list .card:hover { background: #3b2c40; }
-.poster-wrap { position: relative; width: 100%; aspect-ratio: 5 / 7; border-radius: 7px; overflow: hidden; margin-bottom: 5px; background: #241929; }
+#list .card { margin: 0; padding: 6px; display: flex; flex-direction: column; justify-content: flex-start; border: 1px solid var(--border); border-radius: 10px; position: relative; }
+#list .card:hover { background: var(--surface-hover); }
+.poster-wrap { position: relative; width: 100%; aspect-ratio: 5 / 7; border-radius: 7px; overflow: hidden; margin-bottom: 5px; background: var(--surface); }
 .poster-wrap img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .badge { position: absolute; font-size: .66rem; line-height: 1.2; padding: 2px 6px; border-radius: 999px; background: rgba(23, 17, 26, .84); color: #f6eef4; backdrop-filter: blur(4px); }
-.badge.prog { bottom: 4px; right: 4px; background: #ff7a9c; color: #2a0a14; font-weight: 700; }
+.badge.prog { bottom: 4px; right: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.badge.fav { top: 4px; right: 4px; padding: 2px 5px; }
 #list .card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; line-height: 1.25; }
 #list .card small { display: block; margin-top: 2px; font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#reader-about { margin: 4px 0 8px; font-size: .95rem; color: #d8c7d4; }
-#empty { text-align: center; padding: 36px 16px; color: #bda9b9; }
-#poster { display: block; width: min(62%, 230px); margin: 14px auto 0; border-radius: 14px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-#chapters-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
-.ch-pill { padding: 6px 11px; border-radius: 999px; font-size: .84rem; background: #271c2b; color: #d5c2d1; }
-.ch-pill.active { background: #ff7a9c; color: #2a0a14; font-weight: 700; }
-#progress-wrap { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: #261b2a; z-index: 20; }
-#progress-bar { height: 100%; width: 0%; background: #ff7a9c; transition: width .15s; }
-#text { font-family: Georgia, serif; font-size: var(--size, 19px); line-height: 1.72; margin-top: 10px; }
+#reader-about { margin: 4px 0 8px; font-size: .95rem; color: var(--muted); }
+#empty { text-align: center; padding: 36px 16px; color: var(--muted); }
+#poster { display: block; width: min(56%, 200px); margin: 14px auto 0; border-radius: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.reader-tools { justify-content: space-between; }
+.reader-tools .group { display: flex; flex-wrap: wrap; gap: 6px; }
+.reader-tools button { padding: 7px 10px; font-size: .85rem; }
+#fav-btn.saved { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+#chapters-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 12px 0 4px; padding-bottom: 4px; scrollbar-width: none; }
+#chapters-nav::-webkit-scrollbar { display: none; }
+.ch-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: .82rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.ch-pill.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; border-color: var(--accent); }
+#progress-wrap { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--surface); z-index: 20; }
+#progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width .15s; }
+#text { font-family: Georgia, serif; font-size: var(--size, 19px); line-height: 1.74; margin-top: 10px; }
+#text.sans { font-family: system-ui, -apple-system, sans-serif; }
 #text p { padding: 4px 8px; border-radius: 8px; cursor: pointer; margin: 0 0 14px; }
-#text p.speaking { background: #4a2a40; }
-.reader-foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid #2e2133; }
+#text p.speaking { background: var(--speak-bg); }
+.reader-foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); justify-content: space-between; }
+#up-next { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+#up-next h3 { margin: 0 0 8px; font-size: 1rem; }
+#up-next-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#up-next-list .card { margin: 0; padding: 6px; border: 1px solid var(--border); border-radius: 10px; }
+#up-next-list .card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .78rem; line-height: 1.25; }
 /* Player sits above the 50px banner, with a gap so ads are not tapped by mistake. */
-#player { position: fixed; left: 0; right: 0; bottom: 50px; display: flex; justify-content: center; gap: 8px; padding: 8px 8px 14px; background: #17111a; border-top: 1px solid #2b1e30; z-index: 10; }
+#player { position: fixed; left: 0; right: 0; bottom: 50px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 8px 12px; background: var(--bg); border-top: 1px solid var(--border); z-index: 10; }
+#player button { padding: 8px 11px; font-size: .88rem; }
 #player[hidden], section[hidden] { display: none; }
-#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: #17111a; z-index: 10; }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 10; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -67,8 +125,12 @@ button:disabled { opacity: .35; cursor: default; transform: none; }
 <div id="progress-wrap" hidden><div id="progress-bar"></div></div>
 <main>
     <section id="home">
-        <h1>Story Library</h1>
-        <p class="muted home-sub">Multi-chapter fiction across 6 topics. Read, or tap Listen.</p>
+        <div class="home-head">
+            <h1>Story Library</h1>
+            <span id="stats-pill" class="stats-pill" hidden></span>
+        </div>
+        <p class="muted home-sub">100% Free · No Coins · Read or Listen · No Sign-Up</p>
+        <div id="featured" hidden></div>
         <button id="resume" class="main card" type="button" hidden></button>
         <div class="search-wrap">
             <input id="search" type="search" placeholder="Search stories by title or topic..." aria-label="Search stories">
@@ -76,13 +138,20 @@ button:disabled { opacity: .35; cursor: default; transform: none; }
         <div id="topics" role="tablist" aria-label="Story topics"></div>
         <p id="topic-tagline"></p>
         <div id="list"></div>
-        <p id="empty" hidden>No stories match that search. Try another topic or clear the search.</p>
+        <p id="empty" hidden>No stories match that filter. Try another topic or clear the search.</p>
     </section>
     <section id="reader" hidden>
-        <div class="row">
-            <button id="back" type="button">← Library</button>
-            <button id="smaller" type="button" aria-label="Smaller text">A−</button>
-            <button id="bigger" type="button" aria-label="Bigger text">A+</button>
+        <div class="row reader-tools">
+            <div class="group">
+                <button id="back" type="button">← Library</button>
+                <button id="fav-btn" type="button" aria-label="Save story">🤍 Save</button>
+            </div>
+            <div class="group">
+                <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+                <button id="bigger" type="button" aria-label="Bigger text">A+</button>
+                <button id="font-btn" type="button" aria-label="Toggle font">Serif</button>
+                <button id="theme-btn" type="button" aria-label="Switch reading theme">🌙 Dark</button>
+            </div>
         </div>
         <img id="poster" alt="" hidden>
         <h2 id="title"></h2>
@@ -94,12 +163,17 @@ button:disabled { opacity: .35; cursor: default; transform: none; }
             <button id="prev" type="button">Previous chapter</button>
             <button id="next" class="main" type="button">Next chapter</button>
         </div>
+        <div id="up-next" hidden>
+            <h3>Enjoyed this? Up Next</h3>
+            <div id="up-next-list"></div>
+        </div>
     </section>
 </main>
 <div id="player" hidden>
     <button id="listen" class="main" type="button">▶ Listen</button>
     <button id="stop" type="button">■ Stop</button>
-    <button id="speed" type="button">Speed 1x</button>
+    <button id="speed" type="button">1x</button>
+    <button id="auto-btn" type="button">Auto: On</button>
 </div>
 <div id="bottom-ad" class="pmg-bottom-ad"></div>
 <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>

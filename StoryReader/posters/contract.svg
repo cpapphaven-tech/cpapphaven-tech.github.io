@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1936"/><stop offset="1" stop-color="#a84467"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<circle cx="200" cy="300" r="125" fill="#ffe6eb" opacity=".16"/>
+<circle cx="175" cy="295" r="54" fill="none" stroke="#ffd56b" stroke-width="10"/>
+<circle cx="225" cy="295" r="54" fill="none" stroke="#fff3c4" stroke-width="10"/>
+<polygon points="225,222 240,242 225,256 210,242" fill="#9ef0ff"/>
+<path d="M125 390h150l-14 45H139Z" fill="#fff3e0"/>
+<path d="M135 390q65-35 130 0" fill="#ffb8c6"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="27">THE BAKER'S</text><text x="200" y="108" font-size="40" font-weight="bold">FAKE FIANCÉ</text><text x="200" y="518" font-size="17" font-style="italic">One wedding weekend. One real promise.</text></g>
+</svg>
