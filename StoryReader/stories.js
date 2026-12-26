@@ -1,0 +1,35 @@
+/* Original fiction. To add a story, copy one block. Each chapter is a list of paragraphs. */
+const STORIES = [
+  { id: 'umbrella', title: 'The Wrong Umbrella', about: 'A rainy evening, a swapped umbrella and a note inside it.', chapters: [
+    [ 'The rain began just as Ananya reached the bookshop door. She grabbed the black umbrella from the stand and ran for her bus without looking back.',
+      'At home, she opened it to dry. A small folded paper fell to the floor.',
+      '"Day 41 in this city," it said, in careful blue ink. "Still have not spoken to anyone except the tea seller. Try tomorrow."',
+      'Ananya read it twice. Somewhere across town, a stranger was walking home with her yellow-handled umbrella, and he was lonely.',
+      'She should simply return it. Instead, she picked up a pen.' ],
+    [ 'The next evening she left the umbrella in the same stand, with her own note tucked inside. "Day 1 of talking to a stranger. The tea seller does not count."',
+      'For a week the umbrella travelled back and forth. She learned that he drew bridges for a living, missed his mother\'s cooking and could not stand coriander.',
+      'He learned that she had not finished a single painting since her father died.',
+      '"Then paint the rain," he wrote. "It will not wait for you to feel ready."',
+      'That night, for the first time in two years, she opened her paints.' ],
+    [ 'On the eighth day the umbrella was not there. Nor on the ninth.',
+      'The bookshop owner shrugged. "Tall fellow? Said his project was over. Train on Friday." It was Friday.',
+      'Ananya reached the station with a wet canvas wrapped in a bedsheet. The platform was crowded with black umbrellas. Then she saw one with a yellow handle.',
+      '"You are late," he said, without turning around. "I let the first train go."',
+      '"How did you know I would come?"',
+      'He finally looked at her, and at the painting. "I did not. I only hoped. My name is Kabir. I should have written that first."' ] ] },
+  { id: 'tiffin', title: 'The Tiffin Mix-Up', about: 'Two lunch boxes, two desks and one very salty dal.', chapters: [
+    [ 'Meera knew at the first spoonful that this was not her lunch. Her mother did not use that much salt. Nobody should use that much salt.',
+      'Taped under the lid was a label: "Rohan, fourth floor."',
+      'She sent the box back with a sticky note. "Your dal is an emergency."',
+      'The reply arrived by three o\'clock. "I made it myself. Your mother\'s bhindi was wonderful. I am not sorry I ate it."' ],
+    [ 'The boxes were swapped again the next day, and this time it was no accident.',
+      'Meera wrote cooking instructions. Rohan wrote back with questions, then drawings of his disasters, then the story of why he was learning at thirty.',
+      '"My father is alone now," he wrote. "He cannot cook. I visit on Sunday and I want one meal to taste like home."',
+      'Meera did not send a note that afternoon. She climbed the stairs instead.' ],
+    [ '"Too much water," she said, peering into the pot in the office pantry. Rohan jumped so hard that he dropped the spoon.',
+      'They practised every lunch hour until Saturday. He was a slow student and a good listener.',
+      'On Monday he was waiting by the stairs with two boxes. "He ate all of it," Rohan said, and his voice shook. "Then he asked who taught me."',
+      '"What did you tell him?"',
+      'Rohan held out her box. "That he should meet her. If she would like to."',
+      'Meera opened the lid. The dal was perfect.' ] ] }
+];

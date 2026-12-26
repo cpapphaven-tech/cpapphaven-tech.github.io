@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Romance Stories to Read or Listen | PlayMixGames</title>
+<meta name="description" content="Short, clean romance stories in chapters. Read them or listen with your phone's voice. Free.">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="stories.js"></script>
+<script defer src="audio/manifest.js"></script>
+<script defer src="app.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #17111a; color: #f6eef4; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px 180px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; } h2 { margin: 12px 0; }
+.muted, small { color: #bda9b9; }
+button { font: inherit; border: 0; border-radius: 12px; padding: 11px 15px; cursor: pointer; background: #322536; color: inherit; }
+button.main { background: #ff7a9c; color: #2a0a14; font-weight: 700; }
+button:disabled { opacity: .35; }
+.card { display: block; width: 100%; text-align: left; margin-top: 12px; padding: 16px; }
+.card b { display: block; font-size: 1.15rem; }
+#list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+#list .card { margin: 0; padding: 8px; }
+.card img { width: 100%; aspect-ratio: 5 / 7; border-radius: 10px; display: block; margin-bottom: 8px; }
+#poster { display: block; width: min(62%, 240px); margin: 14px auto 0; border-radius: 14px; } .card small, .card span { display: block; margin-top: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+#text { font-family: Georgia, serif; font-size: var(--size, 19px); line-height: 1.7; }
+#text p { padding: 2px 6px; border-radius: 8px; cursor: pointer; }
+#text p.speaking { background: #4a2a40; }
+/* Player sits above the 50px banner, with a gap so ads are not tapped by mistake. */
+#player { position: fixed; left: 0; right: 0; bottom: 50px; display: flex; justify-content: center; gap: 8px; padding: 8px 8px 16px; background: #17111a; }
+#player[hidden], section[hidden] { display: none; }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: #17111a; }
+[hidden] { display: none !important; }
+#list .card { display: flex; flex-direction: column; justify-content: flex-start; }
+</style>
+</head>
+<body>
+<main>
+    <section id="home">
+        <h1>Story Corner</h1>
+        <p class="muted">Short romance stories. Read, or tap Listen. All stories are fiction.</p>
+        <button id="resume" class="main card" type="button" hidden></button>
+        <div id="list"></div>
+    </section>
+    <section id="reader" hidden>
+        <div class="row">
+            <button id="back" type="button">← Stories</button>
+            <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+            <button id="bigger" type="button" aria-label="Bigger text">A+</button>
+        </div>
+        <img id="poster" alt="" hidden>
+        <h2 id="title"></h2>
+        <small id="chapter"></small>
+        <div id="text"></div>
+        <div class="row">
+            <button id="prev" type="button">Previous chapter</button>
+            <button id="next" class="main" type="button">Next chapter</button>
+        </div>
+    </section>
+</main>
+<div id="player" hidden>
+    <button id="listen" class="main" type="button">▶ Listen</button>
+    <button id="stop" type="button">■ Stop</button>
+    <button id="speed" type="button">Speed 1x</button>
+</div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

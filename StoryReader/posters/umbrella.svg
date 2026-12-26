@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2450"/><stop offset="1" stop-color="#7a3f6d"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<g stroke="#bcd4ff" stroke-width="2" opacity=".35" stroke-linecap="round"><path d="M30 40l-10 30M110 90l-10 30M190 30l-10 30M270 100l-10 30M360 50l-10 30M60 200l-10 30M350 210l-10 30M40 340l-10 30M370 360l-10 30M320 20l-10 30M140 180l-10 30M250 190l-10 30"/></g>
+<ellipse cx="200" cy="505" rx="150" ry="14" fill="#f4a6c0" opacity=".25"/>
+<path d="M200 215V395q0 24-24 24t-24-22" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 270C70 120 330 120 340 270q-35-30-70 0q-35-30-70 0q-35-30-70 0q-35-30-70 0Z" fill="#141221" stroke="#e8e4ff" stroke-width="3"/>
+<path d="M200 158C160 175 135 220 130 270M200 158c40 17 65 62 70 112M200 158v100" fill="none" stroke="#8b86ad" stroke-width="3"/>
+<g fill="#120f24"><circle cx="112" cy="352" r="24"/><path d="M76 500q4-118 36-118t40 118Z"/><circle cx="290" cy="340" r="26"/><path d="M248 500q8-128 42-128t44 128Z"/></g>
+<rect x="228" y="425" width="34" height="24" rx="2" fill="#fff3d6" transform="rotate(-12 245 437)"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="68" font-size="30">THE WRONG</text><text x="200" y="108" font-size="42" font-weight="bold">UMBRELLA</text><text x="200" y="538" font-size="17" font-style="italic">A note. A stranger. A rainy city.</text></g>
+</svg>

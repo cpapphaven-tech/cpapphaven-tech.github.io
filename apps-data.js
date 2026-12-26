@@ -32,5 +32,20 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #0f766e 0%, #14532d 52%, #334155 100%)',
     accent: '#5eead4',
     features: ['Full-body plans', 'Clear written steps', 'Guided workout timer', 'All fitness levels']
+  },
+  {
+    id: 'story-reader',
+    name: 'Story Corner – Read & Listen',
+    shortName: 'Story Corner',
+    tagline: 'Short original romance stories in small chapters. Read them yourself or tap Listen.',
+    genre: 'Books & Stories',
+    icon: 'StoryReader/icon.svg',
+    emoji: '📖',
+    href: 'StoryReader/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #4a1942 0%, #831843 52%, #3b1d60 100%)',
+    accent: '#ff7a9c',
+    features: ['Short chapters', 'Listen aloud', 'Story posters', 'Continue reading']
   }
 ];

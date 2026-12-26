@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb457"/><stop offset="1" stop-color="#e2583e"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<circle cx="200" cy="300" r="145" fill="#fff1d0" opacity=".35"/>
+<rect y="440" width="400" height="120" fill="#7a2e2a"/>
+<g stroke="#5c6470" stroke-width="3" fill="#d9dee5">
+<rect x="70" y="370" width="112" height="70" rx="12"/><rect x="70" y="300" width="112" height="70" rx="12"/><rect x="66" y="278" width="120" height="24" rx="10"/><path d="M82 278q44-60 88 0" fill="none" stroke-width="7"/>
+<rect x="218" y="370" width="112" height="70" rx="12"/><rect x="218" y="300" width="112" height="70" rx="12"/><rect x="214" y="278" width="120" height="24" rx="10"/><path d="M230 278q44-60 88 0" fill="none" stroke-width="7"/></g>
+<rect x="96" y="322" width="60" height="50" fill="#ffe66d" transform="rotate(-7 126 347)"/>
+<path d="M112 340h28M112 352h22" stroke="#7a5b00" stroke-width="3"/>
+<path d="M200 252c-44-30-30-66-10-62q9 2 10 14q1-12 10-14c20-4 34 32-10 62Z" fill="#b3203f"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M110 215q-16-18 0-36t0-36M290 215q-16-18 0-36t0-36"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="30">THE TIFFIN</text><text x="200" y="110" font-size="46" font-weight="bold">MIX-UP</text><text x="200" y="505" font-size="18" font-style="italic">Too much salt. Just enough love.</text></g>
+</svg>
