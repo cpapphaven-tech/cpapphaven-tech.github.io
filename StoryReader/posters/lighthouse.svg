@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1829"/><stop offset="1" stop-color="#1e4568"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<polygon points="200,205 20,130 20,280" fill="#ffe985" opacity=".25"/>
+<polygon points="200,205 380,145 380,265" fill="#ffe985" opacity=".18"/>
+<path d="M0 440q100-22 200 0t200 0v120H0Z" fill="#0d253a"/>
+<path d="M170 440l14-215h32l14 215Z" fill="#eaeef5"/>
+<path d="M174 360h52l-3-35h-46Z" fill="#c93b3b"/>
+<rect x="180" y="190" width="40" height="35" fill="#ffe985"/>
+<polygon points="174,190 200,162 226,190" fill="#182230"/>
+<path d="M40 475q60-14 120 0t120 0t120 0" fill="none" stroke="#6aa6d4" stroke-width="3" opacity=".5"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="28">SIGNAL FROM</text><text x="200" y="108" font-size="42" font-weight="bold">FOG POINT</text><text x="200" y="525" font-size="17" font-style="italic">Long, short, short. Someone is out there.</text></g>
+</svg>

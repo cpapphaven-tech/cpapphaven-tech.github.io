@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191b30"/><stop offset="1" stop-color="#3c2f5c"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<circle cx="200" cy="300" r="110" fill="#d9e4ff" opacity=".1"/>
+<rect x="155" y="220" width="90" height="16" rx="5" fill="#c89a5b"/>
+<rect x="165" y="236" width="70" height="130" fill="#c9d6ee"/>
+<path d="M165 256h70M165 276h70M165 296h70M165 316h70M165 336h70" stroke="#fff" stroke-width="3" opacity=".75"/>
+<rect x="155" y="366" width="90" height="16" rx="5" fill="#c89a5b"/>
+<path d="M235 320q65-10 55-75t-70-85" fill="none" stroke="#e8f2ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="275,155 305,195 275,215 245,195" fill="#e85a5a"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="27">THE MEMORY</text><text x="200" y="108" font-size="40" font-weight="bold">SEAMSTRESS</text><text x="200" y="518" font-size="17" font-style="italic">Silver thread spun from a summer pier.</text></g>
+</svg>

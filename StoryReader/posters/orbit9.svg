@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1324"/><stop offset="1" stop-color="#183b45"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<g fill="#fff" opacity=".7"><circle cx="65" cy="145" r="2"/><circle cx="330" cy="170" r="2.5"/><circle cx="95" cy="220" r="1.5"/><circle cx="310" cy="390" r="2"/><circle cx="60" cy="360" r="2"/></g>
+<circle cx="200" cy="300" r="118" fill="#1d4d57" opacity=".45" stroke="#8ad4c8" stroke-width="3"/>
+<path d="M105 340h190a95 95 0 0 1-190 0Z" fill="#2c2420"/>
+<path d="M200 340v-95" stroke="#64c788" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="182" cy="282" rx="18" ry="10" transform="rotate(-25 182 282)" fill="#7ce0a0"/>
+<ellipse cx="218" cy="268" rx="18" ry="10" transform="rotate(25 218 268)" fill="#7ce0a0"/>
+<circle cx="200" cy="236" r="10" fill="#b48cff"/>
+<circle cx="192" cy="242" r="7" fill="#c7a8ff"/>
+<circle cx="208" cy="242" r="7" fill="#c7a8ff"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="25">THE GREENHOUSE ON</text><text x="200" y="108" font-size="42" font-weight="bold">ORBIT NINE</text><text x="200" y="518" font-size="17" font-style="italic">Twelve seeds. Zero gravity. April rain.</text></g>
+</svg>

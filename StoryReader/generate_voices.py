@@ -41,14 +41,19 @@ def read_paragraphs():
 async def main():
     AUDIO.mkdir(exist_ok=True)
     lines = read_paragraphs()
-    for number, (key, text) in enumerate(lines.items(), 1):
+    sem = asyncio.Semaphore(6)
+
+    async def build(number, key, text):
         target = AUDIO / f"{key}.mp3"
         if target.exists():
-            continue
-        part = target.with_suffix(".part")
-        await edge_tts.Communicate(text, **VOICE).save(str(part))
-        part.replace(target)
-        print(f"{number}/{len(lines)}")
+            return
+        async with sem:
+            part = target.with_suffix(".part")
+            await edge_tts.Communicate(text, **VOICE).save(str(part))
+            part.replace(target)
+            print(f"{number}/{len(lines)}")
+
+    await asyncio.gather(*(build(i, k, t) for i, (k, t) in enumerate(lines.items(), 1)))
     clips = sorted(k for k in lines if (AUDIO / f"{k}.mp3").exists())
     (AUDIO / "manifest.js").write_text("window.STORY_CLIPS = " + json.dumps(clips) + ";\n", encoding="utf-8")
     print(f"Done: {len(clips)} clips. Reload the page to hear Aria.")

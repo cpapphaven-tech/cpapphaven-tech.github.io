@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141838"/><stop offset="1" stop-color="#453068"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<g fill="#fff9c4"><circle cx="80" cy="180" r="3"/><circle cx="315" cy="195" r="3"/><circle cx="130" cy="240" r="2"/><circle cx="275" cy="260" r="2.5"/><circle cx="200" cy="165" r="4"/></g>
+<rect x="115" y="210" width="170" height="210" fill="none" stroke="#c89f68" stroke-width="10" rx="6"/>
+<path d="M135 210v210M160 210v210M185 210v210M215 210v210M240 210v210M265 210v210" stroke="#c8d8ff" stroke-width="2" opacity=".6"/>
+<path d="M115 290q85 28 170 0M115 330q85-28 170 0M115 370q85 20 170 0" fill="none" stroke="#ffe799" stroke-width="3"/>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="27">THE WEAVER OF</text><text x="200" y="108" font-size="42" font-weight="bold">STARLIGHT</text><text x="200" y="518" font-size="17" font-style="italic">One memory traded for every broken vow.</text></g>
+</svg>

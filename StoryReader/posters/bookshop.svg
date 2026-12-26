@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2520"/><stop offset="1" stop-color="#7a4e36"/></linearGradient></defs>
+<rect width="400" height="560" fill="url(#g)"/>
+<rect x="70" y="390" width="260" height="22" rx="4" fill="#4f2d1b"/>
+<rect x="95" y="355" width="130" height="35" rx="4" fill="#c95b42"/>
+<rect x="105" y="325" width="110" height="30" rx="4" fill="#497b74"/>
+<circle cx="275" cy="340" r="42" fill="#f7eedc"/>
+<path d="M315 325q24 0 24 18t-24 18" fill="none" stroke="#f7eedc" stroke-width="7"/>
+<ellipse cx="275" cy="300" rx="42" ry="10" fill="#d9a66c"/>
+<g fill="none" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"><path d="M258 272q-10-18 0-36M284 272q-10-18 0-36"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Georgia, serif"><text x="200" y="65" font-size="28">THE TEA ROOM</text><text x="200" y="108" font-size="42" font-weight="bold">UPSTAIRS</text><text x="200" y="518" font-size="17" font-style="italic">Five tables. Old books. Quiet company.</text></g>
+</svg>
