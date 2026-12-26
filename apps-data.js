@@ -6,6 +6,7 @@
 window.PMG_APPS = [
   {
     id: 'meditation',
+    description: "Free daily meditation and sleep app in your browser. Choose a narrator, session length and background sound, then relax with guided breathing, sleep sounds, rain and ocean ambience.",
     name: 'Meditation – Daily Calm & Sleep',
     shortName: 'Meditation',
     tagline: 'Daily guided meditation with calming voice guidance and background sounds, plus breathing exercises and sleep soundscapes.',
@@ -21,6 +22,7 @@ window.PMG_APPS = [
   },
   {
     id: 'home-workout',
+    description: "Free home workout plans with 3D exercise demos, written steps and a guided timer. Train full body, abs, legs, chest, back, shoulders or yoga. Many plans need no equipment, and each ends with stretches.",
     name: 'Home Workout – No Equipment',
     shortName: 'Home Workout',
     tagline: 'Free bodyweight routines with clear written steps, a guided timer and plans for every fitness level.',
@@ -35,6 +37,7 @@ window.PMG_APPS = [
   },
   {
     id: 'story-reader',
+    description: "Free story library with romance, mystery, sci-fi, adventure, cozy and folklore stories in short chapters. Read them yourself or tap Listen, with no coins, paywalls or sign-in.",
     name: 'Story Corner – Read & Listen',
     shortName: 'Story Corner',
     tagline: 'Short original romance stories in small chapters. Read them yourself or tap Listen.',
@@ -50,10 +53,11 @@ window.PMG_APPS = [
   },
   {
     id: 'expense-tracker',
-    name: 'Money Manager – Expense & Offline Sheet',
-    shortName: 'Money Manager',
+    description: "Free offline money manager to track expenses, income and budgets in any country’s currency. Your data stays on your device, and you can export it to Excel or CSV. No sign-in.",
+    name: 'Offline Money Manager',
+    shortName: 'Offline Money Manager',
     tagline: '100% private offline expense, income & budget tracker stored only on your device with a built-in spreadsheet and Excel/CSV export. No sign-in required.',
-    genre: 'Finance & Productivity',
+    genre: 'Finance',
     icon: 'ExpenseTracker/icon.svg',
     emoji: '💰',
     href: 'ExpenseTracker/index.html',

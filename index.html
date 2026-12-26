@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="appstore-style.css?v=20261226">
+<link rel="stylesheet" href="appstore-style.css?v=20261226b">
 <link rel="stylesheet" href="loader.css">
 
 <script defer src="./analytics.js" type="module"></script>
@@ -200,7 +200,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20261225_01"></script>
-<script src="apps-data.js?v=20261226_01"></script>
+<script src="apps-data.js?v=20261226_04"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -387,6 +387,10 @@ function renderApps() {
       <p class="as-apps-sub">Free to use. No download, no sign-up. Tap an app to open it.</p>
     </div>
     <div class="as-apps-grid">${apps.map(appCardHTML).join('')}</div>
+    <div class="as-section as-apps-about">
+      <h2>About our free apps</h2>
+      ${apps.map(app => `<h3><a href="${app.href}">${app.name}</a></h3><p>${app.description || app.tagline || ''}</p>`).join('')}
+    </div>
   `;
 }
 
@@ -510,10 +514,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cache buster for old service workers
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+    navigator.serviceWorker.getRegistrations().then(regs => regs.filter(r => !r.scope.includes('/ExpenseTracker/')).forEach(r => r.unregister()));
   }
   if ('caches' in window) {
-    caches.keys().then(names => names.forEach(n => caches.delete(n)));
+    caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money')).forEach(n => caches.delete(n)));
   }
 });
 

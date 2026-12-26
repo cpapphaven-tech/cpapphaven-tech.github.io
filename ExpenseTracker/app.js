@@ -28,7 +28,34 @@
   };
 
   let transactions = load('txs', []);
-  let currency = load('currency', '₹');
+  const { currencies: CUR, countries: COUNTRIES, zones: ZONES } = window.PMG_CURRENCY;
+
+  // The phone's time zone is the best clue to the country; the language region is the backup.
+  // "en-US" is ignored as a backup, because many phones outside the US use it.
+  function detectCode() {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let country = Object.keys(ZONES).find((cc) => ZONES[cc].split(' ').includes(zone));
+    if (!country) {
+      country = (navigator.languages || [navigator.language])
+        .map((l) => (/-([A-Z]{2})\b/.exec(l) || [])[1])
+        .find((cc) => cc && cc !== 'US');
+    }
+    return COUNTRIES[country]?.[1] || null;
+  }
+  // A saved choice always wins, so travelling never relabels old amounts.
+  function savedCode() {
+    const code = load('code', null);
+    if (CUR[code]) return code;
+    const old = load('currency', null); // the earlier version saved only the symbol
+    return { '₹': 'INR', '$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY', 'A$': 'AUD', 'C$': 'CAD' }[old] || null;
+  }
+  let code = savedCode();
+  const detected = code ? null : detectCode();
+  if (detected) code = detected;
+  if (code) save('code', code);
+  const needsChoice = !code;
+  if (needsChoice) code = 'INR'; // shown behind the question until the user picks
+  let currency = CUR[code][0];
   let budget = Number(load('budget', 0)) || 0;
 
   const todayStr = () => {
@@ -48,7 +75,15 @@
   let formCat = 'Food';
   let formAcc = 'Cash';
 
-  const fmt = (n) => `${currency}${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+  // Lakh grouping for rupees; thousands grouping for other currencies on Indian phones.
+  const num = (n) => Number(n || 0).toLocaleString(['INR', 'PKR', 'BDT', 'NPR'].includes(code) ? 'en-IN' : /-IN$/i.test(navigator.language) ? 'en-US' : undefined, { maximumFractionDigits: 2 });
+  const fmt = (n) => {
+    const v = Number(n || 0);
+    const gap = /[A-Za-z]{2}$/.test(currency) ? '\u00a0' : '';
+    return `${v < 0 ? '-' : ''}${currency}${gap}${num(Math.abs(v))}`;
+  };
+  // Calendar boxes are narrow, so long symbols are left out there.
+  const fmtCell = (n) => (currency.length > 1 ? num(n) : fmt(n));
   const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   const monthLabel = (d) => d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -69,6 +104,13 @@
       .sort((a, b) => b.date.localeCompare(a.date) || (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   }
 
+  // Shrinks a long total until it fits its box.
+  function fit(el) {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > 9) el.style.fontSize = `${(size -= 0.5)}px`;
+  }
+
   function renderHeader() {
     $('month-label').textContent = monthLabel(viewDate);
     const list = monthTxs();
@@ -80,6 +122,7 @@
     $('sum-inc').textContent = fmt(inc);
     $('sum-exp').textContent = fmt(exp);
     $('sum-bal').textContent = fmt(inc - exp);
+    ['sum-inc', 'sum-exp', 'sum-bal'].forEach((id) => fit($(id)));
 
     if (budget > 0) {
       const pct = Math.round((exp / budget) * 100);
@@ -229,7 +272,7 @@
       cells.push(
         `<button type="button" class="${cls}" data-date="${ds}">` +
         `<span class="num">${d}</span>` +
-        `<div>${info?.inc ? `<div class="mini c-inc">+${fmt(info.inc)}</div>` : ''}${info?.exp ? `<div class="mini c-exp">-${fmt(info.exp)}</div>` : ''}</div>` +
+        `<div>${info?.inc ? `<div class="mini c-inc">+${fmtCell(info.inc)}</div>` : ''}${info?.exp ? `<div class="mini c-exp">-${fmtCell(info.exp)}</div>` : ''}</div>` +
         `</button>`
       );
     }
@@ -283,7 +326,7 @@
       `<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="22"/>` +
       `${rings}` +
       `<text x="75" y="72" text-anchor="middle" fill="var(--muted)" font-size="11">${statType === 'expense' ? 'Total Spent' : 'Total Earned'}</text>` +
-      `<text x="75" y="90" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">${fmt(grand)}</text></svg>`;
+      `<text x="75" y="90" text-anchor="middle" fill="var(--text)" font-size="${fmt(grand).length > 10 ? 11 : 14}" font-weight="800">${fmt(grand)}</text></svg>`;
 
     $('stats-list').innerHTML = sorted.map(([cat, val]) => {
       const ci = catInfo(statType, cat);
@@ -302,7 +345,6 @@
     $('accounts-grid').innerHTML = ACCOUNTS.map((a) =>
       `<div class="acc-box"><small>${a}</small><b class="${accBal[a] < 0 ? 'c-exp' : 'c-inc'}">${fmt(accBal[a])}</b></div>`
     ).join('');
-    $('currency-select').value = currency;
     $('budget-input').value = budget || '';
   }
 
@@ -320,6 +362,81 @@
     if (activeTab === 'stats') renderStats();
     if (activeTab === 'setup') renderSetup();
   }
+
+  function setCurrency(next) {
+    code = next;
+    currency = CUR[code][0];
+    save('code', code);
+    showCurrency();
+    const typedBudget = $('budget-input').value;
+    renderAll();
+    $('budget-input').value = typedBudget;
+  }
+
+  function showCurrency() {
+    $('currency-top').textContent = `${currency === code ? code : `${currency} ${code}`} ▾`;
+    $('currency-btn').textContent = `${currency} · ${CUR[code][1]} · Change`;
+  }
+
+  const POPULAR = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'SAR', 'SGD', 'AUD', 'CAD'];
+  const ALSO = { USD: 'usa america', GBP: 'uk britain england', AED: 'uae dubai', KRW: 'korea' };
+  const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const placesOf = {};
+  // The currency's home country is listed first, e.g. United States for USD.
+  for (const [cc, [name, c]] of Object.entries(COUNTRIES)) (placesOf[c] ||= [])[cc === c.slice(0, 2) ? 'unshift' : 'push'](name);
+  let firstChoice = false;
+
+  function renderCurrencyList() {
+    const q = plain($('currency-search').value.trim());
+    const rows = [];
+    for (const [c, [symbol, name]] of Object.entries(CUR)) {
+      const places = [...(placesOf[c] || [])];
+      let rank = POPULAR.includes(c) ? POPULAR.indexOf(c) : POPULAR.length;
+      if (q) {
+        const words = [c, symbol, name, ALSO[c] || '', ...places].map(plain);
+        if (!words.some((w) => w.includes(q))) continue;
+        const starts = (w) => plain(w).startsWith(q);
+        rank = plain(c) === q ? 0 : [name, ...places, ...(ALSO[c] || '').split(' ')].some(starts) ? 1 : 2;
+        // Show the country that was searched for first
+        places.sort((a, b) => starts(b) - starts(a));
+      }
+      const top = POPULAR.indexOf(c);
+      rows.push({ c, symbol, name, places: places.join(', '), rank, top: top < 0 ? POPULAR.length : top });
+    }
+    rows.sort((a, b) => a.rank - b.rank || a.top - b.top || a.name.localeCompare(b.name));
+    $('currency-list').innerHTML = rows.map((r) =>
+      `<button type="button" class="cur-row${r.c === code && !firstChoice ? ' active' : ''}" data-code="${r.c}">` +
+      `<b>${escapeHtml(r.symbol)}</b><span>${escapeHtml(r.name)}<small>${r.c} · ${escapeHtml(r.places)}</small></span></button>`
+    ).join('') || '<p class="cur-none">No match. Try the country name.</p>';
+    $('currency-list').scrollTop = 0;
+  }
+
+  // On the first visit the question has no close button, so one currency gets picked.
+  function openPicker(first) {
+    firstChoice = first;
+    $('currency-close').hidden = first;
+    $('currency-search').value = '';
+    $('currency-bg').hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderCurrencyList();
+    fitPicker();
+  }
+  const closePicker = () => {
+    $('currency-bg').hidden = true;
+    document.body.style.overflow = '';
+    $('currency-search').blur();
+  };
+  // Keeps the search box and results above the phone's keyboard
+  function fitPicker() {
+    const bg = $('currency-bg'), vv = window.visualViewport;
+    if (!vv || bg.hidden) return;
+    const keyboard = window.innerHeight - vv.height > 150;
+    bg.style.top = keyboard ? `${vv.offsetTop}px` : '';
+    bg.style.height = keyboard ? `${vv.height}px` : '';
+    bg.style.bottom = keyboard ? 'auto' : '';
+  }
+  window.visualViewport?.addEventListener('resize', fitPicker);
+  window.visualViewport?.addEventListener('scroll', fitPicker);
 
   function switchTab(tab) {
     activeTab = tab;
@@ -482,12 +599,10 @@
   };
 
   $('save-prefs-btn').onclick = () => {
-    currency = $('currency-select').value;
     budget = Math.max(0, Number($('budget-input').value) || 0);
-    save('currency', currency);
     save('budget', budget);
     renderAll();
-    toast('Settings saved');
+    toast('Budget saved');
   };
   $('export-csv-btn').onclick = () => exportCsv();
   $('export-xls-btn').onclick = () => exportExcel();
@@ -521,5 +636,20 @@
     toast(added ? `Imported ${added} rows` : 'No valid rows found in CSV');
   };
 
+  $('currency-top').onclick = () => openPicker(false);
+  $('currency-btn').onclick = () => openPicker(false);
+  $('currency-close').onclick = closePicker;
+  $('currency-bg').onclick = (e) => { if (e.target === $('currency-bg') && !firstChoice) closePicker(); };
+  $('currency-search').addEventListener('input', renderCurrencyList);
+  $('currency-list').onclick = (e) => {
+    const row = e.target.closest('.cur-row');
+    if (row) { setCurrency(row.dataset.code); closePicker(); }
+  };
+  showCurrency();
+  // Saves the app files on the phone, so it also opens without internet
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   renderAll();
+  addEventListener('resize', renderHeader);
+  if (needsChoice) openPicker(true);
+  else if (detected) toast(`Currency set to ${currency} ${code}. Tap it at the top to change.`);
 })();

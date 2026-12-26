@@ -1023,6 +1023,13 @@ body.as-body {
     color: #1b1240;
 }
 
+/* Short descriptions under the tiles, for visitors and search engines */
+.as-apps-about h2 { margin: 0; font-size: 1rem; color: var(--as-text); }
+.as-apps-about h3 { margin: 12px 0 2px; font-size: 0.88rem; }
+.as-apps-about h3 a { color: var(--as-text); text-decoration: none; }
+.as-apps-about p { margin: 0; max-width: 70ch; font-size: 0.8rem; line-height: 1.5; color: var(--as-text3); }
+@media (min-width: 600px) { .as-apps-about { max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 32px; } }
+
 /* Apps in global search results */
 .as-search-apps-label {
     padding: 14px 0 6px;

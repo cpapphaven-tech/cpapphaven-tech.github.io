@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Money Manager &amp; Offline Expense Sheet | PlayMixGames</title>
-<meta name="description" content="100% private offline Money Manager &amp; Expense Tracker. Logs every expense in a built-in spreadsheet stored only on your device. Export to Excel/CSV anytime—no sign-in needed.">
+<title>Offline Money Manager – Free Expense Tracker | PlayMixGames</title>
+<meta name="description" content="Offline Money Manager is a free expense, income and budget tracker. Your entries stay on your device, it works without internet after the first visit, and you can export to Excel or CSV.">
+<link rel="canonical" href="https://playmixgames.in/ExpenseTracker/index.html">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <script type="module" src="../analytics.js"></script>
 <script defer src="../ads.js"></script>
 <script defer src="../sidebar.js"></script>
+<script defer src="currencies.js"></script>
 <script defer src="app.js"></script>
 <style>
 :root {
@@ -48,9 +50,21 @@ header.top-head { position: sticky; top: 0; z-index: 15; background: rgba(11, 20
 .month-nav { display: flex; align-items: center; gap: 6px; }
 .month-nav button { padding: 5px 10px; font-weight: 700; }
 #month-label { font-weight: 700; min-width: 92px; text-align: center; font-size: .95rem; }
-
+.month-tools { display: flex; align-items: center; gap: 6px; }
+#currency-top { border: 1px solid var(--border); padding: 5px 8px; font-size: .78rem; white-space: nowrap; }
+@media (max-width: 359px) { #month-label { min-width: 70px; } .month-nav button { padding: 5px 8px; } }
+.currency-modal { display: flex; flex-direction: column; height: 100%; max-height: 620px; overflow: hidden; }
+#currency-search { width: 100%; flex: none; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 16px; }
+#currency-list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; }
+.cur-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: transparent; padding: 9px 4px; border-radius: 0; border-bottom: 1px solid var(--border); }
+.cur-row b { flex: none; width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--surface2); font-size: 1rem; }
+.cur-row span { flex: 1; min-width: 0; font-size: 1rem; }
+.cur-row small { display: block; color: var(--muted); font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cur-row.active { background: var(--surface2); }
+.cur-row.active::after { content: "✓"; color: var(--inc); font-weight: 800; padding-right: 4px; }
+.cur-none { color: var(--muted); text-align: center; }
 .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-.sum-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; text-align: center; }
+.sum-box { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 4px; text-align: center; }
 .sum-box small { display: block; font-size: .72rem; color: var(--muted); }
 .sum-box b { display: block; font-size: .98rem; margin-top: 1px; }
 .c-inc { color: var(--inc); }
@@ -155,6 +169,16 @@ table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min
 .acc-pill.active { background: var(--acc); color: #051c26; font-weight: 700; }
 #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: .84rem; z-index: 80; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 [hidden] { display: none !important; }
+/* Currency picker: full screen on phones, a centred box on wider screens */
+#currency-bg { z-index: 55; }
+#currency-bg .currency-modal { height: min(620px, 100%); max-height: 100%; overflow: hidden; }
+@media (max-width: 559px) {
+  #currency-bg { padding: 0; align-items: stretch; background: var(--surface); }
+  #currency-bg .currency-modal { height: 100%; max-width: none; border: 0; border-radius: 0; padding: 12px 12px 0; }
+}
+/* Keep an amount and its symbol on one line */
+.sum-box b, .tx-amt, .acc-box b, .day-sums span { white-space: nowrap; }
+.day-head, .day-head .day-sums { flex-wrap: wrap; column-gap: 10px; }
 </style>
 </head>
 <body>
@@ -163,7 +187,7 @@ table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min
     <div class="head-row">
       <div class="brand">
         <img src="icon.svg" alt="">
-        <b>Money Manager</b>
+        <b>Offline Money Manager</b>
       </div>
       <button id="privacy-badge" class="privacy-pill" type="button">🔒 100% Private · Device Only</button>
     </div>
@@ -173,7 +197,10 @@ table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min
         <span id="month-label"></span>
         <button id="next-month" type="button" aria-label="Next month">›</button>
       </div>
-      <button id="today-btn" type="button" style="padding:5px 10px;font-size:.78rem;">Today</button>
+      <div class="month-tools">
+        <button id="currency-top" type="button" aria-label="Change currency"></button>
+        <button id="today-btn" type="button" style="padding:5px 10px;font-size:.78rem;">Today</button>
+      </div>
     </div>
     <div class="summary">
       <div class="sum-box"><small>Income</small><b id="sum-inc" class="c-inc">0</b></div>
@@ -243,16 +270,9 @@ table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min
 
       <div class="setup-card">
         <h3>Currency &amp; Monthly Budget</h3>
+        <p>Changing the currency changes only the symbol. Amounts are not converted.</p>
+        <button id="currency-btn" type="button" style="width:100%;text-align:left;"></button>
         <div class="field-row">
-          <select id="currency-select" aria-label="Currency">
-            <option value="₹">₹ INR</option>
-            <option value="$">$ USD</option>
-            <option value="€">€ EUR</option>
-            <option value="£">£ GBP</option>
-            <option value="¥">¥ JPY</option>
-            <option value="A$">A$ AUD</option>
-            <option value="C$">C$ CAD</option>
-          </select>
           <input id="budget-input" type="number" min="0" step="100" placeholder="Monthly expense budget">
           <button id="save-prefs-btn" class="primary" type="button">Save</button>
         </div>
@@ -311,6 +331,17 @@ table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min
       <button id="tx-delete" class="danger" type="button" hidden>Delete</button>
       <button id="tx-save" class="primary" type="button" style="flex:1;">Save to Local Sheet</button>
     </div>
+  </div>
+</div>
+
+<div id="currency-bg" class="modal-bg" hidden>
+  <div class="modal currency-modal" role="dialog" aria-modal="true" aria-labelledby="currency-title">
+    <div class="modal-head">
+      <b id="currency-title">Choose your currency</b>
+      <button id="currency-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <input id="currency-search" type="search" placeholder="Search country or currency" aria-label="Search country or currency">
+    <div id="currency-list"></div>
   </div>
 </div>
 
