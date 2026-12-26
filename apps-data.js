@@ -47,5 +47,20 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #4a1942 0%, #831843 52%, #3b1d60 100%)',
     accent: '#ff7a9c',
     features: ['Short chapters', 'Listen aloud', 'Story posters', 'Continue reading']
+  },
+  {
+    id: 'expense-tracker',
+    name: 'Money Manager – Expense & Offline Sheet',
+    shortName: 'Money Manager',
+    tagline: '100% private offline expense, income & budget tracker stored only on your device with a built-in spreadsheet and Excel/CSV export. No sign-in required.',
+    genre: 'Finance & Productivity',
+    icon: 'ExpenseTracker/icon.svg',
+    emoji: '💰',
+    href: 'ExpenseTracker/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #0e7490 100%)',
+    accent: '#34d399',
+    features: ['100% private on-device', 'Built-in Sheet view', 'Export Excel & CSV', 'Calendar & Donut Charts']
   }
 ];

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money Manager &amp; Offline Expense Sheet | PlayMixGames</title>
+<meta name="description" content="100% private offline Money Manager &amp; Expense Tracker. Logs every expense in a built-in spreadsheet stored only on your device. Export to Excel/CSV anytime—no sign-in needed.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root {
+  --bg: #0b1416;
+  --surface: #132024;
+  --surface2: #1b2c32;
+  --border: #253b42;
+  --text: #eef6f7;
+  --muted: #93aeb4;
+  --exp: #f87171;
+  --inc: #34d399;
+  --acc: #38bdf8;
+  --gold: #fbbf24;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; border-radius: 10px; background: var(--surface2); padding: 8px 12px; transition: opacity .15s, transform .1s; }
+button:active { transform: scale(.98); }
+button.primary { background: var(--inc); color: #04241a; font-weight: 700; }
+button.danger { background: rgba(248, 113, 113, .16); color: var(--exp); }
+
+.app-shell { max-width: 780px; margin: 0 auto; min-height: 100vh; padding-bottom: 132px; }
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: 280px; }
+  html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+}
+
+header.top-head { position: sticky; top: 0; z-index: 15; background: rgba(11, 20, 22, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 10px 14px; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.brand b { font-size: 1rem; }
+.privacy-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: .74rem; font-weight: 600; background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .38); color: var(--inc); }
+
+.month-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; justify-content: space-between; }
+.month-nav { display: flex; align-items: center; gap: 6px; }
+.month-nav button { padding: 5px 10px; font-weight: 700; }
+#month-label { font-weight: 700; min-width: 92px; text-align: center; font-size: .95rem; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.sum-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; text-align: center; }
+.sum-box small { display: block; font-size: .72rem; color: var(--muted); }
+.sum-box b { display: block; font-size: .98rem; margin-top: 1px; }
+.c-inc { color: var(--inc); }
+.c-exp { color: var(--exp); }
+.c-bal { color: var(--text); }
+
+.budget-strip { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px; }
+.budget-head { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-bottom: 4px; }
+.bar-track { height: 6px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--inc); transition: width .25s; }
+.bar-fill.warn { background: var(--gold); }
+.bar-fill.over { background: var(--exp); }
+
+.view { padding: 12px 14px; }
+.day-group { margin-bottom: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.day-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.day-head .day-sums { display: flex; gap: 10px; font-weight: 600; }
+.tx-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border-radius: 0; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.04); }
+.tx-row:last-child { border-bottom: 0; }
+.tx-row:hover { background: rgba(255,255,255,.03); }
+.tx-ico { width: 34px; height: 34px; border-radius: 10px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+.tx-mid { flex: 1; min-width: 0; }
+.tx-mid b { display: block; font-size: .92rem; }
+.tx-mid small { display: block; font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-amt { font-weight: 700; font-size: .95rem; text-align: right; }
+
+/* Built-in Local Spreadsheet View */
+.sheet-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.sheet-toolbar .left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sheet-toolbar select { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: .82rem; }
+.sheet-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+table.sheet-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min-width: 520px; }
+.sheet-tbl th, .sheet-tbl td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; white-space: nowrap; }
+.sheet-tbl thead th { background: #182b30; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; position: sticky; top: 0; }
+.sheet-tbl tbody tr { cursor: pointer; }
+.sheet-tbl tbody tr:hover { background: rgba(56, 189, 248, .08); }
+.sheet-tbl .row-num { color: var(--muted); text-align: center; width: 34px; background: rgba(255,255,255,.02); font-size: .75rem; }
+.sheet-tbl .num-col { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheet-tbl td.note-col { white-space: normal; max-width: 180px; color: var(--muted); }
+.sheet-tbl tfoot td { background: #152529; font-weight: 700; }
+
+.empty-box { text-align: center; padding: 30px 16px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; }
+.empty-box p { margin: 6px 0 12px; font-size: .88rem; }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-wd { text-align: center; font-size: .72rem; color: var(--muted); padding: 4px 0; font-weight: 600; }
+.cal-cell { min-height: 58px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+.cal-cell.other { opacity: .3; }
+.cal-cell.today { border-color: var(--acc); }
+.cal-cell.selected { background: var(--surface2); border-color: var(--inc); }
+.cal-cell .num { font-size: .76rem; font-weight: 700; }
+.cal-cell .mini { font-size: .64rem; line-height: 1.15; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.stats-toggle { display: flex; gap: 6px; margin-bottom: 12px; }
+.stats-toggle button { flex: 1; }
+.stats-toggle button.active { background: var(--acc); color: #051c26; font-weight: 700; }
+.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 12px; }
+.cat-list { display: flex; flex-direction: column; gap: 8px; }
+.cat-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+.cat-item-top { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: 5px; }
+
+.setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.setup-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.setup-card p { margin: 0 0 10px; font-size: .84rem; color: var(--muted); }
+.privacy-card { border-color: rgba(52, 211, 153, .45); background: linear-gradient(135deg, rgba(16, 185, 129, .10), var(--surface)); }
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acc-box { background: var(--surface2); border-radius: 10px; padding: 10px; }
+.acc-box small { display: block; color: var(--muted); font-size: .76rem; }
+.acc-box b { font-size: 1rem; }
+.field-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.field-row input, .field-row select { flex: 1; min-width: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; outline: none; }
+.field-row input:focus, .field-row select:focus { border-color: var(--acc); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Bottom Tabs + Floating Add Button sit cleanly above the 50px bottom ad */
+.tab-bar { position: fixed; left: 0; right: 0; bottom: 52px; z-index: 20; background: rgba(19, 32, 36, .97); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: center; }
+.tab-inner { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 780px; }
+.tab-btn { background: transparent; border-radius: 0; padding: 7px 2px; font-size: .72rem; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tab-btn span { font-size: 1.05rem; }
+.tab-btn.active { color: var(--inc); font-weight: 700; }
+
+#fab-add { position: fixed; right: 16px; bottom: 112px; z-index: 25; width: 54px; height: 54px; border-radius: 50%; background: var(--inc); color: #04241a; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(16, 185, 129, .4); padding: 0; }
+
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+
+.modal-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 56px; padding: 12px 10px 8px; background: rgba(0, 0, 0, .65); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+@media (min-width: 560px) { .modal-bg { align-items: center; padding: 16px; } }
+.modal { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.type-switch button.active-exp { background: var(--exp); color: #2b0606; font-weight: 700; }
+.type-switch button.active-inc { background: var(--inc); color: #04241a; font-weight: 700; }
+.amt-input { width: 100%; font-size: 1.65rem; font-weight: 800; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface2); outline: none; text-align: right; }
+.amt-input:focus { border-color: var(--acc); }
+.quick-amts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.quick-amts button { padding: 5px 9px; font-size: .78rem; }
+.cat-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.cat-opt { padding: 8px 6px; font-size: .78rem; background: var(--surface2); border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cat-opt.active { border-color: var(--acc); background: rgba(56, 189, 248, .15); font-weight: 700; }
+.acc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.acc-pill { padding: 6px 11px; font-size: .82rem; }
+.acc-pill.active { background: var(--acc); color: #051c26; font-weight: 700; }
+#toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: .84rem; z-index: 80; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-head">
+    <div class="head-row">
+      <div class="brand">
+        <img src="icon.svg" alt="">
+        <b>Money Manager</b>
+      </div>
+      <button id="privacy-badge" class="privacy-pill" type="button">🔒 100% Private · Device Only</button>
+    </div>
+    <div class="month-bar">
+      <div class="month-nav">
+        <button id="prev-month" type="button" aria-label="Previous month">‹</button>
+        <span id="month-label"></span>
+        <button id="next-month" type="button" aria-label="Next month">›</button>
+      </div>
+      <button id="today-btn" type="button" style="padding:5px 10px;font-size:.78rem;">Today</button>
+    </div>
+    <div class="summary">
+      <div class="sum-box"><small>Income</small><b id="sum-inc" class="c-inc">0</b></div>
+      <div class="sum-box"><small>Expenses</small><b id="sum-exp" class="c-exp">0</b></div>
+      <div class="sum-box"><small>Balance</small><b id="sum-bal" class="c-bal">0</b></div>
+    </div>
+    <div id="budget-strip" class="budget-strip" hidden>
+      <div class="budget-head"><span id="budget-text"></span><span id="budget-pct"></span></div>
+      <div class="bar-track"><div id="budget-bar" class="bar-fill"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-daily" class="view">
+      <div class="field-row" style="margin-top:0;margin-bottom:10px;">
+        <input id="tx-search" type="search" placeholder="Search notes, categories, or accounts...">
+      </div>
+      <div id="daily-list"></div>
+    </section>
+
+    <section id="view-sheet" class="view" hidden>
+      <div class="sheet-toolbar">
+        <div class="left">
+          <select id="sheet-scope" aria-label="Sheet range">
+            <option value="month">This Month</option>
+            <option value="all">All Time</option>
+          </select>
+          <select id="sheet-type" aria-label="Filter type">
+            <option value="all">All Types</option>
+            <option value="expense">Expenses Only</option>
+            <option value="income">Income Only</option>
+          </select>
+        </div>
+        <div class="left">
+          <button id="sheet-export-csv" class="primary" type="button" style="padding:6px 11px;font-size:.82rem;">⬇ Export Sheet (.csv)</button>
+          <button id="sheet-export-xls" type="button" style="padding:6px 11px;font-size:.82rem;">⬇ Excel (.xls)</button>
+        </div>
+      </div>
+      <div id="sheet-container"></div>
+    </section>
+
+    <section id="view-calendar" class="view" hidden>
+      <div id="cal-grid" class="cal-grid"></div>
+      <div id="cal-day-list" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="view-stats" class="view" hidden>
+      <div class="stats-toggle">
+        <button id="stat-exp-btn" type="button" class="active">Expenses</button>
+        <button id="stat-inc-btn" type="button">Income</button>
+      </div>
+      <div id="stats-chart" class="chart-card"></div>
+      <div id="stats-list" class="cat-list"></div>
+    </section>
+
+    <section id="view-setup" class="view" hidden>
+      <div class="setup-card privacy-card">
+        <h3>🔒 Your Data Is 100% Safe &amp; Private</h3>
+        <p>Every expense and income entry is stored <b>only in your own browser on this device</b> inside a local spreadsheet. We have no server, no database, and no sign-in—nobody else can ever see your financial data. Export your sheet to Excel or Google Sheets anytime.</p>
+      </div>
+
+      <div class="setup-card">
+        <h3>Accounts Overview</h3>
+        <p>Live balance per account across all saved entries.</p>
+        <div id="accounts-grid" class="acc-grid"></div>
+      </div>
+
+      <div class="setup-card">
+        <h3>Currency &amp; Monthly Budget</h3>
+        <div class="field-row">
+          <select id="currency-select" aria-label="Currency">
+            <option value="₹">₹ INR</option>
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+            <option value="¥">¥ JPY</option>
+            <option value="A$">A$ AUD</option>
+            <option value="C$">C$ CAD</option>
+          </select>
+          <input id="budget-input" type="number" min="0" step="100" placeholder="Monthly expense budget">
+          <button id="save-prefs-btn" class="primary" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h3>Export / Import Spreadsheet</h3>
+        <p>Export your local sheet as Excel (.xls) or CSV (opens in Google Sheets &amp; Excel), or import a saved CSV backup.</p>
+        <div class="btn-row">
+          <button id="export-csv-btn" class="primary" type="button">⬇ Export CSV (Google Sheets)</button>
+          <button id="export-xls-btn" type="button">⬇ Export Excel (.xls)</button>
+          <button id="import-csv-btn" type="button">⬆ Import CSV</button>
+          <input id="import-file" type="file" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button id="fab-add" type="button" aria-label="Add transaction">+</button>
+
+<nav class="tab-bar" aria-label="App tabs">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="daily" type="button"><span>📅</span>Daily</button>
+    <button class="tab-btn" data-tab="sheet" type="button"><span>📋</span>Sheet</button>
+    <button class="tab-btn" data-tab="calendar" type="button"><span>🗓️</span>Calendar</button>
+    <button class="tab-btn" data-tab="stats" type="button"><span>📊</span>Stats</button>
+    <button class="tab-btn" data-tab="setup" type="button"><span>⚙️</span>Setup</button>
+  </div>
+</nav>
+
+<div id="modal-bg" class="modal-bg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <b id="modal-title">Add Entry to Sheet</b>
+      <button id="modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="type-switch">
+      <button id="type-exp" type="button" class="active-exp">Expense</button>
+      <button id="type-inc" type="button">Income</button>
+    </div>
+    <input id="tx-amount" class="amt-input" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
+    <div class="quick-amts">
+      <button type="button" data-add="50">+50</button>
+      <button type="button" data-add="100">+100</button>
+      <button type="button" data-add="500">+500</button>
+      <button type="button" data-add="1000">+1000</button>
+    </div>
+    <div id="cat-picker" class="cat-picker"></div>
+    <div id="acc-pills" class="acc-pills"></div>
+    <div class="field-row">
+      <input id="tx-date" type="date">
+      <input id="tx-note" type="text" placeholder="Note (e.g. Lunch, Groceries)">
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+      <button id="tx-delete" class="danger" type="button" hidden>Delete</button>
+      <button id="tx-save" class="primary" type="button" style="flex:1;">Save to Local Sheet</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
