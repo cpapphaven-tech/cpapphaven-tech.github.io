@@ -1,4 +1,20 @@
 (() => {
+  // Wait for currencies.js to load
+  if (!window.PMG_CURRENCY) {
+    console.error('Currency data not loaded. Waiting...');
+    setTimeout(() => {
+      if (window.PMG_CURRENCY) {
+        init();
+      } else {
+        document.body.innerHTML = '<div style="padding:40px;text-align:center;color:#fff;">Error: Failed to load currency data. Please refresh the page.</div>';
+      }
+    }, 1000);
+    return;
+  }
+  
+  init();
+  
+  function init() {
   const $ = (id) => document.getElementById(id);
   const save = (k, v) => { try { localStorage.setItem('pmg_exp_' + k, JSON.stringify(v)); } catch (e) {} };
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem('pmg_exp_' + k)) ?? d; } catch (e) { return d; } };
@@ -652,4 +668,5 @@
   addEventListener('resize', renderHeader);
   if (needsChoice) openPicker(true);
   else if (detected) toast(`Currency set to ${currency} ${code}. Tap it at the top to change.`);
+  } // end init()
 })();
