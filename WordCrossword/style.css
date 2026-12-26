@@ -77,6 +77,44 @@ button {
     top: 0; left: 0;
     z-index: 5;
     pointer-events: auto; /* Catch touch/mouse events */
+    touch-action: none;
+}
+
+.wl.drop-hover {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.25);
+    transform: scale(1.06);
+}
+
+.wl.drop-wrong {
+    border-color: #f43f5e;
+    background: rgba(244, 63, 94, 0.35);
+    animation: shakeCell 0.3s ease;
+}
+
+@keyframes shakeCell {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+#dragTile {
+    position: fixed;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 50;
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.55);
+    transform: translate(-50%, -50%) scale(1.1);
+    text-transform: uppercase;
 }
 
 /* Tutorial Hand */

@@ -111,12 +111,17 @@
     // Ad sync logic removed from loops to prevent accidental reloading
 
     let currentLevel = 0;
-    let totalCoin = 0;
+    let totalCoin = 40;
     let wrong = 0;
     let points = [];        // Node centers for circle
     let linePoints = [];    // Sequence of active nodes
     let isDrawing = false;
+    let isTileDrag = false; // Single-letter drag to crossword box
     let currentWord = "";
+
+    const dragTile = document.createElement("div");
+    dragTile.id = "dragTile";
+    document.body.appendChild(dragTile);
     
     let foundMainWords = [];
     let foundBonusWords = [];
@@ -354,6 +359,40 @@
         });
     }
 
+    function syncCompletedWords() {
+        const levelsContent = levels[currentLevel][0];
+        let newlyCompleted = false;
+        for (const word of levelsContent) {
+            if (foundMainWords.indexOf(word) !== -1) continue;
+            const cellsForWord = Array.from(wcnt.querySelectorAll('.wl, .wld')).filter(c =>
+                (c.dataset.words || "").split(",").includes(word)
+            );
+            if (cellsForWord.length > 0 && cellsForWord.every(c => !c.classList.contains('hidden-cell'))) {
+                foundMainWords.push(word);
+                addCoin(10);
+                newlyCompleted = true;
+            }
+        }
+        if (newlyCompleted && foundMainWords.length >= levelsContent.length) {
+            setTimeout(levelComplete, 800);
+        }
+    }
+
+    function showToastMsg(msg, bg, fg) {
+        previewTxt.textContent = msg;
+        previewTxt.style.background = bg || "rgba(255,255,255,0.92)";
+        previewTxt.style.color = fg || "#111";
+        previewTxt.style.display = "inline-block";
+        setTimeout(() => {
+            if (!isDrawing) {
+                previewTxt.style.display = "none";
+                previewTxt.textContent = "";
+                previewTxt.style.background = "rgba(255,255,255,0.9)";
+                previewTxt.style.color = "#111";
+            }
+        }, 1100);
+    }
+
     let tutorialTimer = null;
     function checkTutorial() {
         if (tutorialTimer) clearTimeout(tutorialTimer);
@@ -540,14 +579,31 @@
     }
 
     function getTouchPoint(e) {
-        if(e.touches) return {x: e.touches[0].clientX, y: e.touches[0].clientY};
-        return {x: e.clientX, y: e.clientY};
+        const t = e.touches ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : e);
+        const rect = gameCanvas.getBoundingClientRect();
+        return { x: t.clientX - rect.left, y: t.clientY - rect.top, clientX: t.clientX, clientY: t.clientY };
+    }
+
+    function getHoveredCell(clientX, clientY) {
+        const cells = wcnt.querySelectorAll('.wl.hidden-cell');
+        for (const c of cells) {
+            const r = c.getBoundingClientRect();
+            if (clientX >= r.left - 6 && clientX <= r.right + 6 && clientY >= r.top - 6 && clientY <= r.bottom + 6) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    function clearDropHover() {
+        wcnt.querySelectorAll('.wl.drop-hover').forEach(c => c.classList.remove('drop-hover'));
     }
 
     function handleStart(e) {
         if(overScreen.style.display === "flex") return;
         e.preventDefault();
         isDrawing = true;
+        isTileDrag = false;
         const pt = getTouchPoint(e);
         ctx.strokeStyle = "rgba(236, 72, 153, 0.7)";
         checkNodeIntersect(pt.x, pt.y);
@@ -559,12 +615,62 @@
         e.preventDefault();
         const pt = getTouchPoint(e);
         checkNodeIntersect(pt.x, pt.y);
-        drawLine(pt.x, pt.y);
+
+        if (linePoints.length === 1 && pt.y < ct + 10) {
+            isTileDrag = true;
+            dragTile.textContent = lt[linePoints[0]].textContent;
+            dragTile.style.left = pt.clientX + "px";
+            dragTile.style.top = pt.clientY + "px";
+            dragTile.style.display = "flex";
+            ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+            clearDropHover();
+            const cell = getHoveredCell(pt.clientX, pt.clientY);
+            if (cell) cell.classList.add('drop-hover');
+        } else {
+            isTileDrag = false;
+            dragTile.style.display = "none";
+            clearDropHover();
+            drawLine(pt.x, pt.y);
+        }
     }
 
     function handleEnd(e) {
         if(!isDrawing) return;
         e.preventDefault();
+        dragTile.style.display = "none";
+        clearDropHover();
+
+        if (isTileDrag && linePoints.length === 1) {
+            const pt = getTouchPoint(e);
+            const cell = getHoveredCell(pt.clientX, pt.clientY);
+            const letter = lt[linePoints[0]].textContent;
+            lt[linePoints[0]].classList.remove('active');
+            linePoints = [];
+            currentWord = "";
+            isDrawing = false;
+            isTileDrag = false;
+            previewTxt.style.display = "none";
+            previewTxt.textContent = "";
+
+            if (cell) {
+                if (cell.dataset.val === letter) {
+                    cell.classList.remove('hidden-cell');
+                    cell.classList.add('wld');
+                    cell.innerHTML = letter;
+                    playSound('right');
+                    syncCompletedWords();
+                } else {
+                    wrong++;
+                    playSound('wrong');
+                    cell.classList.add('drop-wrong');
+                    setTimeout(() => cell.classList.remove('drop-wrong'), 350);
+                }
+            }
+            checkTutorial();
+            return;
+        }
+
+        isTileDrag = false;
         if(linePoints.length > 0) checkWord();
         else isDrawing = false;
     }
@@ -666,24 +772,19 @@
     };
 
     hintBtn.onclick = () => {
-        if (totalCoin >= 20) {
-            for(let i=0; i<levels[currentLevel][0].length; i++) {
-                const word = levels[currentLevel][0][i];
-                if (foundMainWords.indexOf(word) === -1) {
-                    addCoin(-20);
-                    // Fill word just like player guessed it
-                    foundMainWords.push(word);
-                    revealWord(word);
-                    playSound('right');
-
-                    if(foundMainWords.length >= levels[currentLevel][0].length) {
-                        setTimeout(levelComplete, 1000);
-                    }
-                    break;
-                }
-            }
+        const hiddenCells = Array.from(wcnt.querySelectorAll('.wl.hidden-cell'));
+        if (hiddenCells.length === 0) return;
+        if (totalCoin >= 10) {
+            addCoin(-10);
+            const cell = hiddenCells[Math.floor(Math.random() * hiddenCells.length)];
+            cell.classList.remove('hidden-cell');
+            cell.classList.add('wld');
+            cell.innerHTML = cell.dataset.val;
+            playSound('right');
+            syncCompletedWords();
         } else {
-            playSound('wrong'); // not enough coins
+            playSound('wrong');
+            showToastMsg("Need 10 🪙", "#f43f5e", "#fff");
         }
     };
 
@@ -694,6 +795,7 @@
     // Boot
     setTimeout(() => {
         container.style.display = "block";
+        coinElm.textContent = totalCoin;
         startLevel(0);
     }, 100);
 
