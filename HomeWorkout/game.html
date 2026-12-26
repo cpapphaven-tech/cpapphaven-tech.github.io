@@ -9,6 +9,9 @@
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="../analytics.js"></script>
+    <script defer src="demo.js"></script>
+    <script defer src="three.min.js"></script>
+    <script defer src="demo3d.js"></script>
     <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,16 +39,18 @@
         <div class="bar"><i id="progress"></i></div>
         <p id="phase" aria-live="polite"></p>
         <h2 id="name"></h2>
-        <div class="demo-stage">
-            <span class="demo-label" aria-hidden="true">EXERCISE STEPS</span>
-            <div id="step-board" role="group" aria-label="Four written exercise steps"></div>
-        </div>
+        <canvas id="demo3d" role="img" aria-label="3D demonstration of the exercise" hidden></canvas>
+        <svg id="demo" viewBox="0 0 200 195" role="img"></svg>
         <p id="tip"></p>
         <div id="time"></div>
         <div class="controls">
             <button id="prev" class="ghost" type="button">⏮ Back</button>
             <button id="pause" class="main" type="button">Pause</button>
             <button id="skip" class="ghost" type="button">Skip ⏭</button>
+        </div>
+        <div class="demo-stage">
+            <span class="demo-label" aria-hidden="true">EXERCISE STEPS</span>
+            <div id="step-board" role="group" aria-label="Four written exercise steps"></div>
         </div>
     </main>
 

@@ -32,7 +32,10 @@ button:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
 .step-copy h3 { margin: 1px 0 4px; color: #fff7ed; font-size: .9rem; }
 .step-copy p { margin: 0; color: #d3c0af; font-size: .82rem; line-height: 1.45; }
 #tip { min-height: 2.6em; margin: 8px 0; }
-#time { font-size: 4rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.controls { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+#time { font-size: 3rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.controls { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px; }
 .controls .main { min-width: 120px; }
 .trophy { font-size: 5rem; margin-top: 60px; }
+#demo { display: block; width: min(100%, 260px); margin: 6px auto; border: 1px solid rgba(253, 186, 116, .18); border-radius: 18px; background: #2a1d15; }
+#demo3d { display: block; width: min(100%, 320px); height: min(32vh, 290px); min-height: 190px; margin: 6px auto; border-radius: 18px; background: #f4f5f7; touch-action: pan-y; cursor: grab; }
+#player.screen { padding-top: 10px; }

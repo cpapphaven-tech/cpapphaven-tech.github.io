@@ -191,6 +191,7 @@
     $('name').textContent = name;
     $('tip').textContent = tip;
     drawStepSequence(step.key);
+    PMGDemo.play(step.key, $('demo'), () => paused);
     $('count').textContent = `Exercise ${Math.floor(i / 2) + 1} of ${steps.length / 2}`;
     $('time').textContent = step.secs;
     say(step.rest ? (i ? 'Rest. Next, ' : 'Get ready. First, ') + name : 'Start ' + name);
@@ -222,6 +223,7 @@
 
   function stop() {
     cancelAnimationFrame(frame);
+    PMGDemo.stop();
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (lock) { lock.release().catch(() => {}); lock = null; }
   }
