@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="appstore-style.css">
+<link rel="stylesheet" href="appstore-style.css?v=20261226">
 <link rel="stylesheet" href="loader.css">
 
 <script defer src="./analytics.js" type="module"></script>
@@ -362,22 +362,11 @@ function appCardHTML(app) {
     ? `<img src="${app.icon}" alt="" class="as-app-icon" loading="lazy" onerror="this.outerHTML='<span class=&quot;as-app-icon as-app-icon-fallback&quot;>${app.emoji || '📱'}</span>'">`
     : `<span class="as-app-icon as-app-icon-fallback">${app.emoji || '📱'}</span>`;
   return `
-    <a href="${app.href}" class="as-app-card" style="background:${app.gradient || '#1c1c1e'}">
-      <div class="as-app-card-top">
-        ${icon}
-        <div class="as-app-card-head">
-          <div class="as-app-card-name">${app.shortName || app.name}</div>
-          <div class="as-app-card-genre">${app.genre || 'App'}</div>
-        </div>
-        ${badge}
-      </div>
-      <div class="as-app-card-fullname">${app.name}</div>
-      <p class="as-app-card-tagline">${app.tagline || ''}</p>
-      ${Array.isArray(app.features) && app.features.length ? `<div class="as-app-card-features">${app.features.map(f => `<span>${f}</span>`).join('')}</div>` : ''}
-      <div class="as-app-card-foot">
-        <span class="as-app-card-price">${app.price || 'Free'}</span>
-        <span class="as-app-open-btn">Open App ${app.ctaArrow || '→'}</span>
-      </div>
+    <a href="${app.href}" class="as-app-card" style="background:${app.gradient || '#1c1c1e'}" title="${app.name}">
+      ${badge}
+      ${icon}
+      <span class="as-app-card-name">${app.shortName || app.name}</span>
+      <span class="as-app-card-genre">${app.genre || 'App'}</span>
     </a>
   `;
 }
@@ -395,12 +384,9 @@ function renderApps() {
       <div class="as-section-header" style="margin-bottom:4px;">
         <span class="as-section-title">📱 Apps</span>
       </div>
-      <p class="as-apps-sub">Free browser apps from PlayMixGames — no download, no sign-up. Just open and use.</p>
+      <p class="as-apps-sub">Free to use. No download, no sign-up. Tap an app to open it.</p>
     </div>
     <div class="as-apps-grid">${apps.map(appCardHTML).join('')}</div>
-    <div class="as-section as-apps-more">
-      <div class="as-apps-more-box">✨ More useful apps are on the way. Check back soon!</div>
-    </div>
   `;
 }
 
