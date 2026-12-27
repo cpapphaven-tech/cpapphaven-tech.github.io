@@ -1315,6 +1315,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
     padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px 10px;
 }
 .detail-main { min-width: 0; }
+.detail-home { align-self: flex-start; margin-bottom: 8px; }
 
 .detail-art {
     width: 100%;
@@ -1555,8 +1556,9 @@ body.detail-mode .bottom-nav { display: none; }
     .detail-wrap {
         display: grid;
         grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr) auto;
         grid-template-areas:
+            "home home"
             "art main"
             "footer footer";
         column-gap: 40px;
@@ -1575,6 +1577,7 @@ body.detail-mode .bottom-nav { display: none; }
     }
     .detail-art img { object-position: 48% 55%; }
 
+    .detail-home { grid-area: home; justify-self: start; margin-bottom: 0; }
     .detail-main { grid-area: main; }
     .detail-title {
         margin: 0 0 14px;

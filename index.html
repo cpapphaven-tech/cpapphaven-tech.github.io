@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="appstore-style.css?v=20261226b">
+<link rel="stylesheet" href="appstore-style.css?v=20261227">
 <link rel="stylesheet" href="loader.css">
 
 <script defer src="./analytics.js" type="module"></script>
@@ -41,10 +41,11 @@
 <header class="as-header">
   <a href="index.html" class="as-header-logo">PlayMix</a>
 
-  <!-- Top tabs: Games, Apps and Trending -->
+  <!-- Top tabs: Games, Apps, Books and Trending -->
   <div class="as-desktop-tabs" id="desktop-tabs">
     <button class="as-desktop-tab-btn active" onclick="switchTab('games',this)" id="dtab-games">🎮 Games</button>
     <button class="as-desktop-tab-btn" onclick="switchTab('apps',this)" id="dtab-apps">📱 Apps</button>
+    <button class="as-desktop-tab-btn" onclick="switchTab('books',this)" id="dtab-books">📚 Books</button>
     <a href="TrendingGames/index.html" class="as-desktop-tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🔥 Trending</a>
   </div>
 
@@ -129,6 +130,11 @@
     <div id="apps-content"></div>
   </div>
 
+  <!-- BOOKS TAB -->
+  <div id="tab-books" class="as-tab-panel">
+    <div id="books-content"></div>
+  </div>
+
   <!-- REELS TAB -->
   <div id="tab-reels" class="as-tab-panel">
     <div id="reels-sections" style="padding-top:16px;"></div>
@@ -200,7 +206,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20261225_01"></script>
-<script src="apps-data.js?v=20261226_04"></script>
+<script src="apps-data.js?v=20261227_01"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -371,27 +377,29 @@ function appCardHTML(app) {
   `;
 }
 
-function renderApps() {
-  const wrap = document.getElementById('apps-content');
-  if (!wrap) return;
-  const apps = window.PMG_APPS || [];
-  if (!apps.length) {
-    wrap.innerHTML = `<div class="as-section" style="padding-top:24px;"><div class="as-search-empty"><div class="icon">📱</div><h3>No apps yet</h3><p>New apps are coming soon</p></div></div>`;
-    return;
-  }
+// Items in apps-data.js with tab: 'books' go to the Books tab; all others go to Apps
+function renderCatalog(wrapId, items, heading, sub, aboutHeading) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap || !items.length) return;
   wrap.innerHTML = `
     <div class="as-section as-apps-head">
       <div class="as-section-header" style="margin-bottom:4px;">
-        <span class="as-section-title">📱 Apps</span>
+        <span class="as-section-title">${heading}</span>
       </div>
-      <p class="as-apps-sub">Free to use. No download, no sign-up. Tap an app to open it.</p>
+      <p class="as-apps-sub">${sub}</p>
     </div>
-    <div class="as-apps-grid">${apps.map(appCardHTML).join('')}</div>
+    <div class="as-apps-grid">${items.map(appCardHTML).join('')}</div>
     <div class="as-section as-apps-about">
-      <h2>About our free apps</h2>
-      ${apps.map(app => `<h3><a href="${app.href}">${app.name}</a></h3><p>${app.description || app.tagline || ''}</p>`).join('')}
+      <h2>${aboutHeading}</h2>
+      ${items.map(app => `<h3><a href="${app.href}">${app.name}</a></h3><p>${app.description || app.tagline || ''}</p>`).join('')}
     </div>
   `;
+}
+
+function renderApps() {
+  const all = window.PMG_APPS || [];
+  renderCatalog('apps-content', all.filter(app => app.tab !== 'books'), '📱 Apps', 'Free to use. No download, no sign-up. Tap an app to open it.', 'About our free apps');
+  renderCatalog('books-content', all.filter(app => app.tab === 'books'), '📚 Books', 'Free to read. No download, no sign-up. Tap to start reading.', 'About our free books');
 }
 
 // ── Tab switching ──────────────────────────────────
@@ -419,6 +427,7 @@ window.switchTab = function(tab, btnEl, mobBtnId) {
   document.getElementById('tab-games')?.classList.toggle('active', tab==='games');
   document.getElementById('tab-apps')?.classList.toggle('active', tab==='apps');
   document.getElementById('tab-reels')?.classList.toggle('active', tab==='reels');
+  document.getElementById('tab-books')?.classList.toggle('active', tab==='books');
 };
 
 // ── Category filter — updates Top Charts list only ──
@@ -449,12 +458,14 @@ window.onSearch = function(val) {
   const mainContent = document.getElementById('tab-games');
   const appsContent = document.getElementById('tab-apps');
   const reelsContent = document.getElementById('tab-reels');
+  const booksContent = document.getElementById('tab-books');
 
   if (!q) {
     searchWrap.classList.remove('active');
     mainContent.classList.toggle('active', activeTab==='games');
     appsContent?.classList.toggle('active', activeTab==='apps');
     reelsContent.classList.toggle('active', activeTab==='reels');
+    booksContent.classList.toggle('active', activeTab==='books');
     return;
   }
 
@@ -462,6 +473,7 @@ window.onSearch = function(val) {
   mainContent.classList.remove('active');
   appsContent?.classList.remove('active');
   reelsContent.classList.remove('active');
+  booksContent.classList.remove('active');
 
   const all = window.PMG_DATA.sections.flatMap(s => s.items);
   const results = all.filter(item =>
@@ -479,7 +491,7 @@ window.onSearch = function(val) {
   list.innerHTML = total ? `
     ${results.length ? renderTopList(results, 20) : ''}
     ${appResults.length ? `
-      <div class="as-search-apps-label">📱 Apps</div>
+      <div class="as-search-apps-label">📱 Apps &amp; 📚 Books</div>
       ${appResults.map(app => `
         <a href="${app.href}" class="as-list-item as-app-result">
           <span class="as-app-result-icon">${app.icon ? `<img src="${app.icon}" alt="" loading="lazy">` : (app.emoji || '📱')}</span>
@@ -504,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const params = new URLSearchParams(window.location.search);
     if (params.get('tab') === 'apps') switchTab('apps', document.getElementById('dtab-apps'));
+    else if (params.get('tab') === 'books') switchTab('books', document.getElementById('dtab-books'));
     else if (params.get('tab') === 'reels') switchTab('reels', document.getElementById('dtab-reels'));
   } catch (e) {}
   

@@ -1068,3 +1068,12 @@ body.as-body {
         padding: 14px 32px 0;
     }
 }
+
+/* Home page has four tabs: share the width so none is hidden on a phone */
+@media (max-width: 767px) {
+    #desktop-tabs .as-desktop-tab-btn { flex: 1 1 auto; justify-content: center; padding-left: 5px; padding-right: 5px; }
+}
+@media (max-width: 359px) {
+    #desktop-tabs { gap: 4px; }
+    #desktop-tabs .as-desktop-tab-btn { font-size: 0.74rem; padding-left: 3px; padding-right: 3px; }
+}

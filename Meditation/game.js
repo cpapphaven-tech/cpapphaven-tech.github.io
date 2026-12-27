@@ -852,6 +852,7 @@
 
     el.innerHTML = `
       <div class="detail-wrap">
+        <a class="back-link-med detail-home" href="../index.html" target="_top">← PlayMixGames</a>
         <div class="detail-art">
           <img src="${ART[artKey] || ART.dawn}" alt="" draggable="false">
         </div>
