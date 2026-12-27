@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'mood-ai',
+    description: 'Free daily mood journal to know yourself better. Check in, write, get a short reflection and see your mood patterns. No sign-up, and entries stay in your browser.',
+    name: 'Mood AI – Daily Journal',
+    shortName: 'Mood AI',
+    tagline: 'A daily journal to know yourself better.',
+    genre: 'Health & Fitness',
+    icon: 'MoodAI/icon.svg',
+    emoji: '🙂',
+    href: 'MoodAI/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #1e1b4b 0%, #4c2a9e 52%, #7c3aed 100%)',
+    accent: '#c4b5fd',
+    features: ['Mood check-in', 'Private journal', 'Reflections', 'Mood patterns']
+  },
+  {
     id: 'calendar',
     description: 'Free 2027 calendar with daily panchang and festivals in Gujarati, Hindi, Marathi, Tamil, Telugu and English. See tithi, nakshatra, sunrise, sunset and Rahu Kaal for your city.',
     name: 'Gujarati Calendar 2027 – Panchang',

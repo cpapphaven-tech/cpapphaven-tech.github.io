@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1635">
+  <title>Mood AI – Daily Journal and Mood Tracker | PlayMixGames</title>
+  <meta name="description" content="Free daily mood journal to know yourself better. Check in, write, get a short reflection and see your mood patterns. No sign-up; entries stay in your browser.">
+  <link rel="canonical" href="https://playmixgames.in/MoodAI/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mood AI – Daily Journal and Mood Tracker">
+  <meta property="og:description" content="Know yourself better with a free daily mood journal. No sign-up.">
+  <meta property="og:url" content="https://playmixgames.in/MoodAI/index.html">
+  <meta property="og:image" content="https://playmixgames.in/MoodAI/icon.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mood AI – Daily Journal","url":"https://playmixgames.in/MoodAI/index.html","image":"https://playmixgames.in/MoodAI/icon.png","applicationCategory":"LifestyleApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"PlayMixGames","url":"https://playmixgames.in"}}</script>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+  <script type="module" src="../analytics.js"></script>
+  <script defer src="../ads.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    :root { color-scheme:dark; --bg:#131029; --card:#1e1a3b; --line:#332d5c; --text:#f4f2ff; --muted:#b0a9d0; --accent:#a78bfa; }
+    * { box-sizing:border-box; } [hidden] { display:none !important; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(100% - 24px, 640px); margin:0 auto; padding:14px 0 90px; }
+    a { color:var(--accent); }
+    button, .file { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 13px; cursor:pointer; }
+    button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#1b1038; font-weight:700; }
+    button:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    h1 { margin:14px 0 0; font-size:1.7rem; } h2 { font-size:1.02rem; margin:0 0 8px; } h3 { font-size:.95rem; margin:18px 0 8px; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0; }
+    #moods { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
+    #moods button { padding:8px 2px; font-size:.78rem; } #moods span { display:block; font-size:1.7rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; } .chips button { font-size:.88rem; padding:6px 12px; }
+    textarea, input[type=search] { width:100%; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; }
+    textarea { min-height:140px; resize:vertical; }
+    .primary { width:100%; margin-top:14px; background:var(--accent); color:#1b1038; font-weight:800; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px; margin-top:12px; }
+    .help { border-color:#fbbf24; }
+    .warn { color:#fbbf24; }
+    .meta { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.85rem; } .big { font-size:1.6rem; }
+    .body { white-space:pre-wrap; overflow-wrap:anywhere; } .tags { color:var(--accent); font-size:.85rem; }
+    svg { display:block; width:100%; } svg text { fill:var(--muted); font-size:10px; }
+    .donut { display:flex; align-items:center; gap:18px; } .donut svg { width:130px; flex:none; }
+    .donut ul { list-style:none; margin:0; padding:0; font-size:.9rem; } .donut i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+    .hbar { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:.9rem; } .hbar span { width:80px; } .hbar i { height:12px; background:var(--accent); border-radius:6px; }
+    .sheet-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+    table { border-collapse:collapse; font-size:.82rem; min-width:100%; } th, td { border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; white-space:nowrap; }
+    td:last-child { white-space:pre-wrap; min-width:220px; }
+    body[data-theme=forest] { --bg:#0d1f19; --card:#163027; --line:#285043; --accent:#6ee7b7; }
+    body[data-theme=rose] { --bg:#2a1220; --card:#3b1b2e; --line:#5e2d48; --accent:#f9a8d4; }
+    body[data-theme=day] { color-scheme:light; --bg:#faf7ff; --card:#fff; --line:#e3dcf5; --text:#221b3a; --muted:#645d80; --accent:#7c5cf0; }
+    body[data-theme=day] .warn { color:#92400e; }
+    body[data-font=book] textarea, body[data-font=book] .body { font-family:Georgia,serif; }
+    body[data-font=hand] textarea, body[data-font=hand] .body { font-family:"Segoe Print","Bradley Hand",cursive; }
+    select, input[type=password] { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; }
+    .calhead { display:flex; justify-content:space-between; align-items:center; }
+    #cal { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-top:8px; text-align:center; }
+    #cal button { padding:4px 0; font-size:.8rem; border-radius:8px; }
+    .stick { font-size:1.4rem; margin:6px 0 0; }
+    .about { margin-top:30px; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem; color:var(--muted); }
+    #bottom-ad { position:fixed; bottom:0; left:0; right:0; min-height:50px; display:flex; justify-content:center; background:var(--bg); }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../index.html?tab=apps">← Apps</a>
+    <h1>Mood AI</h1>
+    <div class="muted">Daily journal to know yourself better · <span id="stats"></span></div>
+    <div id="app" hidden>
+    <nav class="tabs">
+      <button type="button" data-tab="today">Today</button>
+      <button type="button" data-tab="journal">Journal</button>
+      <button type="button" data-tab="insights">Insights</button>
+      <button type="button" data-tab="sheet">Sheet</button>
+    </nav>
+
+    <section data-panel="today">
+      <h3>How are you feeling?</h3><div id="moods"></div>
+      <h3>Name your feelings</h3><div id="feelings" class="chips"></div>
+      <h3>What was part of it?</h3><div id="activities" class="chips"></div>
+      <h3><label for="text" id="prompt">What is on your mind?</label></h3>
+      <textarea id="text" maxlength="5000" placeholder="Write freely..."></textarea>
+      <h3>Add stickers</h3><div id="stickers" class="chips"></div>
+      <button id="save" type="button" class="primary">Save entry</button>
+      <button id="cancel" type="button" class="primary" hidden>Cancel editing</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section data-panel="journal" hidden>
+      <div class="card">
+        <div class="calhead"><button id="calPrev" type="button" aria-label="Previous month">‹</button><b id="calTitle"></b><button id="calNext" type="button" aria-label="Next month">›</button></div>
+        <div id="cal"></div>
+        <p class="muted">Tap a date to see its entries. Tap it again to see all.</p>
+      </div>
+      <input id="search" type="search" placeholder="Search your entries" aria-label="Search your entries">
+      <div id="history"></div>
+      <div class="card">
+        <h2>Make it yours</h2>
+        <p><label>Background <select id="theme"><option value="night">Night</option><option value="forest">Forest</option><option value="rose">Rose</option><option value="day">Daylight</option></select></label></p>
+        <p><label>Writing style <select id="font"><option value="clean">Clean</option><option value="book">Book</option><option value="hand">Handwritten</option></select></label></p>
+        <button id="lockBtn" type="button">Set passcode</button>
+        <p class="muted">The passcode locks this screen. It does not encrypt your entries.</p>
+      </div>
+    </section>
+
+    <section data-panel="insights" hidden><div id="insights"></div></section>
+
+    <section data-panel="sheet" hidden>
+      <select id="scope" aria-label="Sheet range"><option value="all">All time</option><option value="month">This month</option></select>
+      <button id="csv" type="button">⬇ CSV</button>
+      <button id="xls" type="button">⬇ Excel (.xls)</button>
+      <p class="muted">Entries are saved only in this browser. Clearing browser data deletes them. You can download a copy here, but it cannot be imported back.</p>
+      <div id="sheet" class="sheet-wrap"></div>
+    </section>
+
+    </div>
+    <section id="lock" class="card" hidden>
+      <h2>Your journal is locked</h2>
+      <form id="unlockForm"><input id="pin" type="password" inputmode="numeric" maxlength="8" aria-label="Passcode" autocomplete="off"> <button type="submit">Unlock</button></form>
+      <p id="pinMsg" class="warn" role="alert"></p>
+      <button id="forgot" type="button">Forgot passcode</button>
+    </section>
+    <section class="about">
+      <h2>A free mood journal and mood tracker</h2>
+      <p>Mood AI helps you check in with yourself each day. Rate your mood, name your feelings, write a few lines and get a short reflection with a question to think about. Over time, see your mood chart and the activities linked with your better and harder days.</p>
+      <p>Reflections are automatic and created on your device from your tags and English words in your entry. Your writing is not uploaded to us. This page shows third-party ads. This is not therapy or medical advice.</p>
+    </section>
+  </main>
+  <div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+  <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
