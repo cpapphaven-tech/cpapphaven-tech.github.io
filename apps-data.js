@@ -38,6 +38,7 @@ window.PMG_APPS = [
   {
     id: 'story-reader',
     tab: 'books',
+    embed: true,
     description: "Free story library with romance, mystery, sci-fi, adventure, cozy and folklore stories in short chapters. Read them yourself or tap Listen, with no coins, paywalls or sign-in.",
     name: 'Story Corner – Read & Listen',
     shortName: 'Story Corner',

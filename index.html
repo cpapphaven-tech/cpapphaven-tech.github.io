@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="appstore-style.css?v=20261227">
+<link rel="stylesheet" href="appstore-style.css?v=20261227b">
 <link rel="stylesheet" href="loader.css">
 
 <script defer src="./analytics.js" type="module"></script>
@@ -132,6 +132,8 @@
 
   <!-- BOOKS TAB -->
   <div id="tab-books" class="as-tab-panel">
+    <div id="books-reader"></div>
+    <div class="as-section as-apps-about" id="books-about"></div>
     <div id="books-content"></div>
   </div>
 
@@ -206,7 +208,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20261225_01"></script>
-<script src="apps-data.js?v=20261227_01"></script>
+<script src="apps-data.js?v=20261227_02"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -399,7 +401,47 @@ function renderCatalog(wrapId, items, heading, sub, aboutHeading) {
 function renderApps() {
   const all = window.PMG_APPS || [];
   renderCatalog('apps-content', all.filter(app => app.tab !== 'books'), '📱 Apps', 'Free to use. No download, no sign-up. Tap an app to open it.', 'About our free apps');
-  renderCatalog('books-content', all.filter(app => app.tab === 'books'), '📚 Books', 'Free to read. No download, no sign-up. Tap to start reading.', 'About our free books');
+  // Books with embed: true open directly inside the tab; any others show as tiles
+  renderCatalog('books-content', all.filter(app => app.tab === 'books' && !app.embed), '📚 More books', 'Free to read. Tap to open.', 'About our free books');
+}
+
+// ── Books tab: the Story Library shown inside the tab ──
+function sizeBooksFrame() {
+  const frame = document.getElementById('books-frame');
+  if (!frame) return;
+  const header = document.querySelector('.as-header')?.offsetHeight || 0;
+  frame.style.height = Math.max(320, window.innerHeight - header - 52) + 'px';
+}
+
+function syncBooksFrame(visible) {
+  const slot = document.getElementById('books-reader');
+  if (!slot) return;
+  let frame = document.getElementById('books-frame');
+  if (!visible) {
+    // stop read-aloud when the reader is no longer on screen
+    frame?.contentWindow?.postMessage('pmg-stop', '*');
+    return;
+  }
+  if (!frame) {
+    const app = (window.PMG_APPS || []).find(a => a.tab === 'books' && a.embed);
+    if (!app) return;
+    frame = document.createElement('iframe'); // created only when Books is first opened
+    frame.id = 'books-frame';
+    frame.name = 'pmg-books'; // tells the reader it is inside this tab
+    frame.title = app.name;
+    frame.src = app.href;
+    slot.appendChild(frame);
+    window.scrollTo(0, 0);
+  }
+  sizeBooksFrame();
+}
+window.addEventListener('resize', sizeBooksFrame);
+
+function renderBooksAbout() {
+  const wrap = document.getElementById('books-about');
+  const app = (window.PMG_APPS || []).find(a => a.tab === 'books' && a.embed);
+  if (!wrap || !app) return;
+  wrap.innerHTML = `<h2>${app.name}</h2><p>${app.description || app.tagline || ''}</p><p><a href="${app.href}">Open the story library in full screen</a></p>`;
 }
 
 // ── Tab switching ──────────────────────────────────
@@ -428,6 +470,7 @@ window.switchTab = function(tab, btnEl, mobBtnId) {
   document.getElementById('tab-apps')?.classList.toggle('active', tab==='apps');
   document.getElementById('tab-reels')?.classList.toggle('active', tab==='reels');
   document.getElementById('tab-books')?.classList.toggle('active', tab==='books');
+  syncBooksFrame(tab === 'books');
 };
 
 // ── Category filter — updates Top Charts list only ──
@@ -466,6 +509,7 @@ window.onSearch = function(val) {
     appsContent?.classList.toggle('active', activeTab==='apps');
     reelsContent.classList.toggle('active', activeTab==='reels');
     booksContent.classList.toggle('active', activeTab==='books');
+    syncBooksFrame(activeTab === 'books');
     return;
   }
 
@@ -474,6 +518,7 @@ window.onSearch = function(val) {
   appsContent?.classList.remove('active');
   reelsContent.classList.remove('active');
   booksContent.classList.remove('active');
+  syncBooksFrame(false);
 
   const all = window.PMG_DATA.sections.flatMap(s => s.items);
   const results = all.filter(item =>
@@ -511,6 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFeatured();
   renderSections();
   renderApps();
+  renderBooksAbout();
 
   // Deep link: index.html?tab=apps opens the Apps tab
   try {

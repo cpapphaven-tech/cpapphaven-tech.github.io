@@ -1077,3 +1077,8 @@ body.as-body {
     #desktop-tabs { gap: 4px; }
     #desktop-tabs .as-desktop-tab-btn { font-size: 0.74rem; padding-left: 3px; padding-right: 3px; }
 }
+
+/* Story Library inside the Books tab */
+#books-frame { display: block; width: 100%; border: 0; background: #17111a; }
+#books-reader:not(:empty) { margin-bottom: 56px; } /* keeps the text below clear of the bottom ad */
+#books-about a { color: #6cb4ff; }

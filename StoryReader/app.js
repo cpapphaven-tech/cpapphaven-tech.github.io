@@ -340,6 +340,7 @@
   $('auto-btn').onclick = () => { autoNext = !autoNext; save('autonext', autoNext); updateAutoBtn(); };
   addEventListener('scroll', updateProgressBar, { passive: true });
   addEventListener('pagehide', () => stop(false));
+  addEventListener('message', (e) => { if (e.data === 'pmg-stop') stop(false); });
 
   const params = new URLSearchParams(location.search);
   const startId = params.get('story');
