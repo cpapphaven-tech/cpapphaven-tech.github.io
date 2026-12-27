@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'calendar',
+    description: 'Free 2027 calendar with daily panchang and festivals in Gujarati, Hindi, Marathi, Tamil, Telugu and English. See tithi, nakshatra, sunrise, sunset and Rahu Kaal for your city.',
+    name: 'Gujarati Calendar 2027 – Panchang',
+    shortName: 'Calendar 2027',
+    tagline: 'Daily panchang and festivals in six languages.',
+    genre: 'Lifestyle',
+    icon: 'Calendar/icon.svg',
+    emoji: '📅',
+    href: 'Calendar/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #7c2d12 0%, #b4380f 52%, #b45309 100%)',
+    accent: '#fdba74',
+    features: ['Daily panchang', 'Festivals', 'Six languages', 'City-wise timings']
+  },
+  {
     id: 'daily-spark',
     description: 'A free daily motivation app from PlayMixGames with an original quote, saved favorites and sharing.',
     name: 'Daily Spark – Motivation & Quotes by PlayMixGames',
