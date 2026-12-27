@@ -127,20 +127,21 @@ async function initFirebase() {
                 setTimeout(() => toast.remove(), 5000);
             });
 
-            // Request notification permission ONLY on first meaningful user interaction
-            // (browsers require a user gesture — auto-requesting is blocked since Chrome 80)
-            let _notifRequested = false;
-            function requestPermissionOnInteraction() {
-                if (!_analyticsAllowed || _notifRequested || typeof Notification === 'undefined' || Notification.permission !== 'default') return;
-                _notifRequested = true;
-                requestPermission();
-                document.removeEventListener('click', requestPermissionOnInteraction);
-                document.removeEventListener('scroll', requestPermissionOnInteraction);
-                document.removeEventListener('keydown', requestPermissionOnInteraction);
+            if (!window.PMG_DISABLE_FCM_AUTOPROMPT) {
+                // Request permission on interaction only when the page has not opted out.
+                let _notifRequested = false;
+                function requestPermissionOnInteraction() {
+                    if (!_analyticsAllowed || _notifRequested || typeof Notification === 'undefined' || Notification.permission !== 'default') return;
+                    _notifRequested = true;
+                    requestPermission();
+                    document.removeEventListener('click', requestPermissionOnInteraction);
+                    document.removeEventListener('scroll', requestPermissionOnInteraction);
+                    document.removeEventListener('keydown', requestPermissionOnInteraction);
+                }
+                document.addEventListener('click', requestPermissionOnInteraction, { once: true, passive: true });
+                document.addEventListener('scroll', requestPermissionOnInteraction, { once: true, passive: true });
+                document.addEventListener('keydown', requestPermissionOnInteraction, { once: true, passive: true });
             }
-            document.addEventListener('click', requestPermissionOnInteraction, { once: true, passive: true });
-            document.addEventListener('scroll', requestPermissionOnInteraction, { once: true, passive: true });
-            document.addEventListener('keydown', requestPermissionOnInteraction, { once: true, passive: true });
         } catch (fcmErr) {
             console.warn('FCM unavailable:', fcmErr);
         }

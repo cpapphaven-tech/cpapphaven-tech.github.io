@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'daily-spark',
+    description: 'A free daily motivation app from PlayMixGames with an original quote, saved favorites and sharing.',
+    name: 'Daily Spark – Motivation & Quotes by PlayMixGames',
+    shortName: 'Daily Spark',
+    tagline: 'A little daily encouragement from PlayMixGames. Save favorites and share a thoughtful quote.',
+    genre: 'Lifestyle',
+    icon: 'DailySpark/icon.svg',
+    emoji: '✨',
+    href: 'DailySpark/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #7c2d12 0%, #be5b31 52%, #8b5cf6 100%)',
+    accent: '#fdba74',
+    features: ['Daily motivational quote', 'Save favorites', 'Share encouragement']
+  },
+  {
     id: 'meditation',
     description: "Free daily meditation and sleep app in your browser. Choose a narrator, session length and background sound, then relax with guided breathing, sleep sounds, rain and ocean ambience.",
     name: 'Meditation – Daily Calm & Sleep',

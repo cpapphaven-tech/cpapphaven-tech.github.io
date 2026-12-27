@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Daily Spark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c2d12"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fde68a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <circle cx="100" cy="90" r="72" fill="url(#glow)"/>
+  <path d="M100 35 111 78l39-20-20 39 43 11-43 11 20 39-39-20-11 43-11-43-39 20 20-39-43-11 43-11-20-39 39 20z" fill="#fff7ed" stroke="#fff" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="100" cy="100" r="15" fill="#fb923c"/>
+</svg>
