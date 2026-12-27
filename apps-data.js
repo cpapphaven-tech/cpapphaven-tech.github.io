@@ -68,5 +68,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #0e7490 100%)',
     accent: '#34d399',
     features: ['100% private on-device', 'Built-in Sheet view', 'Export Excel & CSV', 'Calendar & Donut Charts']
+  },
+  {
+    id: 'habit-tracker',
+    description: "Free habit tracker to build good habits and quit bad ones. Set daily goals, follow streaks on a calendar and see your progress. Data stays on your device, with Excel and CSV export. No sign-in.",
+    name: 'Habit Tracker – Daily Goals & Streaks',
+    shortName: 'Habit Tracker',
+    tagline: 'Build good habits and quit bad ones with daily goals, streaks and a calendar. Stored only on your device.',
+    genre: 'Productivity',
+    icon: 'HabitTracker/icon.svg',
+    emoji: '✅',
+    href: 'HabitTracker/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #312e81 0%, #5b21b6 52%, #0f766e 100%)',
+    accent: '#a78bfa',
+    features: ['Daily goals', 'Streaks & calendar', 'Export Excel & CSV', 'Works offline']
   }
 ];

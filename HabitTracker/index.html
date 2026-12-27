@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habit Tracker – Free Offline Daily Habit Planner | PlayMixGames</title>
+<meta name="description" content="Free habit tracker to build good habits and quit bad ones. Daily goals, streaks, calendar and stats. Your data stays on your device, and you can export to Excel or CSV. No sign-in.">
+<link rel="canonical" href="https://playmixgames.in/HabitTracker/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root { --bg:#100f1c; --surface:#1a1930; --surface2:#25233f; --border:#322f52; --text:#f1f0fa; --muted:#a6a3c4; --acc:#a78bfa; --ok:#34d399; --bad:#f87171; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; border-radius: 10px; background: var(--surface2); padding: 8px 12px; }
+button:disabled { opacity: .35; cursor: default; }
+button.primary { background: var(--ok); color: #04241a; font-weight: 700; }
+button.danger { background: rgba(248,113,113,.16); color: var(--bad); }
+input, select { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 16px; min-width: 0; outline: none; }
+input:focus, select:focus { border-color: var(--acc); }
+[hidden] { display: none !important; }
+.app-shell { max-width: 780px; margin: 0 auto; min-height: 100vh; padding-bottom: 180px; }
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: 280px; }
+  html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+}
+header { position: sticky; top: 0; z-index: 15; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 14px; }
+header a { color: var(--muted); text-decoration: none; font-size: .82rem; display: inline-block; margin-bottom: 6px; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.pill { font-size: .74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; color: var(--ok); background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.38); }
+.view { padding: 12px 14px; }
+.date-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.date-bar b { text-align: center; flex: 1; }
+.progress { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.progress small { color: var(--muted); }
+.track { height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.fill { height: 100%; background: var(--ok); transition: width .25s; }
+.habit { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.habit.done { border-color: rgba(52,211,153,.55); }
+.ico { width: 38px; height: 38px; border-radius: 11px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex: none; }
+.mid { flex: 1; min-width: 0; text-align: left; background: transparent; padding: 0; }
+.mid b { display: block; overflow-wrap: anywhere; }
+.mid small { display: block; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+.check { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); flex: none; padding: 0; font-size: 1.15rem; font-weight: 800; }
+.done .check { background: var(--ok); border-color: var(--ok); color: #04241a; }
+.step { width: 34px; height: 34px; padding: 0; flex: none; font-weight: 800; }
+.note-btn { background: transparent; padding: 4px; flex: none; font-size: .95rem; }
+.empty { text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 14px; padding: 24px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.card h2 { font-size: 1rem; margin: 0 0 6px; }
+.card p { margin: 0 0 8px; color: var(--muted); font-size: .84rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row.spread { justify-content: space-between; }
+.sheet-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal span { text-align: center; font-size: .72rem; color: var(--muted); }
+.cal button { min-height: 44px; padding: 2px; background: var(--surface); border: 1px solid var(--border); font-size: .8rem; }
+.cal button.part { background: rgba(52,211,153,.28); }
+.cal button.full { background: var(--ok); color: #04241a; font-weight: 800; }
+.cal button.today { border: 2px solid var(--acc); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.stats div { background: var(--surface2); border-radius: 10px; padding: 6px 2px; }
+.stats b { display: block; font-size: 1.05rem; }
+.stats small { color: var(--muted); font-size: .7rem; }
+.tab-bar { position: fixed; left: 0; right: 0; bottom: 52px; z-index: 20; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: center; }
+.tab-inner { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 780px; }
+.tab-btn { background: transparent; border-radius: 0; padding: 7px 2px; font-size: .72rem; color: var(--muted); display: flex; flex-direction: column; align-items: center; }
+.tab-btn span { font-size: 1.05rem; }
+.tab-btn.active { color: var(--ok); font-weight: 700; }
+#fab { position: fixed; right: 16px; bottom: 112px; z-index: 25; width: 52px; height: 52px; border-radius: 50%; background: var(--ok); color: #04241a; font-size: 1.8rem; padding: 0; box-shadow: 0 8px 24px rgba(16,185,129,.4); }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+.modal-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 56px; padding: 10px; background: rgba(0,0,0,.65); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+@media (min-width: 560px) { .modal-bg { align-items: center; } }
+.modal { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+.modal .row { margin-top: 10px; }
+.modal input[type=text] { flex: 1; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.switch button.on, .days button.on { background: var(--acc); color: #16092e; font-weight: 700; }
+.icons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.icons button { width: 38px; height: 38px; padding: 0; font-size: 1.15rem; border: 2px solid transparent; }
+.icons button.on { border-color: var(--acc); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; }
+.days button { padding: 7px 0; font-size: .76rem; }
+label { font-size: .8rem; color: var(--muted); display: block; margin-top: 10px; }
+.stats-switch { margin: 0 0 10px; }
+.cols { display: flex; align-items: flex-end; gap: 3px; height: 150px; }
+.col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.col .bar { width: 100%; max-width: 30px; background: var(--ok); border-radius: 4px 4px 0 0; }
+.col .bar.zero { height: 2px; background: var(--border); }
+.col small { font-size: .66rem; color: var(--muted); line-height: 1; }
+.hbar { margin-top: 10px; font-size: .85rem; }
+.hbar div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.hbar span { min-width: 0; overflow-wrap: anywhere; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 80; background: #1e293b; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; font-size: .84rem; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <a href="../index.html">← PlayMixGames</a>
+    <div class="head-row">
+      <div class="brand"><img src="icon.svg" alt=""><h1 style="font-size:1rem;margin:0;">Habit Tracker</h1></div>
+      <span class="pill">🔒 Saved on this device only</span>
+    </div>
+  </header>
+  <main>
+    <section id="view-today" class="view">
+      <div class="date-bar">
+        <button id="prev-day" type="button" aria-label="Previous day">‹</button>
+        <b id="day-label"></b>
+        <button id="next-day" type="button" aria-label="Next day">›</button>
+      </div>
+      <div id="progress" class="progress"></div>
+      <div id="habit-list"></div>
+    </section>
+
+    <section id="view-sheet" class="view" hidden>
+      <div class="row spread">
+        <select id="sheet-scope" aria-label="Sheet range"><option value="month">This Month</option><option value="all">All Time</option></select>
+        <div class="row">
+          <button id="sheet-csv" class="primary" type="button">⬇ CSV</button>
+          <button id="sheet-xls" type="button">⬇ Excel (.xls)</button>
+        </div>
+      </div>
+      <div id="sheet"></div>
+    </section>
+
+    <section id="view-calendar" class="view" hidden>
+      <div class="date-bar">
+        <button id="prev-month" type="button" aria-label="Previous month">‹</button>
+        <b id="month-label"></b>
+        <button id="next-month" type="button" aria-label="Next month">›</button>
+      </div>
+      <div id="cal" class="cal"></div>
+      <p style="color:var(--muted);font-size:.82rem;">Dark green: all habits done. Light green: some done. Tap a day to see or change it.</p>
+    </section>
+
+    <section id="view-stats" class="view" hidden>
+      <div class="switch stats-switch">
+        <button id="show-graph" type="button" class="on" aria-pressed="true">📈 Graph</button>
+        <button id="show-list" type="button" aria-pressed="false">📋 List</button>
+      </div>
+      <div id="graph"></div>
+      <div id="stats" hidden></div>
+    </section>
+
+    <section id="view-setup" class="view" hidden>
+      <div class="card">
+        <h2>🔒 Your data stays with you</h2>
+        <p>Habits are saved only in this browser on this device. There is no server and no sign-in. If you clear browser data or change phone, they are lost, so export a CSV backup now and then.</p>
+      </div>
+      <div class="card">
+        <h2>Export / Import Spreadsheet</h2>
+        <p>Export as CSV (opens in Google Sheets and Excel) or Excel (.xls). Import a CSV exported from this app to restore it.</p>
+        <div class="row">
+          <button id="export-csv" class="primary" type="button">⬇ Export CSV (backup)</button>
+          <button id="export-xls" type="button">⬇ Export Excel (.xls)</button>
+          <button id="import-csv" type="button">⬆ Import CSV</button>
+          <input id="import-file" type="file" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      <div class="card">
+        <h2>About this habit tracker</h2>
+        <p>Track daily or weekly habits such as drinking water, reading, exercise or meditation. Set a goal like 8 glasses, mark bad habits you avoided, and follow your streaks on the calendar. It works without internet after the first visit.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button id="fab" type="button" aria-label="Add habit">+</button>
+<nav class="tab-bar" aria-label="App tabs">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="today" type="button"><span>✅</span>Today</button>
+    <button class="tab-btn" data-tab="sheet" type="button"><span>📋</span>Sheet</button>
+    <button class="tab-btn" data-tab="calendar" type="button"><span>🗓️</span>Calendar</button>
+    <button class="tab-btn" data-tab="stats" type="button"><span>📊</span>Stats</button>
+    <button class="tab-btn" data-tab="setup" type="button"><span>⚙️</span>Setup</button>
+  </div>
+</nav>
+
+<div id="modal-bg" class="modal-bg" hidden>
+  <form id="habit-form" class="modal">
+    <div class="row spread" style="margin-top:0;"><b id="modal-title">New habit</b><button id="modal-close" type="button" aria-label="Close">✕</button></div>
+    <div class="switch">
+      <button id="type-build" type="button">Build a habit</button>
+      <button id="type-quit" type="button">Quit a habit</button>
+    </div>
+    <div class="row"><input id="name" type="text" maxlength="50" placeholder="Habit name (e.g. Drink water)" aria-label="Habit name"></div>
+    <div id="icons" class="icons"></div>
+    <div id="goal-row">
+      <label for="target">Daily goal (leave 1 for a simple tick)</label>
+      <div class="row" style="margin-top:4px;">
+        <input id="target" type="number" min="1" max="100000" inputmode="numeric" style="width:100px;">
+        <input id="unit" type="text" maxlength="20" placeholder="glasses, pages, minutes" aria-label="Goal unit">
+      </div>
+    </div>
+    <label>Repeat on</label>
+    <div id="days" class="days"></div>
+    <div class="row">
+      <button id="delete" class="danger" type="button" hidden>Delete</button>
+      <button class="primary" type="submit" style="flex:1;">Save habit</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

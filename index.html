@@ -208,7 +208,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20261225_01"></script>
-<script src="apps-data.js?v=20261227_02"></script>
+<script src="apps-data.js?v=20261227_03"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -573,10 +573,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cache buster for old service workers
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => regs.filter(r => !r.scope.includes('/ExpenseTracker/')).forEach(r => r.unregister()));
+    navigator.serviceWorker.getRegistrations().then(regs => regs.filter(r => !r.scope.includes('/ExpenseTracker/') && !r.scope.includes('/HabitTracker/')).forEach(r => r.unregister()));
   }
   if ('caches' in window) {
-    caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money')).forEach(n => caches.delete(n)));
+    caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money') && !n.startsWith('pmg-habit')).forEach(n => caches.delete(n)));
   }
 });
 
