@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#212121">
+  <title>Saathi – Story Guide for Games, Apps and Stories | PlayMixGames</title>
+  <meta name="description" content="Chat with Saathi, the PlayMixGames story guide. Tell how you feel and get a free game, app or story to read. No sign-up.">
+  <link rel="canonical" href="https://playmixgames.in/Saathi/index.html">
+  <meta property="og:title" content="Saathi – your story guide">
+  <meta property="og:description" content="Tell Saathi how you feel and find a game, app or story.">
+  <meta property="og:url" content="https://playmixgames.in/Saathi/index.html">
+  <meta property="og:image" content="https://playmixgames.in/Saathi/icon.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+  <script type="module" src="../analytics.js"></script>
+  <script defer src="../ads.js"></script>
+  <script defer src="../games-data.js"></script>
+  <script defer src="../apps-data.js"></script>
+  <script defer src="../StoryReader/stories.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    :root { --bg:#fff; --side:#f7f7f8; --soft:#f4f4f4; --line:#e5e5e5; --text:#1f1f1f; --muted:#6b6b6b; }
+    @media (prefers-color-scheme:dark) { :root { --bg:#212121; --side:#171717; --soft:#2f2f2f; --line:#3d3d3d; --text:#ececec; --muted:#a3a3a3; } }
+    * { box-sizing:border-box; }
+    body { margin:0; height:100dvh; display:flex; overflow:hidden; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button, textarea { font:inherit; color:inherit; } button { cursor:pointer; }
+    button:focus-visible, a:focus-visible { outline:2px solid #8b7cf6; outline-offset:2px; }
+    aside { width:250px; flex:none; background:var(--side); padding:12px; display:flex; flex-direction:column; gap:2px; z-index:30; }
+    aside button, aside a { border:0; background:none; color:inherit; text-align:left; text-decoration:none; padding:9px 10px; border-radius:10px; font-size:.92rem; }
+    aside button:hover, aside a:hover { background:var(--soft); }
+    aside small { color:var(--muted); padding:14px 10px 4px; }
+    main { flex:1; min-width:0; display:flex; flex-direction:column; padding-bottom:58px; }
+    header { display:flex; align-items:center; gap:10px; padding:10px 14px; font-weight:600; }
+    #menuBtn { display:none; border:0; background:none; font-size:1.3rem; }
+    #scroll { flex:1; min-height:0; overflow-y:auto; }
+    .wrap { width:min(100% - 28px, 720px); margin:0 auto; }
+    #welcome { text-align:center; padding-top:9vh; }
+    #welcome h1 { font-size:1.8rem; margin:0 0 6px; font-weight:600; } #welcome p { color:var(--muted); margin:0 0 22px; }
+    .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .chips button { border:1px solid var(--line); background:none; border-radius:99px; padding:8px 14px; font-size:.9rem; }
+    body.chatting #welcome { display:none; }
+    .msg { display:flex; gap:12px; margin:18px 0; } .msg p { margin:0 0 6px; overflow-wrap:anywhere; }
+    .me { justify-content:flex-end; } .me p { background:var(--soft); border-radius:20px; padding:9px 16px; max-width:85%; white-space:pre-wrap; margin:0; }
+    .avatar { flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,#7c3aed,#ec4899); color:#fff; }
+    .body { flex:1; min-width:0; }
+    .help .body { border:1px solid #d97706; border-radius:14px; padding:12px; }
+    .cards { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:8px; }
+    .card { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:14px; padding:10px 14px; color:inherit; text-decoration:none; }
+    .card:hover { background:var(--soft); } .card > span:nth-child(2) { flex:1; min-width:0; } .card small { display:block; color:var(--muted); font-size:.8rem; line-height:1.4; }
+    .ico { flex:none; width:40px; text-align:center; font-size:1.5rem; } .ico img { width:40px; height:40px; object-fit:cover; border-radius:10px; display:block; }
+    #form { display:flex; align-items:flex-end; gap:8px; background:var(--soft); border-radius:28px; padding:8px 8px 8px 18px; }
+    textarea { flex:1; resize:none; border:0; background:none; outline:0; padding:6px 0; max-height:130px; }
+    #form:focus-within { box-shadow:0 0 0 2px #8b7cf6; }
+    #send { width:38px; height:38px; border:0; border-radius:50%; background:var(--text); color:var(--bg); font-size:1.15rem; flex:none; }
+    #send:disabled { opacity:.25; cursor:default; }
+    #note { text-align:center; color:var(--muted); font-size:.72rem; margin:6px auto; line-height:1.4; }
+    #bottom-ad { position:fixed; z-index:20; bottom:0; left:0; right:0; display:flex; justify-content:center; min-height:50px; background:var(--bg); }
+    #shade { display:none; }
+    @media (max-width:760px) {
+      aside { position:fixed; top:0; bottom:0; left:0; transform:translateX(-100%); visibility:hidden; transition:transform .2s, visibility .2s; }
+      body.menu aside { transform:none; visibility:visible; }
+      body.menu #shade { display:block; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:25; }
+      #menuBtn { display:block; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <aside>
+    <button id="new" type="button">✎ New chat</button>
+    <small>Ask Saathi</small>
+    <button type="button" data-say="I want to play a game">🎮 Find a game</button>
+    <button type="button" data-say="I want to read a story">📖 Read a story</button>
+    <button type="button" data-say="Show me your apps">🧰 Use an app</button>
+    <button type="button" data-say="Surprise me">✨ Surprise me</button>
+    <small>PlayMixGames</small>
+    <a href="../index.html">🏠 Home</a>
+    <a href="../index.html?tab=apps">📱 All apps</a>
+  </aside>
+  <div id="shade"></div>
+  <main>
+    <header><button id="menuBtn" type="button" aria-label="Menu">☰</button>Saathi <span style="font-weight:400;color:var(--muted)">story guide</span></header>
+    <div id="scroll">
+      <div class="wrap">
+        <section id="welcome">
+          <h1 id="hello">Hello, traveller</h1>
+          <p>I am Saathi. Tell me how your day is, and I will find your next chapter: a game, an app or a story.</p>
+          <div class="chips">
+            <button type="button" data-say="I am bored">I am bored</button>
+            <button type="button" data-say="I feel stressed">I feel stressed</button>
+            <button type="button" data-say="Read me a mystery story">A mystery story</button>
+            <button type="button" data-say="Cricket game">Play cricket</button>
+            <button type="button" data-say="Show me the calendar">Today's panchang</button>
+          </div>
+        </section>
+        <div id="log" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <form id="form">
+        <textarea id="box" rows="1" maxlength="500" placeholder="Tell Saathi what you feel like…" aria-label="Your message"></textarea>
+        <button id="send" type="submit" aria-label="Send">↑</button>
+      </form>
+      <p id="note">Saathi is an automated guide and can misunderstand.</p>
+    </div>
+  </main>
+  <div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+  <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

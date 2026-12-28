@@ -966,6 +966,7 @@ async function loadLeaderboard() {
             const { data, error } = await supabaseClient
                 .from("stack3d_scores")
                 .select("*")
+                .not("score", "is", null)
                 .order("score", { ascending: false })
                 .limit(limitVal);
 
@@ -992,6 +993,7 @@ async function loadLeaderboard() {
             const { data, error } = await supabaseClient
                 .from("stack3d_scores")
                 .select("*")
+                .not("score", "is", null)
                 .order("score", { ascending: false })
                 .limit(20);
 

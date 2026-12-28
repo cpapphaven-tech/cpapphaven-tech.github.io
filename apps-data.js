@@ -5,6 +5,38 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'saathi',
+    description: 'Chat with Saathi, the PlayMixGames story guide. Tell how you feel and get a free game, app or story to read.',
+    name: 'Saathi – Story Guide',
+    shortName: 'Saathi',
+    tagline: 'Chat and find your next game, app or story.',
+    genre: 'Entertainment',
+    icon: 'Saathi/icon.svg',
+    emoji: '✨',
+    href: 'Saathi/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 52%, #be185d 100%)',
+    accent: '#f9a8d4',
+    features: ['Chat style', 'Story telling', 'Game finder', 'Story picks']
+  },
+  {
+    id: 'map-explorer',
+    description: 'Free online GPS map. See your live location, search places, measure distance, check speed, record a trip and save favourite places.',
+    name: 'GPS Map Explorer',
+    shortName: 'Map Explorer',
+    tagline: 'Live location, place search and GPS speedometer.',
+    genre: 'Travel',
+    icon: 'MapExplorer/icon.svg',
+    emoji: '🗺️',
+    href: 'MapExplorer/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #134e4a 0%, #0f766e 52%, #0369a1 100%)',
+    accent: '#5eead4',
+    features: ['Live location', 'Place search', 'Speedometer', 'Saved places']
+  },
+  {
     id: 'mood-ai',
     description: 'Free daily mood journal to know yourself better. Check in, write, get a short reflection and see your mood patterns. No sign-up, and entries stay in your browser.',
     name: 'Mood AI – Daily Journal',
