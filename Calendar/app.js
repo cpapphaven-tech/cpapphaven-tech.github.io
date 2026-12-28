@@ -16,8 +16,14 @@
   let sel = view === today.y * 12 + today.mo ? today.d : 1;
 
   const L = () => LANGS[lang];
+
+  // Current location. Times are shown in IST, so it is used only when the device is on IST.
+  const onIST = new Date().getTimezoneOffset() === -330;
+  const okPlace = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon);
+  let here = null;
+  try { const p = JSON.parse(get('pmg_cal_geo')); if (onIST && okPlace(p)) here = p; } catch (e) {}
   const cityKey = () => L().city;
-  const city = () => ({ lat: CITIES[cityKey()][1], lon: CITIES[cityKey()][2] });
+  const city = () => here || { lat: CITIES[cityKey()][1], lon: CITIES[cityKey()][2] };
   const num = v => L().digits ? String(v).replace(/\d/g, c => L().digits[c]) : String(v);
   const tithiName = t => L().tithi[t === 29 ? 15 : t % 15];
   const karanaName = k => L().karana[k === 0 ? 10 : k >= 57 ? k - 50 : (k - 1) % 7];
@@ -55,7 +61,7 @@
 
     document.documentElement.lang = lang;
     $('title').textContent = `${t.title} ${num(y)}`;
-    $('place').textContent = CITIES[cityKey()][0];
+    $('place').textContent = here ? 'your current location' : CITIES[cityKey()][0];
     $('today').textContent = t.ui[13];
     $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('prev').disabled = view <= MIN;
@@ -137,4 +143,20 @@
     });
   }
   render();
+
+  function locate() {
+    if (!onIST || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(pos => {
+      // about 1 km precision is plenty for sunrise times
+      const p = { lat: +pos.coords.latitude.toFixed(2), lon: +pos.coords.longitude.toFixed(2) };
+      if (here && here.lat === p.lat && here.lon === p.lon) return;
+      here = p; set('pmg_cal_geo', JSON.stringify(p)); render();
+    }, err => {
+      if (err.code !== 1 || !here) return;   // permission withdrawn: forget the saved place
+      here = null;
+      try { localStorage.removeItem('pmg_cal_geo'); } catch (e) {}
+      render();
+    }, { maximumAge: 3600000, timeout: 15000 });
+  }
+  locate();
 })();
