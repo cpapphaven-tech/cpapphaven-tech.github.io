@@ -245,6 +245,7 @@ function _executeSystemSync(hardSync = false) {
         bottomContainer.dataset.at = Date.now();
         
         const iframe = targetDoc.createElement('iframe');
+        iframe.title = "Advertisement";
         iframe.style.width = "320px";
         iframe.style.height = "50px";
         iframe.style.border = "none";

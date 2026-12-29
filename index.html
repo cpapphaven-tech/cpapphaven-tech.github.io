@@ -21,22 +21,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="appstore-style.css?v=20261227b">
-<link rel="stylesheet" href="loader.css">
+<link rel="stylesheet" href="appstore-style.css?v=20261229c">
 
 <script defer src="./analytics.js" type="module"></script>
 <script defer src="ads.js"></script>
 </head>
 
 <body class="as-body portal-index ignore-pmg-sidebar">
-
-<!-- LOADER -->
-<div id="pmg-loader">
-  <div class="pmg-brand">PlayMixGames</div>
-  <div class="pmg-spinner"></div>
-  <div class="pmg-bar-track"><div class="pmg-bar-fill"></div></div>
-  <p class="pmg-tip">Loading games…</p>
-</div>
 
 <!-- HEADER -->
 <header class="as-header">
@@ -208,7 +199,7 @@
 </footer>
 
 <!-- Scripts -->
-<script src="games-data.js?v=20261229_01"></script>
+<script src="games-data.js?v=20261229_02"></script>
 <script src="apps-data.js?v=20261229_01"></script>
 <script>
 // ═══════════════════════════════════════════════════
@@ -228,7 +219,8 @@ const BADGE_MAP = {
 
 function iconHTML(item, size) {
   const r = size === 'sm' ? 'as-small-card-icon' : 'as-list-icon';
-  if (item.icon) return `<div class="${r}"><img src="${item.icon}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>${item.emoji||'🎮'}</span>'"></div>`;
+  const dim = size === 'sm' ? 140 : 60;
+  if (item.icon) return `<div class="${r}"><img src="${item.icon}" alt="${item.name}" width="${dim}" height="${dim}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<span style=font-size:2rem>${item.emoji||'🎮'}</span>'"></div>`;
   return `<div class="${r}"><span style="font-size:${size==='sm'?'2.4':'1.6'}rem">${item.emoji||'🎮'}</span></div>`;
 }
 
@@ -240,12 +232,13 @@ function renderFeatured() {
   const data = window.PMG_DATA.featured.filter(f => f.image && f.image.trim() !== '');
 
   scroll.innerHTML = data.map((f,i) => {
-    const bgStyle = f.image 
-      ? `background: url(${f.image}) center/100% 100% no-repeat;` 
-      : `background: ${f.gradient};`;
+    const bgStyle = f.image ? '' : `background: ${f.gradient};`;
+    const bgImg = f.image
+      ? `<img src="${f.image}" alt="" width="440" height="260" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`
+      : '';
     return `
       <a href="${f.href}" class="as-featured-card" id="fc-${i}">
-        <div class="as-featured-bg" style="${bgStyle}"></div>
+        <div class="as-featured-bg" style="${bgStyle}">${bgImg}</div>
         <div class="as-featured-overlay"></div>
         <div class="as-featured-content">
           <div class="as-featured-tag">${f.tag}</div>
@@ -368,7 +361,7 @@ function renderSections() {
 function appCardHTML(app) {
   const badge = app.badge ? BADGE_MAP[app.badge] || '' : '';
   const icon = app.icon
-    ? `<img src="${app.icon}" alt="" class="as-app-icon" loading="lazy" onerror="this.outerHTML='<span class=&quot;as-app-icon as-app-icon-fallback&quot;>${app.emoji || '📱'}</span>'">`
+    ? `<img src="${app.icon}" alt="" width="54" height="54" class="as-app-icon" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;as-app-icon as-app-icon-fallback&quot;>${app.emoji || '📱'}</span>'">`
     : `<span class="as-app-icon as-app-icon-fallback">${app.emoji || '📱'}</span>`;
   return `
     <a href="${app.href}" class="as-app-card" style="background:${app.gradient || '#1c1c1e'}" title="${app.name}">
@@ -540,7 +533,7 @@ window.onSearch = function(val) {
       <div class="as-search-apps-label">📱 Apps &amp; 📚 Books</div>
       ${appResults.map(app => `
         <a href="${app.href}" class="as-list-item as-app-result">
-          <span class="as-app-result-icon">${app.icon ? `<img src="${app.icon}" alt="" loading="lazy">` : (app.emoji || '📱')}</span>
+          <span class="as-app-result-icon">${app.icon ? `<img src="${app.icon}" alt="" width="54" height="54" loading="lazy" decoding="async">` : (app.emoji || '📱')}</span>
           <div class="as-list-info">
             <div class="as-list-name">${app.name}</div>
             <div class="as-list-genre">${app.genre || 'App'} · ${app.tagline || ''}</div>
@@ -552,13 +545,13 @@ window.onSearch = function(val) {
   ` : `<div class="as-search-empty"><div class="icon">🔍</div><h3>No games or apps found</h3><p>Try a different keyword</p></div>`;
 };
 
-// ── Init ───────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  renderFeatured();
-  renderSections();
-  renderApps();
-  renderBooksAbout();
+// ── Init immediately to prevent CLS ────────────────
+renderFeatured();
+renderSections();
+renderApps();
+renderBooksAbout();
 
+document.addEventListener('DOMContentLoaded', () => {
   // Deep link: index.html?tab=apps opens the Apps tab
   try {
     const params = new URLSearchParams(window.location.search);
@@ -584,12 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => {
-  const loader = document.getElementById('pmg-loader');
-  if (loader) {
-    const fill = loader.querySelector('.pmg-bar-fill');
-    if (fill) fill.style.width = '100%';
-    setTimeout(() => loader.classList.add('hidden'), 300);
-  }
   if (typeof prepSystem === 'function') prepSystem();
 });
 </script>
