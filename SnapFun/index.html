@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>SnapFun – Camera Filters and Stickers Online | PlayMixGames</title>
+  <meta name="description" content="Free online fun camera. Take photos with filters, stickers, frames, captions and doodles, then save or send them to friends. No sign-up.">
+  <link rel="canonical" href="https://playmixgames.in/SnapFun/index.html">
+  <meta property="og:title" content="SnapFun – fun camera">
+  <meta property="og:description" content="Filters, stickers, frames and captions. Snap, save and send.">
+  <meta property="og:url" content="https://playmixgames.in/SnapFun/index.html">
+  <meta property="og:image" content="https://playmixgames.in/SnapFun/icon.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+  <script type="module" src="../analytics.js"></script>
+  <script defer src="../ads.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    * { box-sizing:border-box; } [hidden] { display:none !important; }
+    body { margin:0; background:#000; color:#fff; font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(100% - 16px, 480px); margin:0 auto; padding:8px 0 76px; }
+    a { color:#fffc00; text-decoration:none; } h1 { font-size:1.1rem; margin:0; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:2px 0 8px; }
+    button { font:inherit; color:#fff; background:#222; border:1px solid #444; border-radius:99px; padding:8px 14px; cursor:pointer; }
+    button[aria-pressed=true] { background:#fffc00; color:#000; }
+    button:focus-visible { outline:3px solid #fffc00; outline-offset:2px; }
+    .stage { position:relative; width:min(100%, calc(62dvh * .75)); margin:0 auto; }
+    canvas#view { display:block; width:100%; aspect-ratio:3/4; background:#111; border-radius:18px; }
+    body.editing canvas#view { touch-action:none; }
+    #open, #status { position:absolute; left:50%; transform:translateX(-50%); }
+    #open { top:45%; background:#fffc00; color:#000; font-weight:700; white-space:nowrap; }
+    #status { top:60%; width:85%; text-align:center; }
+    #count { position:absolute; inset:0; display:grid; place-items:center; font-size:6rem; font-weight:800; text-shadow:0 2px 12px #000; pointer-events:none; }
+    .scroll { display:flex; gap:6px; overflow-x:auto; padding:8px 2px; } .scroll button { flex:none; }
+    .row { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; padding:6px 0; }
+    #shutter { width:68px; height:68px; background:#fff; border:6px solid #999; padding:0; }
+    #stickers button { font-size:1.4rem; padding:4px 10px; }
+    body:not(.editing) .edit, body.editing .shoot { display:none; }
+    .about { color:#aaa; font-size:.82rem; margin-top:16px; }
+    #bottom-ad { position:fixed; z-index:20; bottom:0; left:0; right:0; display:flex; justify-content:center; min-height:50px; background:#000; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="../index.html?tab=apps">← Apps</a><h1>👻 SnapFun</h1><span></span></header>
+    <div class="stage">
+      <canvas id="view" width="720" height="960" aria-label="Camera picture"></canvas>
+      <video id="video" playsinline muted hidden></video>
+      <button id="open" type="button" data-first="1">📷 Open camera</button>
+      <div id="status" role="status" hidden></div>
+      <div id="count" aria-live="assertive"></div>
+    </div>
+    <div id="filters" class="scroll shoot" aria-label="Filters"></div>
+    <div id="frames" class="scroll" aria-label="Frames"></div>
+    <div class="row shoot">
+      <button id="timer" type="button">⏱ Off</button>
+      <button id="shutter" type="button" aria-label="Take photo"></button>
+      <button id="flip" type="button">🔄 Flip</button>
+    </div>
+    <div class="edit">
+      <div id="stickers" class="scroll" aria-label="Stickers"></div>
+      <div class="row"><label>Sticker size <input id="size" type="range" min="60" max="300" value="130"></label></div>
+      <div class="row">
+        <button id="text" type="button">Aa Text</button>
+        <button id="draw" type="button" aria-pressed="false">✏️ Draw</button>
+        <input id="color" type="color" value="#fffc00" aria-label="Pen colour" hidden>
+        <button id="undo" type="button">↶ Undo</button>
+      </div>
+      <div class="row">
+        <button id="retake" type="button">✕ Retake</button>
+        <button id="save" type="button">⬇ Save</button>
+        <button id="send" type="button">➤ Send to friends</button>
+      </div>
+    </div>
+    <p class="about">A fun camera with filters, frames, stickers, captions and doodles. SnapFun does not upload or store your photos; they stay on this page until you save or send them. This page shows third-party ads.</p>
+  </main>
+  <div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+  <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

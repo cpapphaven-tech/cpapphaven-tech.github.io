@@ -66,7 +66,7 @@
     ['sci-?fi|space|future|robot', () => inGroup(BOOKS, 'scifi')], ['adventure|treasure|journey', () => inGroup(BOOKS, 'adventure')],
     ['fantasy|magic|folklore|fairy', () => inGroup(BOOKS, 'fantasy')], ['cozy|cosy|warm story', () => inGroup(BOOKS, 'cozy')],
     ['calendar|panchang|tithi|festival|muhurat|કેલેન્ડર|પંચાંગ|पंचांग', () => apps('calendar')],
-    ['journal|diary|mood', () => apps('mood-ai')], ['maps?|location|speedometer|rasta', () => apps('map-explorer')],
+    ['journal|diary|mood', () => apps('mood-ai')], ['camera|selfie|photo|filters?|snap\\w*', () => apps('snapfun')],
     ['meditat\\w*|breath\\w*|relax\\w*|sleep|neend', () => apps('meditation')], ['workout|exercise|fitness|yoga|gym', () => apps('home-workout')],
     ['expense|money|budget|kharch\\w*|paisa', () => apps('expense-tracker')], ['habit|routine', () => apps('habit-tracker')]
   ];

@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'snapfun',
+    description: 'Free online fun camera. Take photos with filters, stickers, frames, captions and doodles, then save or send them to friends.',
+    name: 'SnapFun – Fun Camera',
+    shortName: 'SnapFun',
+    tagline: 'Filters, stickers and doodles. Snap and send.',
+    genre: 'Photo & Video',
+    icon: 'SnapFun/icon.svg',
+    emoji: '👻',
+    href: 'SnapFun/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #713f12 0%, #a16207 52%, #be185d 100%)',
+    accent: '#fde047',
+    features: ['Filters', 'Stickers', 'Doodles', 'Share']
+  },
+  {
     id: 'saathi',
     description: 'Chat with Saathi, the PlayMixGames story guide. Tell how you feel and get a free game, app or story to read.',
     name: 'Saathi – Story Guide',
@@ -19,22 +35,6 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 52%, #be185d 100%)',
     accent: '#f9a8d4',
     features: ['Chat style', 'Story telling', 'Game finder', 'Story picks']
-  },
-  {
-    id: 'map-explorer',
-    description: 'Free online GPS map. See your live location, search places, measure distance, check speed, record a trip and save favourite places.',
-    name: 'GPS Map Explorer',
-    shortName: 'Map Explorer',
-    tagline: 'Live location, place search and GPS speedometer.',
-    genre: 'Travel',
-    icon: 'MapExplorer/icon.svg',
-    emoji: '🗺️',
-    href: 'MapExplorer/index.html',
-    badge: 'new',
-    price: 'Free',
-    gradient: 'linear-gradient(135deg, #134e4a 0%, #0f766e 52%, #0369a1 100%)',
-    accent: '#5eead4',
-    features: ['Live location', 'Place search', 'Speedometer', 'Saved places']
   },
   {
     id: 'mood-ai',
