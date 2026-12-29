@@ -5,7 +5,7 @@ window.PMG_DATA = {
 
     { name: "Virus Shooter - Microscopic Hexa Puzzle!", tag: "🔥 New Hit", desc: "Play Virus Shooter - Microscopic Hexa Puzzle! free online in your browser.", href: "VirusShooter/index.html", gradient: "linear-gradient(135deg,#38bdf8,#a855f7)", icon: "🎮", badge: "new", image: "" },
 
-    { name: "Traffic Jam 3D - Puzzle Challenge", tag: "🔥 New Hit", desc: "Play Traffic Jam 3D - Puzzle Challenge free online in your browser.", href: "TrafficJam/index.html", gradient: "linear-gradient(135deg,#38bdf8,#a855f7)", icon: "🎮", badge: "new", image: "" },
+    { name: "Traffic Jam 3D - Puzzle Challenge", tag: "🔥 New Hit", desc: "Play Traffic Jam 3D - Puzzle Challenge free online in your browser.", href: "gameorbit/traffic-jam-rush-hour/index.html", gradient: "linear-gradient(135deg,#38bdf8,#a855f7)", icon: "🎮", badge: "new", image: "" },
 
     { name: "Planet Shooter - Galactic Space Puzzle!", tag: "🔥 New Hit", desc: "Play Planet Shooter - Galactic Space Puzzle! free online in your browser.", href: "PlanetShooter/index.html", gradient: "linear-gradient(135deg,#38bdf8,#a855f7)", icon: "🎮", badge: "new", image: "" },
 
@@ -74,7 +74,7 @@ window.PMG_DATA = {
 
         { name: "Virus Shooter - Microscopic Hexa Puzzle!", genre: "Arcade", icon: "assets/game-icons/VirusShooter.png", href: "VirusShooter/index.html", badge: "new", emoji: "🎮" },
 
-        { name: "Traffic Jam 3D - Puzzle Challenge", genre: "Arcade", icon: "assets/game-icons/TrafficJam.png", href: "TrafficJam/index.html", badge: "new", emoji: "🎮" },
+        { name: "Traffic Jam 3D - Puzzle Challenge", genre: "Arcade", icon: "assets/game-icons/TrafficJam.png", href: "gameorbit/traffic-jam-rush-hour/index.html", badge: "new", emoji: "🎮" },
 
         { name: "Planet Shooter - Galactic Space Puzzle!", genre: "Arcade", icon: "assets/game-icons/PlanetShooter.png", href: "PlanetShooter/index.html", badge: "new", emoji: "🎮" },
 

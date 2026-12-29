@@ -223,7 +223,9 @@ function _executeSystemSync(hardSync = false) {
         targetDoc.body.appendChild(bottomAd);
     }
 
-    if (hardSync) {
+    // Keep an ad that has only just been requested, so it has time to load and be counted
+    const fresh = bottomAd && bottomAd.querySelector('iframe') && Date.now() - Number(bottomAd.dataset.at || 0) < 30000;
+    if (hardSync && !fresh) {
         console.log("🔄 Syncing UI components...");
         const sideBanner = targetDoc.getElementById('adsterra-banner');
         if (sideBanner) {
@@ -240,6 +242,7 @@ function _executeSystemSync(hardSync = false) {
     const bottomContainer = targetDoc.getElementById("bottom-ad");
     if (bottomContainer && !bottomContainer.dataset.loaded && !isExcludedPage) {
         bottomContainer.dataset.loaded = "true";
+        bottomContainer.dataset.at = Date.now();
         
         const iframe = targetDoc.createElement('iframe');
         iframe.style.width = "320px";
