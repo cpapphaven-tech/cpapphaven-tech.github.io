@@ -250,37 +250,22 @@ function _executeSystemSync(hardSync = false) {
         iframe.style.border = "none";
         iframe.style.overflow = "hidden";
         iframe.scrolling = "no";
+        iframe.loading = "eager";
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+
+        // Resolve ad-bottom.html relative to ads.js so it loads from the real site origin (not about:srcdoc)
+        let adsBase = "/";
+        try {
+            const adsScript = document.currentScript || Array.from(document.getElementsByTagName('script')).find(s => (s.getAttribute('src') || '').includes('ads.js'));
+            if (adsScript && adsScript.src) {
+                adsBase = new URL('.', adsScript.src).href;
+            } else if (targetWindow.location && targetWindow.location.origin && targetWindow.location.origin !== 'null') {
+                adsBase = targetWindow.location.origin + '/';
+            }
+        } catch (e) {}
+
+        iframe.src = adsBase + "ad-bottom.html";
         bottomContainer.appendChild(iframe);
-
-        const htmlContent = `
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-            </head>
-            <body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;overflow:hidden;">
-                <script>
-                    atOptions = {
-                        'key' : 'de617c07128b585ef939154460e6858f',
-                        'format' : 'iframe',
-                        'height' : 50,
-                        'width' : 320,
-                        'params' : {}
-                    };
-                </script>
-                <script src="https://www.highperformanceformat.com/de617c07128b585ef939154460e6858f/invoke.js"></script>
-            </body>
-            </html>
-        `;
-
-        if ('srcdoc' in iframe) {
-            iframe.srcdoc = htmlContent;
-        } else {
-            const doc = iframe.contentWindow.document;
-            doc.open();
-            doc.write(htmlContent);
-            doc.close();
-        }
     }
 
 }

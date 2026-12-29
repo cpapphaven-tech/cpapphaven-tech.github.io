@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Online Games at PlayMixGames - Play Now!</title>
 <meta name="description" content="Discover free online games, high-fidelity 3D web games. Instant play, no downloads. Play Stack 3D, Striker League and more at PlayMixGames.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="img/192.png">
 <link rel="canonical" href="https://playmixgames.in/"/>
 <link rel="alternate" hreflang="en" href="https://playmixgames.in/"/>
@@ -578,6 +579,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('caches' in window) {
     caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money') && !n.startsWith('pmg-habit')).forEach(n => caches.delete(n)));
   }
+  // Start bottom ad as soon as DOM is ready (don't wait for all images/fonts)
+  if (typeof prepSystem === 'function') prepSystem();
 });
 
 window.addEventListener('load', () => {
@@ -587,7 +590,6 @@ window.addEventListener('load', () => {
     if (fill) fill.style.width = '100%';
     setTimeout(() => loader.classList.add('hidden'), 300);
   }
-  // Activate Adsterra sticky bottom ad (ads.js is fully loaded by now)
   if (typeof prepSystem === 'function') prepSystem();
 });
 </script>

@@ -24,7 +24,7 @@
 
         // Set `true` only if playmixgames.in is proxied through Cloudflare
         // (avoids a 404 console warning on pure GitHub Pages hosting).
-        ENABLE_CLOUDFLARE_TRACE: false,
+        ENABLE_CLOUDFLARE_TRACE: true,
 
         // Storage & cookie settings
         STORAGE_KEY: 'pmg_consent',

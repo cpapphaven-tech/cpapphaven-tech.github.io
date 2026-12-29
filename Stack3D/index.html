@@ -195,6 +195,7 @@
         }
     </style>
 
+    <script defer src="../ads.js"></script>
     <script defer src="../sidebar.js"></script>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -282,6 +283,9 @@
 
             const loader = document.getElementById('pmg-loader');
             const start = Date.now();
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof prepSystem === 'function') prepSystem();
+            });
             frame.onload = function () {
                 const delay = Math.max(1000 - (Date.now() - start), 200);
                 setTimeout(() => {
