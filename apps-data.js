@@ -164,5 +164,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #312e81 0%, #5b21b6 52%, #0f766e 100%)',
     accent: '#a78bfa',
     features: ['Daily goals', 'Streaks & calendar', 'Export Excel & CSV', 'Works offline']
+  },
+  {
+    id: 'collage-maker',
+    description: "Free photo collage maker in your browser. Combine up to 9 photos in grid layouts, adjust borders and colours, add a caption and save a high-resolution picture. Photos are not uploaded. No watermark.",
+    name: 'Collage Maker – Photo Grid',
+    shortName: 'Collage Maker',
+    tagline: 'Combine up to 9 photos into one picture. Layouts, borders, captions, no watermark.',
+    genre: 'Photo & Video',
+    icon: 'CollageMaker/icon.svg',
+    emoji: '🖼️',
+    href: 'CollageMaker/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #831843 0%, #9d174d 52%, #581c87 100%)',
+    accent: '#f472b6',
+    features: ['Up to 9 photos', 'Grid layouts', 'Captions & borders', 'No watermark']
   }
 ];

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Collage Maker – Free Online Collage, No Sign-Up | PlayMixGames</title>
+<meta name="description" content="Free photo collage maker in your browser. Put up to 9 photos into grid layouts, adjust borders and colours, add text and save the picture. Your photos are not uploaded. No sign-in, no watermark.">
+<link rel="canonical" href="https://playmixgames.in/CollageMaker/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root { --bg:#15101a; --surface:#221a2b; --surface2:#30253c; --border:#43344f; --text:#f7f1fa; --muted:#b9a8c4; --acc:#f472b6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; border-radius: 10px; background: var(--surface2); padding: 8px 12px; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--acc); color: #3b0a24; font-weight: 700; }
+button.on { outline: 2px solid var(--acc); }
+[hidden] { display: none !important; }
+.app-shell { max-width: 620px; margin: 0 auto; padding: 0 12px 130px; }
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: calc(280px + max(0px, (100% - 900px) / 2)); }
+  html body.pmg-sidebar-open #bottom-ad, html body.pmg-sidebar-open .actions { left: calc(50% + 140px) !important; }
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+header a { color: var(--muted); text-decoration: none; font-size: .82rem; }
+h1 { font-size: 1rem; margin: 0; }
+.pill { font-size: .72rem; color: #86efac; }
+#stage { display: flex; justify-content: center; }
+#canvas { display: block; touch-action: none; border-radius: 6px; max-width: 100%; }
+.empty { border: 1px dashed var(--border); border-radius: 16px; padding: 34px 16px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--text); font-size: 1.1rem; }
+.empty button { margin-top: 14px; padding: 12px 20px; }
+.tools { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px; }
+.tools button { flex: 0 0 auto; font-size: .84rem; }
+.hint { text-align: center; color: var(--muted); font-size: .78rem; margin: 6px 0; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-top: 8px; }
+#layouts button { flex: 0 0 52px; height: 52px; padding: 5px; }
+#layouts svg { width: 100%; height: 100%; fill: var(--muted); }
+#layouts button.on svg { fill: var(--acc); }
+label { display: flex; align-items: center; gap: 10px; font-size: .84rem; margin: 6px 0; }
+label span { width: 68px; flex: none; color: var(--muted); }
+input[type=range] { flex: 1; accent-color: var(--acc); min-width: 0; }
+input[type=text] { width: 100%; font-size: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatches button, .swatches input { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid var(--border); }
+.about { color: var(--muted); font-size: .84rem; margin-top: 20px; }
+.about h2 { font-size: .95rem; color: var(--text); }
+.actions { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 20; width: 100%; max-width: 620px; display: flex; gap: 8px; padding: 8px 12px 62px; background: var(--bg); }
+.actions button { flex: 1; }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 80; background: #1e293b; border-radius: 999px; padding: 8px 14px; font-size: .84rem; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <a href="../index.html">← PlayMixGames</a>
+    <h1>Collage Maker</h1>
+    <span class="pill">🔒 Photos stay on your device</span>
+  </header>
+
+  <main>
+    <div id="empty" class="empty">
+      <b>Make a photo collage</b>
+      Choose 1 to 9 photos. No sign-up, no watermark.<br>
+      <button class="primary" type="button" data-pick>🖼️ Choose photos</button>
+    </div>
+
+    <div id="editor" hidden>
+      <div id="stage"><canvas id="canvas" aria-label="Collage preview"></canvas></div>
+      <p id="hint" class="hint">Tap a photo to edit it. Drag to move it.</p>
+      <div id="photo-tools" class="tools" hidden>
+        <button id="zoom-in" type="button">➕ Zoom</button>
+        <button id="zoom-out" type="button">➖ Zoom</button>
+        <button id="rotate" type="button">⟳ Rotate</button>
+        <button id="flip" type="button">⇋ Mirror</button>
+        <button id="swap" type="button">⇄ Swap</button>
+        <button id="replace" type="button">🖼️ Replace</button>
+        <button id="remove" type="button">🗑 Remove</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" data-panel="layout" class="on">▦ Layout</button>
+        <button type="button" data-panel="style">🎨 Style</button>
+        <button type="button" data-panel="text">🔤 Text</button>
+      </div>
+      <div class="panel" id="panel-layout">
+        <div id="layouts" class="tools"></div>
+        <div id="ratios" class="tools"></div>
+      </div>
+      <div class="panel" id="panel-style" hidden>
+        <label><span>Border</span><input id="space" type="range" min="0" max="60" value="16"></label>
+        <label><span>Corners</span><input id="radius" type="range" min="0" max="100" value="12"></label>
+        <div id="colors" class="swatches"><input id="custom-color" type="color" value="#ffffff" aria-label="Any background colour"></div>
+      </div>
+      <div class="panel" id="panel-text" hidden>
+        <input id="text" type="text" maxlength="60" placeholder="Type a caption, e.g. Happy Birthday" aria-label="Caption">
+        <label><span>Size</span><input id="text-size" type="range" min="3" max="14" value="7"></label>
+        <div id="text-pos" class="tools"></div>
+      </div>
+    </div>
+
+    <section class="about">
+      <h2>Free online photo collage maker</h2>
+      <p>Join photos into one picture for birthdays, trips, weddings, before-and-after shots and social media. Pick a layout and shape, change the border and background colour, add a caption and save a high-resolution JPG. Your photos are processed in your browser and are not uploaded.</p>
+    </section>
+  </main>
+</div>
+
+<div id="actions" class="actions" hidden>
+  <button id="add" type="button">＋ Add photos</button>
+  <button id="share" type="button" hidden>↗ Share</button>
+  <button id="save" class="primary" type="button">⬇ Save</button>
+</div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
