@@ -28,6 +28,8 @@
     return Math.max(2, Math.round(words / 180));
   };
 
+  const posterOf = (s) => `posters/${s.id}.${s.poster || 'svg'}`;
+
   function applyTheme() {
     const t = THEMES[themeIdx % THEMES.length];
     document.body.dataset.theme = t.id;
@@ -141,7 +143,7 @@
     const btnText = typeof savedCh === 'number' ? `Continue Ch ${savedCh + 1} →` : 'Read Free →';
     $('featured').hidden = false;
     $('featured').innerHTML =
-      `<img src="posters/${feat.id}.svg" alt="">` +
+      `<img src="${posterOf(feat)}" alt="">` +
       `<div class="feat-body">` +
       `<span class="feat-tag">★ Featured ${cat.name} · ${feat.chapters.length} Chapters</span>` +
       `<b>${feat.title}</b>` +
@@ -187,9 +189,9 @@
     const progBadge = typeof savedCh === 'number' ? `<span class="badge prog">Ch ${savedCh + 1}/${s.chapters.length}</span>` : '';
     const favBadge = favorites.has(s.id) ? `<span class="badge fav">❤️</span>` : '';
     b.title = `${s.title} — ${s.about}`;
-    b.innerHTML = `<div class="poster-wrap"><img src="posters/${s.id}.svg" alt="" loading="lazy">${favBadge}${progBadge}</div>` +
+    b.innerHTML = `<div class="poster-wrap"><img src="${posterOf(s)}" alt="" loading="lazy">${favBadge}${progBadge}</div>` +
       `<b>${s.title}</b>` +
-      `<small>${s.chapters.length} ch · ~${estimateMins(s)}m</small>`;
+      `<small>${s.chapters.length} ${s.comic ? 'episodes' : 'ch'} · ~${estimateMins(s)}m</small>`;
     b.onclick = () => read(s.id, typeof savedCh === 'number' ? savedCh : 0);
     return b;
   }
@@ -235,10 +237,12 @@
     const chTitle = story.chapterTitles?.[chapter] ? ` · ${story.chapterTitles[chapter]}` : '';
     $('title').textContent = story.title;
     $('reader-about').textContent = story.about;
-    $('poster').src = `posters/${story.id}.svg`;
+    $('poster').src = posterOf(story);
     $('poster').alt = `Poster for ${story.title}`;
-    $('poster').hidden = false;
-    $('chapter').textContent = `${cat.icon} ${cat.name} · Chapter ${chapter + 1} of ${story.chapters.length}${chTitle}`;
+    $('poster').hidden = !!story.comic; // comics go straight to the pictures
+    $('text').classList.toggle('comic', !!story.comic);
+    const part = story.comic ? 'Episode' : 'Chapter', short = story.comic ? 'Ep' : 'Ch';
+    $('chapter').textContent = `${cat.icon} ${cat.name} · ${part} ${chapter + 1} of ${story.chapters.length}${chTitle}`;
     updateFavBtn();
 
     const nav = $('chapters-nav');
@@ -246,8 +250,8 @@
       const p = document.createElement('button');
       p.type = 'button';
       p.className = 'ch-pill' + (i === chapter ? ' active' : '');
-      p.textContent = `Ch ${i + 1}`;
-      p.title = story.chapterTitles?.[i] || `Chapter ${i + 1}`;
+      p.textContent = `${short} ${i + 1}`;
+      p.title = story.chapterTitles?.[i] || `${part} ${i + 1}`;
       p.onclick = () => read(story.id, i);
       return p;
     }));
@@ -257,6 +261,13 @@
     $('text').replaceChildren(...story.chapters[chapter].map((t, i) => {
       const p = document.createElement('p');
       p.textContent = t;
+      if (story.comic) { // picture above, words below
+        const img = document.createElement('img');
+        img.src = `comics/${story.id}-${chapter + 1}-${i + 1}.webp`;
+        img.width = 720; img.height = 540; img.alt = '';
+        img.loading = i < 2 ? 'eager' : 'lazy';
+        p.prepend(img);
+      }
       p.onclick = () => {
         line = i;
         if (speaking) speak();
@@ -270,7 +281,7 @@
     $('prev').disabled = chapter === 0;
     const isLast = chapter === story.chapters.length - 1;
     $('next').disabled = false;
-    $('next').textContent = isLast ? 'Back to Library' : `Next: Ch ${chapter + 2} →`;
+    $('next').textContent = isLast ? 'Back to Library' : `Next: ${short} ${chapter + 2} →`;
     $('next').onclick = isLast ? home : () => read(story.id, chapter + 1);
     renderUpNext(isLast);
 

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Story Library — Free Stories to Read or Listen | PlayMixGames</title>
-<meta name="description" content="Free multi-chapter fiction library across Romance, Mystery, Sci-Fi, Adventure, Cozy, and Folklore. No coins or paywalls. Read or listen with Aria voice.">
+<title>Story Library — Free Stories and Comics to Read | PlayMixGames</title>
+<meta name="description" content="Free multi-chapter fiction library with original comics, Romance, Mystery, Sci-Fi, Adventure, Cozy, and Folklore. No coins or paywalls. Read or listen with Aria voice.">
 <script>if (window.name === 'pmg-books') document.documentElement.classList.add('embed'); /* shown inside the home page Books tab */</script>
 <script type="module" src="../analytics.js"></script>
 <script defer src="../ads.js"></script>
 <script defer src="stories.js"></script>
+<script defer src="comics.js?v=20261230"></script>
 <script defer src="audio/manifest.js"></script>
-<script defer src="app.js?v=20261227"></script>
+<script defer src="app.js?v=20261230"></script>
 <style>
 :root {
   --bg: #17111a;
@@ -117,6 +118,9 @@ button:disabled { opacity: .35; cursor: default; transform: none; }
 /* Player sits above the 50px banner, with a gap so ads are not tapped by mistake. */
 #player { position: fixed; left: 0; right: 0; bottom: 50px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 8px 12px; background: var(--bg); border-top: 1px solid var(--border); z-index: 10; }
 #player button { padding: 8px 11px; font-size: .88rem; }
+#text.comic p { font-family: system-ui, -apple-system, sans-serif; font-size: calc(var(--size, 19px) - 2px); line-height: 1.45; background: var(--surface); border-radius: 12px; padding: 0 0 10px; margin-bottom: 14px; overflow: hidden; text-align: center; font-weight: 600; text-wrap: balance; }
+#text.comic img { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+#text.comic p.speaking { outline: 3px solid var(--accent); background: var(--speak-bg); }
 #player[hidden], section[hidden] { display: none; }
 #bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 10; }
 [hidden] { display: none !important; }

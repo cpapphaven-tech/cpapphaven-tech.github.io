@@ -35,6 +35,11 @@ def read_paragraphs():
         for literal in re.findall(r"""'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*\"""", block):
             text = re.sub(r"\\(.)", r"\1", literal[1:-1])
             lines[clip_id(text)] = text
+    comics = HERE / "comics.js"
+    if comics.exists():  # comic lines are written one per line in double quotes
+        for literal in re.findall(r'^      (".*"),$', comics.read_text(encoding="utf-8"), re.M):
+            text = json.loads(literal)
+            lines[clip_id(text)] = text
     return lines
 
 
