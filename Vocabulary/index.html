@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Vocabulary – Learn Words Daily | PlayMixGames</title>
+  <meta name="description" content="Grow your English vocabulary one word at a time. Learn a daily word, review with quick quizzes, explore the dictionary and save favorites. Free in your browser.">
+  <link rel="canonical" href="https://playmixgames.in/Vocabulary/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vocabulary – Learn Words Daily">
+  <meta property="og:description" content="Learn a new English word every day with examples, pronunciation, quick quizzes and saved words.">
+  <meta property="og:url" content="https://playmixgames.in/Vocabulary/index.html">
+  <meta property="og:image" content="https://playmixgames.in/Vocabulary/icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vocabulary – Learn Words Daily","url":"https://playmixgames.in/Vocabulary/index.html","image":"https://playmixgames.in/Vocabulary/icon.svg","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PlayMixGames","url":"https://playmixgames.in"}}</script>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+  <script type="module" src="../analytics.js"></script>
+  <script defer src="../ads.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111827;
+      --surface: #1b2638;
+      --surface-raised: #243248;
+      --border: rgba(209, 224, 255, .13);
+      --text: #f5f7fb;
+      --muted: #aab8ca;
+      --accent: #6ee7c8;
+      --accent-ink: #092d27;
+      --blue: #93b4ff;
+      --good: #6ee7a8;
+      --bad: #ff9aab;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -18%, #254459 0, var(--bg) 43rem);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .shell { width: min(100% - 32px, 720px); min-height: 100vh; margin: 0 auto; padding: 18px 0 100px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: .91rem; font-weight: 800; }
+    .brand img { width: 36px; height: 36px; border-radius: 12px; }
+    .brand small { display: block; color: var(--muted); font-size: .66rem; font-weight: 650; }
+    .intro { padding: 36px 0 20px; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: .74rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 7px 0 5px; font-size: clamp(2rem, 8vw, 3.1rem); letter-spacing: -.055em; line-height: 1.08; }
+    .intro p { margin: 0; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 4px 0 18px; }
+    .stat { padding: 11px; border: 1px solid var(--border); border-radius: 15px; background: rgba(27,38,56,.82); text-align: center; }
+    .stat strong { display: block; color: var(--accent); font-size: 1.28rem; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: .76rem; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 17px; padding: 5px; border: 1px solid var(--border); border-radius: 15px; background: rgba(17,24,39,.76); }
+    .tab, .secondary, .action, .answer, .word-save {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text);
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .tab { min-height: 42px; border-color: transparent; background: transparent; font-size: .9rem; font-weight: 750; }
+    .tab[aria-selected="true"] { border-color: var(--border); background: var(--surface-raised); color: var(--accent); }
+    .panel h2 { margin: 0; font-size: 1.15rem; }
+    .muted, .section-head p { color: var(--muted); font-size: .87rem; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin: 19px 0 11px; }
+    .section-head p { margin: 3px 0 0; }
+    .word-hero { position: relative; overflow: hidden; padding: clamp(20px, 6vw, 30px); border: 1px solid rgba(110,231,200,.22); border-radius: 22px; background: linear-gradient(135deg,#164e48,#234d69 60%,#29396a); box-shadow: 0 20px 55px rgba(0,0,0,.2); }
+    .word-hero::after { position: absolute; right: 12px; bottom: -40px; content: "Aa"; color: rgba(255,255,255,.07); font: 900 145px/1 Georgia,serif; pointer-events: none; }
+    .word-hero > * { position: relative; z-index: 1; }
+    .word-tag { display: inline-flex; min-height: 26px; align-items: center; padding: 3px 10px; border: 1px solid rgba(110,231,200,.32); border-radius: 99px; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .word-title { margin: 15px 0 0; font: 750 clamp(2.1rem, 9vw, 3.5rem)/1 Georgia,serif; letter-spacing: -.04em; }
+    .pronunciation { margin: 8px 0 12px; color: #c7d7e8; font-size: .95rem; }
+    .pronunciation em { margin-right: 7px; color: var(--accent); font-style: normal; }
+    .definition { max-width: 570px; margin: 0 0 10px; font-size: 1.04rem; }
+    .example { max-width: 570px; margin: 0; color: #d3deeb; font: italic 1rem/1.55 Georgia,serif; }
+    .word-meta { margin-top: 12px; color: #b7c8dc; font-size: .76rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .action, .secondary { min-height: 42px; padding: 8px 13px; font-weight: 750; }
+    .action:hover, .secondary:hover, .word-save:hover { border-color: rgba(110,231,200,.45); background: var(--surface-raised); }
+    .primary { min-height: 45px; padding: 9px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 850; }
+    .primary:hover { filter: brightness(1.05); }
+    .daily-preview { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+    .preview-card { padding: 11px 8px; border: 1px solid var(--border); border-radius: 13px; background: rgba(27,38,56,.76); text-align: center; }
+    .preview-card strong { display: block; overflow: hidden; font-family: Georgia,serif; font-size: .94rem; text-overflow: ellipsis; }
+    .preview-card span { color: var(--muted); font-size: .7rem; }
+    .lesson { padding: 18px; border: 1px solid var(--border); border-radius: 19px; background: var(--surface); }
+    .lesson-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .82rem; }
+    .track { height: 7px; overflow: hidden; margin: 11px 0 20px; border-radius: 9px; background: var(--surface-raised); }
+    .track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--accent),var(--blue)); transition: width .2s; }
+    .question { margin: 18px 0 4px; color: var(--muted); font-size: .86rem; }
+    .quiz-word { margin: 0 0 18px; font: 750 clamp(1.8rem, 7vw, 2.5rem)/1.1 Georgia,serif; }
+    .answers { display: grid; gap: 8px; }
+    .answer { min-height: 48px; padding: 10px 13px; text-align: left; }
+    .answer:hover { border-color: rgba(110,231,200,.48); background: var(--surface-raised); }
+    .answer.good { border-color: var(--good); color: var(--good); }
+    .answer.bad { border-color: var(--bad); color: var(--bad); }
+    .feedback { min-height: 24px; margin: 12px 0 0; font-weight: 750; }
+    .feedback.good { color: var(--good); } .feedback.bad { color: var(--bad); }
+    .lesson-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .search-row { display: grid; grid-template-columns: 1fr 170px; gap: 8px; margin-bottom: 12px; }
+    input, select { min-width: 0; min-height: 43px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); }
+    .word-list { display: grid; gap: 8px; }
+    .word-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
+    .word-row h3 { margin: 0; font: 750 1.12rem/1.25 Georgia,serif; }
+    .word-row p { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
+    .word-row .mini-example { color: #d0d9e7; font-style: italic; }
+    .word-save { flex: none; min-height: 37px; padding: 5px 10px; color: var(--accent); }
+    .empty { padding: 20px; border: 1px dashed var(--border); border-radius: 14px; color: var(--muted); text-align: center; }
+    .progress-card { padding: 17px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); }
+    .progress-line { display: grid; grid-template-columns: 105px 1fr 40px; align-items: center; gap: 8px; margin: 13px 0; font-size: .85rem; }
+    .bar { height: 9px; overflow: hidden; border-radius: 9px; background: var(--surface-raised); }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--accent),var(--blue)); }
+    .note { margin: 17px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 13px; color: var(--muted); font-size: .8rem; }
+    .footer { margin-top: 25px; text-align: center; font-size: .84rem; }
+    .footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    #status { min-height: 23px; margin: 10px 0 0; color: var(--accent); text-align: center; font-size: .84rem; }
+    #bottom-ad { position: fixed; z-index: 20; bottom: 0; left: 50%; display: flex; width: 100%; min-height: 50px; justify-content: center; transform: translateX(-50%); background: var(--bg); }
+    @media (min-width: 761px) {
+      body.pmg-sidebar-open .shell { margin-left: calc(280px + (100% - 280px - 720px) / 2); margin-right: 0; }
+      html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+    }
+    @media (max-width: 500px) {
+      .shell { width: min(100% - 24px, 720px); padding-top: 12px; }
+      .intro { padding-top: 29px; }
+      .daily-preview { gap: 5px; }
+      .preview-card { padding: 9px 3px; }
+      .preview-card strong { font-size: .82rem; }
+      .search-row { grid-template-columns: 1fr; }
+      .progress-line { grid-template-columns: 90px 1fr 35px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../index.html?tab=apps">← Apps</a>
+      <div class="brand"><img src="icon.svg" alt=""><span>Vocabulary<small>by PlayMixGames</small></span></div>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">A little learning, every day</div>
+      <h1 id="page-title">Grow your vocabulary.</h1>
+      <p>Discover a word, hear it aloud, and make it yours.</p>
+    </section>
+    <div class="stats" aria-label="Your vocabulary progress">
+      <div class="stat"><strong id="streak">0</strong><span>day streak 🔥</span></div>
+      <div class="stat"><strong id="mastered">0</strong><span>words learned</span></div>
+      <div class="stat"><strong id="accuracy">—</strong><span>quiz accuracy</span></div>
+    </div>
+    <nav class="tabs" aria-label="Vocabulary sections">
+      <button class="tab" type="button" data-tab="learn" aria-selected="true">Today</button>
+      <button class="tab" type="button" data-tab="dictionary" aria-selected="false">Dictionary</button>
+      <button class="tab" type="button" data-tab="saved" aria-selected="false">Saved</button>
+      <button class="tab" type="button" data-tab="progress" aria-selected="false">Progress</button>
+    </nav>
+    <section class="panel" data-panel="learn">
+      <article class="word-hero" aria-labelledby="word-of-day">
+        <span class="word-tag">WORD OF THE DAY</span>
+        <h2 id="word-of-day" class="word-title"></h2>
+        <p id="word-pronunciation" class="pronunciation"></p>
+        <p id="word-definition" class="definition"></p>
+        <p id="word-example" class="example"></p>
+        <p id="word-meta" class="word-meta"></p>
+        <div class="actions">
+          <button id="speak-word" class="action" type="button">🔊 Hear it</button>
+          <button id="save-word" class="action" type="button" aria-pressed="false">♡ Save word</button>
+          <button id="daily-quiz" class="primary" type="button">Start today’s 5-word quiz →</button>
+        </div>
+      </article>
+      <div class="section-head"><div><h2>Today’s practice set</h2><p>Five useful words, one quick review.</p></div></div>
+      <div id="daily-preview" class="daily-preview"></div>
+      <p class="note">Word meanings and example sentences are original study content created for PlayMixGames. Your favorites and progress stay in this browser.</p>
+    </section>
+    <section class="panel" data-panel="dictionary" hidden>
+      <div class="section-head"><div><h2>Explore the words</h2><p>Search definitions, examples, or word names.</p></div></div>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search vocabulary…" aria-label="Search vocabulary">
+        <select id="category" aria-label="Filter by category"><option value="all">All categories</option></select>
+      </div>
+      <div id="word-list" class="word-list"></div>
+    </section>
+    <section class="panel" data-panel="saved" hidden>
+      <div class="section-head"><div><h2>Your saved words</h2><p>Keep useful words close for another look.</p></div></div>
+      <div id="saved-list" class="word-list"></div>
+    </section>
+    <section class="panel" data-panel="progress" hidden>
+      <div class="section-head"><div><h2>Your progress</h2><p>Keep showing up, one word at a time.</p></div></div>
+      <div class="progress-card">
+        <div class="progress-line"><span>Words learned</span><div class="bar"><i id="words-bar"></i></div><b id="words-count">0</b></div>
+        <div class="progress-line"><span>Quiz answers</span><div class="bar"><i id="answers-bar"></i></div><b id="answers-count">0</b></div>
+        <div class="progress-line"><span>Correct</span><div class="bar"><i id="correct-bar"></i></div><b id="correct-count">0</b></div>
+      </div>
+      <button id="reset-progress" class="secondary" type="button" style="margin-top:14px">Reset my progress</button>
+      <p class="note">Progress is stored on this device only. It isn’t a formal vocabulary assessment.</p>
+    </section>
+    <section class="panel" data-panel="quiz" hidden>
+      <div id="quiz-card" class="lesson">
+        <div class="lesson-top"><span id="quiz-mode">DAILY REVIEW</span><span id="quiz-count"></span></div>
+        <div class="track"><i id="quiz-progress"></i></div>
+        <p class="question">What does this word mean?</p>
+        <h2 id="quiz-word" class="quiz-word"></h2>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="lesson-bottom">
+          <button id="quiz-say" class="secondary" type="button">🔊 Hear word</button>
+          <button id="quiz-next" class="primary" type="button" hidden>Continue →</button>
+        </div>
+      </div>
+      <div id="quiz-done" class="lesson" hidden>
+        <h2>Great practice! ✨</h2>
+        <p id="quiz-summary" class="muted"></p>
+        <button id="back-to-today" class="primary" type="button">Back to today</button>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <footer class="footer"><a href="../index.html?tab=apps">Explore more free apps at PlayMixGames</a></footer>
+  </main>
+  <div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+  <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

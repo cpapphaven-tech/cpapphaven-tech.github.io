@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'vocabulary',
+    description: 'Free daily English vocabulary builder. Learn a new word with a definition, pronunciation and example, review with quick quizzes, search the dictionary, and save favorites. Progress stays in your browser.',
+    name: 'Vocabulary – Learn Words Daily',
+    shortName: 'Vocabulary',
+    tagline: 'A new word, a clear example, and a quick daily review.',
+    genre: 'Education',
+    icon: 'Vocabulary/icon.svg',
+    emoji: '📖',
+    href: 'Vocabulary/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #0f766e 0%, #2563a5 58%, #1d4ed8 100%)',
+    accent: '#6ee7c8',
+    features: ['Word of the day', 'Pronunciation & examples', 'Quick quizzes', 'Saved words']
+  },
+  {
     id: 'lingo-ai',
     description: 'Free language practice for English, Hindi, Spanish, French, German, Italian and Japanese. Learn everyday phrases with quick translation lessons, guided conversation prompts, device speech tools and progress tracking. Your stats stay in your browser.',
     name: 'Lingo AI – Language Learning & Speaking Practice',
