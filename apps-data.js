@@ -244,5 +244,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #9f1239 100%)',
     accent: '#fb923c',
     features: ['Colour pencil & sketch', 'Anime, vivid & vintage', 'Crop & captions', 'No watermark']
+  },
+  {
+    id: 'daily-crossword',
+    description: "Free daily crossword puzzle in the style of the old newspaper page. A new small and large puzzle for every date, with check, reveal, print and past puzzles. Works offline.",
+    name: 'Daily Crossword – Newspaper Puzzle',
+    shortName: 'Crossword',
+    tagline: 'A fresh newspaper-style crossword every day.',
+    genre: 'Word Puzzle',
+    icon: 'Crossword/icon.svg',
+    emoji: '✏️',
+    href: 'Crossword/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #57534e 0%, #78716c 52%, #292524 100%)',
+    accent: '#d6d3d1',
+    features: ['New puzzle daily', 'Newspaper style', 'Print or play', 'Works offline']
   }
 ];

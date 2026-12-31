@@ -200,7 +200,7 @@
 
 <!-- Scripts -->
 <script src="games-data.js?v=20261229_02"></script>
-<script src="apps-data.js?v=20261231_03"></script>
+<script src="apps-data.js?v=20261231_04"></script>
 <script>
 // ═══════════════════════════════════════════════════
 //  App Store UI Renderer
@@ -567,10 +567,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cache buster for old service workers
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => regs.filter(r => !r.scope.includes('/ExpenseTracker/') && !r.scope.includes('/HabitTracker/') && !r.scope.includes('/CollageMaker/') && !r.scope.includes('/VideoEditor/') && !r.scope.includes('/ToonMaker/')).forEach(r => r.unregister()));
+    navigator.serviceWorker.getRegistrations().then(regs => regs.filter(r => !r.scope.includes('/ExpenseTracker/') && !r.scope.includes('/HabitTracker/') && !r.scope.includes('/CollageMaker/') && !r.scope.includes('/VideoEditor/') && !r.scope.includes('/ToonMaker/') && !r.scope.includes('/Crossword/')).forEach(r => r.unregister()));
   }
   if ('caches' in window) {
-    caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money') && !n.startsWith('pmg-habit') && !n.startsWith('pmg-collage') && !n.startsWith('pmg-video') && !n.startsWith('pmg-toon')).forEach(n => caches.delete(n)));
+    caches.keys().then(names => names.filter(n => !n.startsWith('pmg-money') && !n.startsWith('pmg-habit') && !n.startsWith('pmg-collage') && !n.startsWith('pmg-video') && !n.startsWith('pmg-toon') && !n.startsWith('pmg-crossword')).forEach(n => caches.delete(n)));
   }
   // Start bottom ad as soon as DOM is ready (don't wait for all images/fonts)
   if (typeof prepSystem === 'function') prepSystem();

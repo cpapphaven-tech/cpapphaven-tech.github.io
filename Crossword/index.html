@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Crossword – Free Newspaper Style Crossword Puzzle | PlayMixGames</title>
+<meta name="description" content="Free daily crossword puzzle in the style of the old newspaper page. A new small and large crossword for every date, with check, reveal, print and past puzzles. No sign-up. Works offline after the first visit.">
+<link rel="canonical" href="https://playmixgames.in/Crossword/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="words.js?v=1"></script>
+<script defer src="puzzle.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+<style>
+:root { --paper:#f4ecd9; --ink:#1d1a16; --soft:#6b6255; --rule:#2b2620; --mark:#f6d776; --line:#cfe0ea; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.4 Georgia, "Times New Roman", serif;
+  background-image: repeating-linear-gradient(0deg, rgba(90,70,40,.035) 0 1px, transparent 1px 3px); }
+button, select { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 6px 9px; cursor: pointer; }
+button.on { background: var(--ink); color: var(--paper); }
+[hidden] { display: none !important; }
+.page { max-width: 980px; margin: 0 auto; padding: 0 10px 260px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: .85rem; }
+.top a { color: var(--ink); }
+.masthead { text-align: center; border-top: 4px double var(--rule); border-bottom: 4px double var(--rule); padding: 4px 0; }
+.masthead h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 2.8rem); letter-spacing: .01em; line-height: 1.1; }
+.dateline { display: flex; justify-content: space-between; font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; border-top: 1px solid var(--rule); padding-top: 3px; margin-top: 3px; }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0; font-size: .82rem; }
+.tools select { max-width: 130px; }
+.layout { display: grid; gap: 14px; }
+@media (min-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 460px) 1fr; align-items: start; }
+  .page { padding-bottom: 90px; }
+}
+#grid { display: grid; gap: 1px; background: var(--rule); border: 3px solid var(--rule); width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 1; }
+.cell { position: relative; background: #fffdf6; padding: 0; border: 0; border-radius: 0; font-weight: 700; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; line-height: 1; user-select: none; }
+.cell.block { background: var(--rule); cursor: default; }
+.cell small { position: absolute; top: 1px; left: 2px; font-size: clamp(7px, 1.9vw, 10px); font-weight: 400; }
+.cell.in { background: var(--line); }
+.cell.cur { background: var(--mark); }
+.cell.wrong span { color: #b3261e; text-decoration: line-through; }
+.cell.given span { color: #1d5c96; }
+.current { display: flex; align-items: center; gap: 6px; margin: 8px auto 0; max-width: 460px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 5px 0; }
+.current p { flex: 1; margin: 0; text-align: center; }
+.current button { border: 0; font-size: 1.3rem; padding: 0 12px; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.clues h2 { margin: 0 0 4px; font-size: 1rem; text-transform: uppercase; border-bottom: 2px solid var(--rule); }
+.clues ol { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
+.clues li { padding: 3px 2px; border-bottom: 1px dotted #b5a98f; cursor: pointer; }
+.clues li.cur { background: var(--mark); }
+.clues li.done { color: var(--soft); text-decoration: line-through; }
+#message { text-align: center; font-weight: 700; margin: 8px 0 0; }
+.about { grid-column: 1 / -1; border-top: 1px solid var(--rule); margin-top: 8px; font-size: .9rem; color: var(--soft); }
+.about h2 { font-size: 1rem; color: var(--ink); }
+#dock { position: fixed; left: 0; right: 0; bottom: 66px; z-index: 30; background: #e6dcc3; border-top: 2px solid var(--rule); padding: 0 3px 3px; }
+#dock .current { border: 0; margin: 0 auto; padding: 2px 0; min-height: 38px; font-size: .9rem; line-height: 1.2; }
+#keys div { display: flex; justify-content: center; gap: 3px; margin: 2px auto; max-width: 560px; }
+#keys button { flex: 1; min-width: 0; padding: 0; height: clamp(31px, 5.6dvh, 42px); background: #fffdf6; font-size: 1.05rem; font-weight: 700; }
+#keys button.wide { flex: 1.6; }
+@media (max-width: 819px) {
+  .tools { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: 6px 0; }
+  .tools > * { flex: none; }
+  /* the grid shrinks so that it stays above the keyboard */
+  #grid { max-width: min(460px, max(190px, calc(100dvh - 378px))); }
+}
+@media (min-width: 820px) {
+  #keys { display: none; }
+  #grid { max-width: min(460px, max(280px, calc(100dvh - 330px))); }
+  .layout > div:first-child .current { max-width: 460px; }
+  #dock { position: static; background: none; border: 0; padding: 0; }
+  #dock .current { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 8px; font-size: 1rem; }
+  body.pmg-sidebar-open .page { margin-left: calc(280px + max(0px, (100% - 1260px) / 2)); margin-right: 0; max-width: min(980px, calc(100% - 280px)); }
+  html body.pmg-sidebar-open #bottom-ad { left: 280px; }
+}
+#bottom-ad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--paper); }
+@media print {
+  body > :not(.page), .top, .tools, #dock, .about, #message { display: none !important; }
+  body { background: #fff; }
+  .page { padding: 0; margin: 0 auto !important; max-width: none !important; }
+  .masthead { margin: 0 !important; }
+  .layout { display: block; }
+  #grid { max-width: 120mm; margin: 4mm auto; }
+  .cell { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cell.block { background: #000 !important; }
+  .cell span { visibility: hidden; }
+  .clues li { break-inside: avoid; font-size: 9pt; text-decoration: none !important; color: #000 !important; background: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><a href="../index.html?tab=apps">← PlayMixGames</a><span id="streak"></span></div>
+  <div class="masthead">
+    <h1>The Daily Crossword</h1>
+    <div class="dateline"><span id="date"></span><span id="time">0:00</span></div>
+  </div>
+  <div class="tools">
+    <button type="button" data-size="9">Small</button>
+    <button type="button" data-size="13">Large</button>
+    <select id="day" aria-label="Choose a date"></select>
+    <button id="check" type="button">Check</button>
+    <button id="hint" type="button">Reveal letter</button>
+    <button id="solve" type="button">Reveal all</button>
+    <button id="clear" type="button">Clear</button>
+    <button id="print" type="button">Print</button>
+  </div>
+
+  <main class="layout">
+    <div>
+      <div id="grid" role="grid" aria-label="Crossword grid"></div>
+      <div id="dock">
+      <div class="current">
+        <button id="prev" type="button" aria-label="Previous clue">‹</button>
+        <p id="clue" aria-live="polite"></p>
+        <button id="next" type="button" aria-label="Next clue">›</button>
+      </div>
+        <div id="keys" aria-label="Keyboard"></div>
+      </div>
+      <p id="message" role="status"></p>
+    </div>
+    <div class="clues">
+      <section><h2>Across</h2><ol id="across"></ol></section>
+      <section><h2>Down</h2><ol id="down"></ol></section>
+    </div>
+    <section class="about">
+      <h2>A free crossword like the one in your newspaper</h2>
+      <p>A new small and large crossword appears for every date. Tap a square or a clue, then type. Tap the same square again to switch between across and down. You can check your letters, reveal a letter, print the puzzle to solve with a pen, or go back to puzzles from the last 30 days. Your progress is saved on this device.</p>
+    </section>
+  </main>
+</div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

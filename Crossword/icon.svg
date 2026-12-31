@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Daily Crossword">
+  <rect width="200" height="200" rx="42" fill="#f3ead6"/>
+  <g stroke="#1d1a16" stroke-width="5" fill="#fffdf6">
+    <path d="M34 34h44v44H34zM78 34h44v44H78zM122 34h44v44h-44zM78 78h44v44H78zM34 122h44v44H34zM78 122h44v44H78zM122 122h44v44h-44z"/>
+    <path fill="#1d1a16" d="M34 78h44v44H34zM122 78h44v44h-44z"/>
+  </g>
+  <g font-family="Georgia, serif" font-weight="700" font-size="30" text-anchor="middle" fill="#1d1a16">
+    <text x="56" y="67">C</text><text x="100" y="67">A</text><text x="144" y="67">T</text><text x="100" y="111">C</text><text x="100" y="155">E</text>
+  </g>
+</svg>
