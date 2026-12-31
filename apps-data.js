@@ -5,6 +5,22 @@
    ───────────────────────────────────────────────────── */
 window.PMG_APPS = [
   {
+    id: 'lingo-ai',
+    description: 'Free language practice for English, Hindi, Spanish, French, German, Italian and Japanese. Learn everyday phrases with quick translation lessons, guided conversation prompts, device speech tools and progress tracking. Your stats stay in your browser.',
+    name: 'Lingo AI – Language Learning & Speaking Practice',
+    shortName: 'Lingo AI',
+    tagline: 'Bite-sized language lessons and guided speaking practice.',
+    genre: 'Education',
+    icon: 'LingoAI/icon.svg',
+    emoji: '🗣️',
+    href: 'LingoAI/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #155e75 0%, #2563a5 52%, #4f46e5 100%)',
+    accent: '#6ee7d2',
+    features: ['5 languages', 'Quick lessons', 'Guided roleplay', 'Speech & progress']
+  },
+  {
     id: 'snapfun',
     description: 'Free online fun camera. Take photos with filters, stickers, frames, captions and doodles, then save or send them to friends.',
     name: 'SnapFun – Fun Camera',

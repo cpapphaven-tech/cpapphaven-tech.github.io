@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10172b">
+  <title>Lingo AI – Language Learning & Speaking Practice | PlayMixGames</title>
+  <meta name="description" content="Learn English, Hindi, Spanish, French, German, Italian or Japanese with bite-sized vocabulary lessons, guided conversation practice, speech and progress tracking. Free, right in your browser.">
+  <link rel="canonical" href="https://playmixgames.in/LingoAI/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lingo AI – Language Learning & Speaking Practice">
+  <meta property="og:description" content="Build a daily language habit with quick lessons, conversation prompts and speaking practice.">
+  <meta property="og:url" content="https://playmixgames.in/LingoAI/index.html">
+  <meta property="og:image" content="https://playmixgames.in/LingoAI/icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lingo AI – Language Learning","url":"https://playmixgames.in/LingoAI/index.html","image":"https://playmixgames.in/LingoAI/icon.svg","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PlayMixGames","url":"https://playmixgames.in"}}</script>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+  <script type="module" src="../analytics.js"></script>
+  <script defer src="../ads.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10172b;
+      --surface: #19233b;
+      --surface-2: #202d49;
+      --line: rgba(192, 211, 255, .13);
+      --text: #f5f7ff;
+      --muted: #a9b5d0;
+      --accent: #6ee7d2;
+      --accent-ink: #062b2b;
+      --blue: #8da7ff;
+      --good: #6ee7a8;
+      --bad: #ff9aab;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -18%, #263b63 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, select, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .shell { width: min(100% - 32px, 760px); min-height: 100vh; margin: 0 auto; padding: 18px 0 100px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: .9rem; font-weight: 800; }
+    .brand img { width: 36px; height: 36px; border-radius: 12px; }
+    .brand small { display: block; color: var(--muted); font-size: .66rem; font-weight: 650; }
+    .intro { padding: 37px 0 21px; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: .74rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 7px 0 5px; font-size: clamp(2rem, 8vw, 3.1rem); letter-spacing: -.055em; line-height: 1.08; }
+    .intro p { margin: 0; color: var(--muted); }
+    .language-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+    .language-row label { width: 108px; text-align: right; }
+    select, input {
+      min-height: 44px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface); color: var(--text);
+    }
+    .language-row select { width: min(190px, calc(100vw - 148px)); font-weight: 750; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 7px 0 20px; }
+    .stat { padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(25, 35, 59, .82); text-align: center; }
+    .stat strong { display: block; color: var(--accent); font-size: 1.3rem; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: .76rem; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 18px; padding: 5px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16, 23, 43, .76); }
+    .tab, .mode-btn, .topic-btn, .secondary, .answer, .voice-btn {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text);
+      transition: background .15s, transform .15s, border-color .15s;
+    }
+    .tab { min-height: 43px; border-color: transparent; background: transparent; font-weight: 750; }
+    .tab[aria-selected="true"] { border-color: var(--line); background: var(--surface-2); color: var(--accent); }
+    .panel h2 { margin: 0; font-size: 1.16rem; letter-spacing: -.015em; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 19px 0 11px; }
+    .section-head p, .muted { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+    .hero-card { position: relative; overflow: hidden; padding: 22px; border: 1px solid rgba(110, 231, 210, .24); border-radius: 22px; background: linear-gradient(130deg, #173e50, #24345f 60%, #342e65); }
+    .hero-card::after { position: absolute; right: 14px; bottom: -40px; content: "Aa"; color: rgba(255,255,255,.07); font: 900 150px/1 Georgia,serif; pointer-events: none; }
+    .hero-card > * { position: relative; z-index: 1; }
+    .hero-card h2 { font-size: 1.42rem; }
+    .hero-card p { max-width: 490px; margin: 5px 0 15px; color: #d3def3; }
+    .primary { min-height: 46px; padding: 10px 17px; border: 0; border-radius: 13px; background: var(--accent); color: var(--accent-ink); font-weight: 850; }
+    .primary:hover { filter: brightness(1.05); }
+    .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .topic-btn { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 13px; text-align: left; }
+    .topic-btn:hover, .secondary:hover, .answer:hover, .mode-btn:hover { border-color: rgba(110, 231, 210, .48); background: var(--surface-2); }
+    .topic-emoji { display: grid; width: 43px; height: 43px; flex: none; place-items: center; border-radius: 13px; background: rgba(141,167,255,.14); font-size: 1.35rem; }
+    .topic-btn strong { display: block; }
+    .topic-btn small { display: block; color: var(--muted); font-size: .78rem; }
+    .mode-row { display: flex; gap: 8px; margin: 14px 0; }
+    .mode-btn, .secondary, .voice-btn { min-height: 41px; padding: 8px 13px; font-weight: 700; }
+    .mode-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+    .lesson-card, .progress-card { padding: 18px; border: 1px solid var(--line); border-radius: 19px; background: var(--surface); }
+    .lesson-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .82rem; }
+    .progress-track { height: 7px; overflow: hidden; margin: 11px 0 20px; border-radius: 99px; background: var(--surface-2); }
+    .progress-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--blue)); transition: width .2s; }
+    .question { margin: 18px 0 4px; color: var(--muted); font-size: .86rem; }
+    .prompt { margin: 0 0 17px; font-size: clamp(1.45rem, 6vw, 2rem); font-weight: 800; line-height: 1.2; }
+    .answers { display: grid; gap: 8px; }
+    .answer { min-height: 48px; padding: 11px 14px; text-align: left; }
+    .answer.correct { border-color: var(--good); color: var(--good); }
+    .answer.incorrect { border-color: var(--bad); color: var(--bad); }
+    .feedback { min-height: 28px; margin: 12px 0 0; font-weight: 700; }
+    .feedback.good { color: var(--good); }
+    .feedback.bad { color: var(--bad); }
+    .lesson-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 13px; }
+    .voice-btn { color: var(--accent); }
+    .chat-box { display: grid; gap: 10px; min-height: 190px; max-height: 340px; overflow: auto; margin: 15px 0; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: rgba(13, 19, 36, .55); }
+    .bubble { max-width: 88%; padding: 10px 13px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); white-space: pre-wrap; }
+    .bubble.user { justify-self: end; border-color: rgba(110,231,210,.25); background: #174348; }
+    .bubble small { display: block; margin-top: 4px; color: var(--muted); font-size: .74rem; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { width: 100%; min-width: 0; }
+    .chat-form .primary { flex: none; }
+    .hint { margin-top: 10px; color: var(--muted); font-size: .82rem; }
+    .bar-row { display: grid; grid-template-columns: 90px 1fr 38px; align-items: center; gap: 9px; margin: 13px 0; font-size: .84rem; }
+    .bar { height: 9px; overflow: hidden; border-radius: 9px; background: var(--surface-2); }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--blue)); }
+    .note { margin: 18px 0 0; padding: 13px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: .82rem; }
+    .footer { margin-top: 27px; text-align: center; font-size: .84rem; }
+    .footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    #status { min-height: 23px; margin: 10px 0 0; color: var(--accent); text-align: center; font-size: .84rem; }
+    #bottom-ad { position: fixed; z-index: 20; bottom: 0; left: 50%; display: flex; width: 100%; min-height: 50px; justify-content: center; transform: translateX(-50%); background: var(--bg); }
+    @media (min-width: 761px) {
+      body.pmg-sidebar-open .shell { margin-left: calc(280px + (100% - 280px - 760px) / 2); margin-right: 0; }
+      html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 24px, 760px); padding-top: 12px; }
+      .intro { padding-top: 30px; }
+      .topic-grid { gap: 7px; }
+      .topic-btn { gap: 8px; padding: 10px; }
+      .topic-emoji { width: 37px; height: 37px; }
+      .chat-form { flex-wrap: wrap; }
+      .chat-form .primary { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../index.html?tab=apps">← Apps</a>
+      <div class="brand"><img src="icon.svg" alt=""><span>Lingo AI<small>by PlayMixGames</small></span></div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Small steps. Real-world words.</div>
+      <h1 id="page-title">Speak a little more.</h1>
+      <p>Quick lessons and guided speaking practice, at your pace.</p>
+      <div class="language-row">
+        <label for="native-language">My native language</label>
+        <select id="native-language">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="de">🇩🇪 German</option>
+          <option value="it">🇮🇹 Italian</option>
+          <option value="ja">🇯🇵 Japanese</option>
+        </select>
+      </div>
+      <div class="language-row">
+        <label for="language">I’m learning</label>
+        <select id="language">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="de">🇩🇪 German</option>
+          <option value="it">🇮🇹 Italian</option>
+          <option value="ja">🇯🇵 Japanese</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Your learning stats">
+      <div class="stat"><strong id="streak">0</strong><span>day streak 🔥</span></div>
+      <div class="stat"><strong id="xp">0</strong><span>practice points ✨</span></div>
+      <div class="stat"><strong id="accuracy">—</strong><span>answer accuracy</span></div>
+    </div>
+
+    <nav class="tabs" aria-label="Learning sections">
+      <button class="tab" type="button" data-tab="today" aria-selected="true">Today</button>
+      <button class="tab" type="button" data-tab="practice" aria-selected="false">Practice</button>
+      <button class="tab" type="button" data-tab="progress" aria-selected="false">Progress</button>
+    </nav>
+
+    <section class="panel" data-panel="today">
+      <article class="hero-card">
+        <h2>Your next five minutes start here.</h2>
+        <p>Practice 20 questions for each situation, hear useful phrases, and try them in a guided conversation.</p>
+        <button id="quick-start" class="primary" type="button">Start a quick lesson →</button>
+      </article>
+      <div class="section-head">
+        <div><h2>Choose a situation</h2><p>Short lessons made for everyday moments.</p></div>
+      </div>
+      <div id="topic-grid" class="topic-grid"></div>
+      <p class="note">Your learning stats stay in this browser. Audio uses your device’s speech tools when available.</p>
+    </section>
+
+    <section class="panel" data-panel="practice" hidden>
+      <div class="section-head">
+        <div><h2>Practice your way</h2><p>Each situation has 20 questions. Try a translation quiz or guided roleplay.</p></div>
+      </div>
+      <div class="mode-row" aria-label="Practice mode">
+        <button class="mode-btn" type="button" data-mode="quiz" aria-pressed="true">✍️ Quick lesson</button>
+        <button class="mode-btn" type="button" data-mode="conversation" aria-pressed="false">💬 Conversation</button>
+      </div>
+      <div id="quiz-wrap">
+        <div id="quiz-start" class="lesson-card">
+          <p class="muted">Pick a situation to begin. Choose the best translation and collect practice points.</p>
+          <div id="practice-topics" class="topic-grid"></div>
+        </div>
+        <div id="quiz-card" class="lesson-card" hidden>
+          <div class="lesson-top"><span id="quiz-topic"></span><span id="quiz-count"></span></div>
+          <div class="progress-track"><i id="quiz-progress"></i></div>
+          <p class="question">How do you say this in <span class="lang-name"></span>?</p>
+          <p id="quiz-question" class="prompt"></p>
+          <div id="answers" class="answers"></div>
+          <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+          <div class="lesson-actions">
+            <button id="quiz-say" class="voice-btn" type="button">🔊 Hear answer</button>
+            <button id="quiz-next" class="primary" type="button" hidden>Continue →</button>
+          </div>
+        </div>
+        <div id="quiz-done" class="lesson-card" hidden>
+          <h2>Nice work! 🎉</h2>
+          <p id="quiz-summary" class="muted"></p>
+          <button id="again" class="primary" type="button">Choose another lesson</button>
+        </div>
+      </div>
+      <div id="conversation-wrap" hidden>
+        <div class="lesson-card">
+          <div class="lesson-top"><label for="chat-topic">GUIDED ROLEPLAY · <select id="chat-topic" aria-label="Conversation situation"></select></label><button id="new-scene" class="secondary" type="button">New prompt ↻</button></div>
+          <div id="chat-box" class="chat-box" role="log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" autocomplete="off" maxlength="160" placeholder="Type your reply…" aria-label="Your reply">
+            <button id="speak-input" class="voice-btn" type="button" aria-label="Speak your reply">🎙️</button>
+            <button class="primary" type="submit">Send</button>
+          </form>
+          <p id="chat-hint" class="hint">Practice partner uses built-in prompts, not a live AI model. Speech tools run in your browser.</p>
+          <button id="show-reply" class="secondary" type="button">Show a reply</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="progress" hidden>
+      <div class="section-head"><div><h2>Your progress</h2><p>A little practice adds up.</p></div></div>
+      <div class="progress-card">
+        <div class="bar-row"><span>Questions</span><div class="bar"><i id="questions-bar"></i></div><b id="questions-total">0</b></div>
+        <div class="bar-row"><span>Correct</span><div class="bar"><i id="correct-bar"></i></div><b id="correct-total">0</b></div>
+        <div id="topic-progress"></div>
+      </div>
+      <p class="note">Progress is stored on this device only. It isn’t a formal language-level assessment.</p>
+      <button id="reset-progress" class="secondary" type="button" style="margin-top:14px">Reset my progress</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <footer class="footer"><a href="../index.html?tab=apps">Explore more free apps at PlayMixGames</a></footer>
+  </main>
+  <div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+  <script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
