@@ -103,6 +103,14 @@
     redraw();
   }
 
+  // A new picture, from a file or from the camera
+  function start(c) {
+    $('caption').value = '';
+    full = c;
+    area = { x: 0, y: 0, w: 1, h: 1 };
+    setPhoto(c);
+  }
+
   function load(file) {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
@@ -113,10 +121,7 @@
       g.fillRect(0, 0, c.width, c.height);
       g.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      $('caption').value = '';
-      full = c;
-      area = { x: 0, y: 0, w: 1, h: 1 };
-      setPhoto(c);
+      start(c);
     };
     img.onerror = () => { URL.revokeObjectURL(url); toast('This file could not be opened. Try a JPG or PNG photo.'); };
     img.src = url;
@@ -234,6 +239,67 @@
   compare.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') hold(true); };
   compare.onkeyup = () => hold(false);
   compare.oncontextmenu = (e) => e.preventDefault();
+
+  // ── Camera ──────────────────────────────────────
+  const video = $('video');
+  let stream = null, facing = 'user', asking = 0;
+
+  function stopCamera() {
+    asking++;                       // ignores a camera that is still starting
+    stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
+    video.srcObject = null;
+    $('camera').hidden = true;
+  }
+
+  // The phone's own camera app, used when the in-page camera is not available
+  const phoneCamera = () => { stopCamera(); $('camera-file').click(); };
+
+  async function openCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) { phoneCamera(); return; }
+    stopCamera();
+    const mine = asking;
+    $('camera').hidden = false;
+    $('shoot').disabled = true;
+    $('camera-note').textContent = 'Starting the camera… allow access if your browser asks.';
+    try {
+      const next = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1600 }, height: { ideal: 1200 } }, audio: false });
+      if (mine !== asking) { next.getTracks().forEach((t) => t.stop()); return; }
+      stream = next;
+      video.srcObject = stream;
+      await video.play();
+      video.classList.toggle('mirrored', facing === 'user');
+      $('shoot').disabled = false;
+      $('camera-note').textContent = '';
+    } catch (e) {
+      if (mine !== asking) return;
+      $('camera-note').textContent = e.name === 'NotAllowedError'
+        ? 'Camera access is blocked. Allow it in your browser settings, or use your phone’s camera app below.'
+        : 'The camera could not be started here. Use your phone’s camera app below.';
+    }
+  }
+
+  function shoot() {
+    const w = video.videoWidth, h = video.videoHeight;
+    if (!w || !h) { toast('The camera is not ready yet'); return; }
+    const k = Math.min(1, MAX / Math.max(w, h));
+    const c = makeCanvas(Math.round(w * k), Math.round(h * k));
+    const g = c.getContext('2d');
+    if (facing === 'user') { g.translate(c.width, 0); g.scale(-1, 1); }   // same way round as the screen showed it
+    g.drawImage(video, 0, 0, c.width, c.height);
+    stopCamera();
+    start(c);
+  }
+
+  document.querySelectorAll('[data-camera]').forEach((b) => { b.onclick = openCamera; });
+  $('shoot').onclick = shoot;
+  $('switch-camera').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; openCamera(); };
+  $('phone-camera').onclick = phoneCamera;
+  $('camera-close').onclick = stopCamera;
+  $('camera-file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); };
+  // Never leave the camera running in the background
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
+  addEventListener('pagehide', stopCamera);
 
   // ── Preview, then save or share ─────────────────
   $('save').onclick = () => {
