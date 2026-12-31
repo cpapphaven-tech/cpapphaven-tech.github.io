@@ -2,7 +2,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const STYLES = [['pencil', 'Colour pencil'], ['sketch', 'Sketch'], ['cartoon', 'Cartoon'], ['comic', 'Comic'], ['anime', 'Anime soft'], ['pop', 'Pop art'], ['original', 'Original']];
+  const STYLES = [['pencil', 'Colour pencil'], ['sketch', 'Sketch'], ['anime', 'Anime soft'], ['vivid', 'Vivid'], ['mono', 'Black & white'], ['vintage', 'Vintage'], ['original', 'Original']];
   const MAX = 1200;   // longest side of the saved picture; larger takes too long on a phone
 
   let photo = null;          // canvas holding the photo being edited (after any crop)
@@ -11,12 +11,12 @@
   let pixels = null, cache = {}, toon = null;
   let style = 'pencil', showOriginal = false, timer = 0, result = null;
 
-  function toast(msg) {
+  function toast(msg, ms = 2800) {
     const t = $('toast');
     t.textContent = msg;
     t.hidden = false;
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => { t.hidden = true; }, 2800);
+    toast.timer = setTimeout(() => { t.hidden = true; }, ms);
   }
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const options = (name) => ({ style: name, lines: $('lines').value / 100, colour: $('colour').value / 100, soft: Number($('soft').value) });
@@ -66,7 +66,17 @@
     }, delay);
   }
 
+  // Only the sliders that change the chosen style are switched on
+  function sliders() {
+    const photoStyle = ['vivid', 'mono', 'vintage'].includes(style), plain = style === 'original';
+    $('lines-name').textContent = photoStyle ? 'Detail' : 'Lines';
+    $('lines').disabled = plain;
+    $('colour').disabled = plain || style === 'sketch' || style === 'mono';
+    $('soft').disabled = plain || photoStyle;
+  }
+
   function renderStyles() {
+    sliders();
     $('styles').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.style === style));
   }
 
@@ -111,21 +121,63 @@
     setPhoto(c);
   }
 
-  function load(file) {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      const k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
-      const c = makeCanvas(Math.max(1, Math.round(img.naturalWidth * k)), Math.max(1, Math.round(img.naturalHeight * k)));
-      const g = c.getContext('2d');
-      g.fillStyle = '#fff';          // transparent pictures get a white page
-      g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      start(c);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); toast('This file could not be opened. Try a JPG or PNG photo.'); };
-    img.src = url;
+  // What the file really is, read from its first bytes (names and types are often wrong or missing)
+  async function kindOf(file) {
+    const head = new Uint8Array(await file.slice(0, 32).arrayBuffer());
+    const text = String.fromCharCode(...head);
+    if (text.slice(4, 8) === 'ftyp' && /hei[cxms]|hev[cxms]|mif1|msf1/.test(text.slice(8)) && !text.slice(8).includes('avi')) return 'heic';
+    return '';
   }
+
+  const decode = (blob) => new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(blob);
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('cannot decode')); };
+    img.src = url;
+  });
+
+  // Only Safari opens HEIC by itself. Other browsers get a converter, fetched the first time it is needed.
+  let converter = null;
+  function heicConverter() {
+    return converter || (converter = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'heic-to.js';
+      script.onload = () => resolve(window.HeicTo);
+      script.onerror = () => { script.remove(); converter = null; reject(new Error('no converter')); };
+      document.head.append(script);
+    }));
+  }
+
+  async function load(file) {
+    let img = null, kind = '';
+    try { img = await decode(file); } catch (e) { kind = await kindOf(file).catch(() => ''); }
+    if (!img && kind === 'heic') {
+      toast('Opening HEIC photo…', 30000);
+      try {
+        const HeicTo = await heicConverter();
+        img = await decode(await HeicTo({ blob: file, type: 'image/jpeg', quality: 0.92 }));
+        $('toast').hidden = true;
+      } catch (e) {
+        toast(converter ? 'This HEIC photo could not be opened. Please save it as JPG and try again.' : 'Connect to the internet once to open HEIC photos.', 6000);
+        return;
+      }
+    }
+    if (!img) {
+      $('bad-name').textContent = file.name || 'This file';
+      $('formats').hidden = false;
+      return;
+    }
+    const k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = makeCanvas(Math.max(1, Math.round(img.naturalWidth * k)), Math.max(1, Math.round(img.naturalHeight * k)));
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff';          // transparent pictures get a white page
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    start(c);
+  }
+
+  $('formats-close').onclick = () => { $('formats').hidden = true; };
+  $('formats-pick').onclick = () => { $('formats').hidden = true; $('file').click(); };
 
   function turn(rotate) {
     const c = rotate ? makeCanvas(full.height, full.width) : makeCanvas(full.width, full.height);

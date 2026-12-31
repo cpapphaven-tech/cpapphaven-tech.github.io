@@ -1,4 +1,4 @@
-/* Cartoon effects, worked out pixel by pixel on the phone. Input and output are RGBA arrays. */
+/* Photo styles, worked out pixel by pixel on the phone. Input and output are RGBA arrays. */
 const ToonFilters = (() => {
   const clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
 
@@ -90,22 +90,32 @@ const ToonFilters = (() => {
     return [r + lift, g + lift, b + lift];
   }
 
-  const POP = [[38, 17, 84], [214, 40, 111], [255, 159, 28], [255, 240, 180]];
+  // The same speckle every time, so a picture does not change when it is redrawn
+  const speckle = (x, y) => {
+    let n = (x * 374761393 + y * 668265263) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295 - 0.5;
+  };
+  // Gentle S-shaped contrast
+  const curve = (v, k) => { const t = clamp(v) / 255; return 255 * (t + k * (t * t * (3 - 2 * t) - t)); };
+  // Darker towards the corners
+  const corner = (x, y, w, h, k) => 1 - k * Math.max(0, ((x / w - 0.5) ** 2 + (y / h - 0.5) ** 2) * 2 - 0.2);
 
-  /* opts: style, lines (0-1), colour (0-2), soft (1-4). cache keeps the slow smoothing step for reuse. */
+  /* opts: style, lines (0-1), colour (0-2), soft (1-4). cache keeps the slow steps for reuse. */
   function apply(data, w, h, opts, cache = {}) {
     const n = w * h, out = new Uint8ClampedArray(data.length);
     const { style, lines, colour, soft } = opts;
-    const radius = Math.max(2, Math.round(Math.max(w, h) / 220));
-    const key = 'smooth' + soft;
-    if (!cache[key]) cache[key] = smooth(data, w, h, radius, soft);
-    const s = cache[key];
-    const gray = grayOf(style === 'sketch' || style === 'pencil' ? data : s, n);
+    const long = Math.max(w, h);
+    const gentle = (times) => {
+      const key = 'smooth' + times;
+      return cache[key] || (cache[key] = smooth(data, w, h, Math.max(2, Math.round(long / 220)), times));
+    };
     const put = (i, r, g, b) => { const j = i * 4; out[j] = clamp(r); out[j + 1] = clamp(g); out[j + 2] = clamp(b); out[j + 3] = 255; };
 
-    if (style === 'sketch' || style === 'pencil') {
+    if (style === 'pencil' || style === 'sketch') {
       // "colour dodge" of the picture with its blurred negative gives pencil strokes
-      const soften = blur(gray.map((v) => 255 - v), w, h, Math.max(3, Math.round(Math.max(w, h) / 120)));
+      const s = gentle(soft), gray = grayOf(data, n);
+      const soften = blur(gray.map((v) => 255 - v), w, h, Math.max(3, Math.round(long / 120)));
       const edge = ink(gray, w, h, lines);
       for (let i = 0; i < n; i++) {
         let v = Math.min(255, (gray[i] * 256) / (256 - soften[i]));
@@ -117,30 +127,40 @@ const ToonFilters = (() => {
       return out;
     }
 
-    const edge = ink(gray, w, h, lines);
-    const dot = Math.max(5, Math.round(Math.max(w, h) / 150));
-    for (let i = 0; i < n; i++) {
-      let r, g, b;
-      if (style === 'pop') {
-        const t = Math.min(3, Math.floor(gray[i] / 64));
-        const keep = Math.max(0, 1 - colour * 0.75);
-        const c = POP[t];
-        [r, g, b] = [c[0] * (1 - keep) + gray[i] * keep, c[1] * (1 - keep) + gray[i] * keep, c[2] * (1 - keep) + gray[i] * keep];
-      } else if (style === 'comic') {
-        [r, g, b] = flatten(s, i * 4, colour * 1.35, 4, 10);
-        if (gray[i] < 115) { // printed dots in the shadows
-          const x = i % w, y = (i / w) | 0;
-          const u = ((x + y) % dot) - dot / 2, v = ((x - y + h * dot) % dot) - dot / 2;
-          if (u * u + v * v < (dot * dot) / 9) { r *= 0.62; g *= 0.62; b *= 0.62; }
-        }
-      } else if (style === 'anime') {
-        [r, g, b] = flatten(s, i * 4, colour * 1.2, 0, 14);
-        r = r * 1.04 + 4; b = b * 1.06 + 4;
-      } else { // cartoon
-        [r, g, b] = flatten(s, i * 4, colour * 1.25, 7, 6);
+    if (style === 'anime') {
+      // smooth colours, but keep enough of the real picture for eyes and faces to stay clear
+      const s = gentle(Math.max(1, soft - 1)), gray = grayOf(data, n), edge = ink(gray, w, h, lines * 0.55);
+      const keep = Math.max(0.2, 0.75 - soft * 0.15);
+      const mix = new Uint8ClampedArray(data.length);
+      for (let i = 0; i < data.length; i++) mix[i] = s[i] * (1 - keep) + data[i] * keep;
+      for (let i = 0; i < n; i++) {
+        let [r, g, b] = flatten(mix, i * 4, colour * 1.25, 0, 14);
+        r = r * 1.02 + 3; b = b * 1.05 + 5;
+        const e = 0.55 + 0.45 * edge[i];
+        put(i, r * e + 18 * (1 - e), g * e + 10 * (1 - e), b * e + 14 * (1 - e));
       }
-      const e = style === 'anime' ? 0.4 + 0.6 * edge[i] : edge[i];
-      put(i, r * e + 18 * (1 - e), g * e + 10 * (1 - e), b * e + 14 * (1 - e));
+      return out;
+    }
+
+    const gray = grayOf(data, n);
+    const local = blur(gray, w, h, Math.max(3, Math.round(long / 60)), 2);
+    for (let i = 0; i < n; i++) {
+      const x = i % w, y = (i / w) | 0, j = i * 4;
+      const detail = (gray[i] - local[i]) * (0.1 + lines * 0.7);
+      const light = gray[i];
+      let r = data[j], g = data[j + 1], b = data[j + 2];
+      if (style === 'vivid') {
+        const sat = 0.45 + colour * 0.75;
+        [r, g, b] = [r, g, b].map((v) => curve(light + (v - light) * sat + detail, 0.3));
+      } else if (style === 'mono') {
+        const v = curve((0.4 * r + 0.5 * g + 0.1 * b) + detail * 1.3, 0.55) * corner(x, y, w, h, 0.4);
+        r = g = b = v;
+      } else if (style === 'vintage') {
+        const sat = 0.3 + colour * 0.35, fine = speckle(x, y) * 18, dim = corner(x, y, w, h, 0.45);
+        [r, g, b] = [r, g, b].map((v) => curve(light + (v - light) * sat + detail * 0.5, 0.15));
+        r = (r * 0.9 + 34 + fine) * dim; g = (g * 0.86 + 26 + fine) * dim; b = (b * 0.74 + 30 + fine) * dim;
+      }
+      put(i, r, g, b);
     }
     return out;
   }
