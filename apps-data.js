@@ -196,5 +196,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #164e63 0%, #0e7490 52%, #1e3a8a 100%)',
     accent: '#22d3ee',
     features: ['Trim, split & join', 'Music & text', 'Speed & filters', 'No watermark']
+  },
+  {
+    id: 'toon-maker',
+    description: "Free cartoon photo editor in your browser. Turn a photo into a cartoon, 3D action figure, comic, anime-style, pencil sketch or pop art picture and save it. Photos are not uploaded. No watermark.",
+    name: 'Toon Maker – Cartoon Photo Editor',
+    shortName: 'Toon Maker',
+    tagline: 'Turn your photo into a cartoon, comic or sketch. No watermark.',
+    genre: 'Photo & Video',
+    icon: 'ToonMaker/icon.svg',
+    emoji: '🎨',
+    href: 'ToonMaker/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #9f1239 100%)',
+    accent: '#fb923c',
+    features: ['Cartoon & 3D figure', 'Crop & captions', 'Pencil sketch', 'No watermark']
   }
 ];

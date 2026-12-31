@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartoon Photo Editor – Turn Photos into Cartoons Free | PlayMixGames</title>
+<meta name="description" content="Free cartoon photo editor in your browser. Turn a photo into a cartoon, comic, anime-style, pencil sketch or pop art picture, add a caption and save. No sign-up, no watermark. Photos are not uploaded.">
+<link rel="canonical" href="https://playmixgames.in/ToonMaker/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="filters.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
+<style>
+:root { --bg:#171210; --surface:#241c19; --surface2:#342824; --border:#4a3933; --text:#fbf3ee; --muted:#c3aea3; --acc:#fb923c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; border-radius: 10px; background: var(--surface2); padding: 8px 12px; }
+button.primary { background: var(--acc); color: #3a1603; font-weight: 700; }
+button.on { outline: 2px solid var(--acc); }
+[hidden] { display: none !important; }
+.app-shell { max-width: 620px; margin: 0 auto; padding: 0 12px 130px; }
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: calc(280px + max(0px, (100% - 900px) / 2)); }
+  html body.pmg-sidebar-open #bottom-ad, html body.pmg-sidebar-open .actions { left: calc(50% + 140px) !important; }
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+header a { color: var(--muted); text-decoration: none; font-size: .82rem; }
+h1 { font-size: 1rem; margin: 0; }
+.pill { font-size: .72rem; color: #86efac; }
+.empty { border: 1px dashed var(--border); border-radius: 16px; padding: 34px 16px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--text); font-size: 1.1rem; }
+.empty button { margin-top: 14px; padding: 12px 20px; }
+.viewer { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 4px 0 6px; text-align: center; }
+.frame { position: relative; display: inline-block; max-width: 100%; }
+#canvas { display: block; max-width: 100%; max-height: 40vh; border-radius: 8px; }
+#working { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.75); border-radius: 99px; padding: 4px 12px; font-size: .8rem; white-space: nowrap; }
+.row { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; }
+.row button { flex: 0 0 auto; font-size: .84rem; }
+#styles button { width: 74px; padding: 4px; font-size: .72rem; }
+#styles canvas { display: block; width: 100%; height: 56px; object-fit: cover; border-radius: 6px; background: var(--surface); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; margin-top: 6px; }
+label { display: flex; align-items: center; gap: 10px; font-size: .84rem; margin: 8px 0; }
+label span { width: 62px; flex: none; color: var(--muted); }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--acc); }
+input[type=text] { width: 100%; font-size: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; margin: 4px 0; }
+#compare { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#crop-stage { position: relative; display: inline-block; margin: 12px 0 8px; max-width: calc(100% - 24px); overflow: visible; touch-action: none; user-select: none; }
+#crop-canvas { display: block; max-width: 100%; max-height: 48vh; }
+#crop-box { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 1px #000; cursor: move; }
+#crop-box i { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--acc); border: 3px solid #fff; }
+#crop-box [data-corner=nw] { left: -15px; top: -15px; cursor: nwse-resize; }
+#crop-box [data-corner=ne] { right: -15px; top: -15px; cursor: nesw-resize; }
+#crop-box [data-corner=sw] { left: -15px; bottom: -15px; cursor: nesw-resize; }
+#crop-box [data-corner=se] { right: -15px; bottom: -15px; cursor: nwse-resize; }
+#shapes { justify-content: safe center; }
+.about { color: var(--muted); font-size: .84rem; margin-top: 20px; }
+.about h2 { font-size: .95rem; color: var(--text); }
+.actions { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 20; width: 100%; max-width: 620px; display: flex; gap: 8px; padding: 8px 12px 62px; background: var(--bg); }
+.actions button { flex: 1; }
+#preview, #crop { position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 50; background: rgba(12,8,7,.95); display: flex; padding: 12px; text-align: center; overflow-y: auto; }
+#preview > div, #crop > div { width: 100%; max-width: 420px; margin: auto; }
+#result { display: block; max-width: 100%; max-height: 55vh; margin: 8px auto; border-radius: 8px; }
+#preview button, #crop > div > button { margin: 6px 3px 0; }
+#preview p { color: var(--muted); font-size: .8rem; margin: 4px 0; }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 80; background: #1e293b; border-radius: 999px; padding: 8px 14px; font-size: .84rem; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <a href="../index.html">← PlayMixGames</a>
+    <h1>Toon Maker</h1>
+    <span class="pill">🔒 Photos stay on your device</span>
+  </header>
+
+  <main>
+    <div id="empty" class="empty">
+      <b>Turn a photo into a cartoon</b>
+      Cartoon, comic, sketch and more. No sign-up, no watermark.<br>
+      <button class="primary" type="button" data-pick>📷 Choose a photo</button>
+    </div>
+
+    <div id="editor" hidden>
+      <div class="viewer">
+        <div class="frame">
+          <canvas id="canvas" aria-label="Edited photo"></canvas>
+          <div id="working" hidden>Drawing…</div>
+        </div>
+      </div>
+      <div id="styles" class="row" aria-label="Styles"></div>
+      <div class="row">
+        <button id="compare" type="button">👁 Hold to see original</button>
+        <button id="crop-open" type="button">✂ Crop</button>
+        <button id="rotate" type="button">⟳ Rotate</button>
+        <button id="flip" type="button">⇋ Mirror</button>
+      </div>
+      <div class="panel">
+        <label><span>Lines</span><input id="lines" type="range" min="0" max="100" value="55"></label>
+        <label><span>Colour</span><input id="colour" type="range" min="0" max="200" value="100"></label>
+        <label><span>Smooth</span><input id="soft" type="range" min="1" max="4" value="2"></label>
+        <input id="caption" type="text" maxlength="50" placeholder="Add a caption (optional)" aria-label="Caption">
+      </div>
+    </div>
+
+    <section class="about">
+      <h2>Free cartoon photo editor</h2>
+      <p>Make a fun profile picture, sticker-style image or greeting from your own photo. Crop it, then choose cartoon, 3D cartoon, 3D action figure in a toy box, comic, anime-style, pencil sketch, colour pencil or pop art, adjust the lines and colours, add a caption and save a JPG without a watermark. Clear, well lit photos work best. Your photo is processed in your browser and is not uploaded.</p>
+    </section>
+  </main>
+</div>
+
+<div id="actions" class="actions" hidden>
+  <button type="button" data-pick>🖼️ New photo</button>
+  <button id="save" class="primary" type="button">⬇ Save</button>
+</div>
+
+<div id="crop" role="dialog" aria-label="Crop photo" hidden>
+  <div>
+    <b>Drag the box or its corners</b>
+    <div id="crop-stage">
+      <canvas id="crop-canvas"></canvas>
+      <div id="crop-box"><i data-corner="nw"></i><i data-corner="ne"></i><i data-corner="sw"></i><i data-corner="se"></i></div>
+    </div>
+    <div id="shapes" class="row"></div>
+    <button id="crop-apply" class="primary" type="button">✓ Apply crop</button>
+    <button id="crop-reset" type="button">Whole photo</button>
+    <button id="crop-cancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<div id="preview" role="dialog" aria-label="Preview before saving" hidden>
+  <div>
+    <b>Preview: this is what will be saved</b>
+    <img id="result" alt="Your cartoon picture">
+    <p id="info"></p>
+    <a id="download"><button class="primary" type="button">⬇ Download</button></a>
+    <button id="share" type="button" hidden>↗ Share</button>
+    <button id="close" type="button">Back to editing</button>
+  </div>
+</div>
+
+<input id="file" type="file" accept="image/*" hidden>
+<div id="toast" role="status" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
