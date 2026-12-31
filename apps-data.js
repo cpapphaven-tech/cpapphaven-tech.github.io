@@ -180,5 +180,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #831843 0%, #9d174d 52%, #581c87 100%)',
     accent: '#f472b6',
     features: ['Up to 9 photos', 'Grid layouts', 'Captions & borders', 'No watermark']
+  },
+  {
+    id: 'video-editor',
+    description: "Free video editor in your browser. Trim, split and join clips and photos, add music and text, change speed and shape, then save the video. Videos are not uploaded. No watermark.",
+    name: 'Video Editor – Trim, Join & Music',
+    shortName: 'Video Editor',
+    tagline: 'Trim and join clips, add music and text, and save. No watermark.',
+    genre: 'Photo & Video',
+    icon: 'VideoEditor/icon.svg',
+    emoji: '🎬',
+    href: 'VideoEditor/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #164e63 0%, #0e7490 52%, #1e3a8a 100%)',
+    accent: '#22d3ee',
+    features: ['Trim, split & join', 'Music & text', 'Speed & filters', 'No watermark']
   }
 ];

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Editor – Free Online Trim, Merge, Music &amp; Text | PlayMixGames</title>
+<meta name="description" content="Free video editor in your browser. Trim, split and join clips and photos, add music and text, change speed, shape and filters, then save the video. No sign-up, no watermark. Your videos are not uploaded.">
+<link rel="canonical" href="https://playmixgames.in/VideoEditor/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="app.js?v=20261231"></script>
+<style>
+:root { --bg:#0e1420; --surface:#182233; --surface2:#23314a; --border:#334666; --text:#eef4fc; --muted:#9fb2cc; --acc:#22d3ee; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; border-radius: 10px; background: var(--surface2); padding: 8px 12px; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--acc); color: #05232b; font-weight: 700; }
+button.on { outline: 2px solid var(--acc); }
+[hidden] { display: none !important; }
+.app-shell { max-width: 620px; margin: 0 auto; padding: 0 12px 130px; }
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: calc(280px + max(0px, (100% - 900px) / 2)); }
+  html body.pmg-sidebar-open #bottom-ad, html body.pmg-sidebar-open .actions { left: calc(50% + 140px) !important; }
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+header a { color: var(--muted); text-decoration: none; font-size: .82rem; }
+h1 { font-size: 1rem; margin: 0; }
+.pill { font-size: .72rem; color: #86efac; }
+.empty { border: 1px dashed var(--border); border-radius: 16px; padding: 34px 16px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--text); font-size: 1.1rem; }
+.empty button { margin-top: 14px; padding: 12px 20px; }
+.viewer { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-top: 4px; }
+#stage { display: flex; justify-content: center; }
+#canvas { display: block; max-width: 100%; max-height: 30vh; background: #000; border-radius: 8px; }
+.transport { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 0; }
+.transport button { width: 44px; flex: none; }
+.transport span { font-size: .76rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+input[type=range] { flex: 1; min-width: 0; width: 100%; accent-color: var(--acc); }
+.row { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; }
+.row button { flex: 0 0 auto; font-size: .84rem; }
+#stickers button { font-size: 1.3rem; padding: 4px 9px; }
+#clips button { width: 76px; padding: 4px; font-size: .7rem; }
+#clips img { display: block; width: 100%; height: 42px; object-fit: cover; border-radius: 6px; background: #000; }
+.tabs button { flex: 1 0 auto; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-top: 4px; }
+label { display: flex; align-items: center; gap: 10px; font-size: .84rem; margin: 8px 0; }
+label span { width: 70px; flex: none; color: var(--muted); }
+label output { width: 52px; flex: none; text-align: right; font-size: .76rem; color: var(--muted); }
+input[type=text] { width: 100%; font-size: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+.note { font-size: .78rem; color: var(--muted); margin: 6px 0; }
+.about { color: var(--muted); font-size: .84rem; margin-top: 20px; }
+.about h2 { font-size: .95rem; color: var(--text); }
+.actions { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 20; width: 100%; max-width: 620px; display: flex; gap: 8px; padding: 8px 12px 62px; background: var(--bg); }
+.actions button { flex: 1; }
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 56px; z-index: 50; background: rgba(5,10,18,.93); display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; overflow-y: auto; }
+.overlay > div { width: 100%; max-width: 360px; margin: auto; }
+#preview-canvas, #result { display: block; max-width: 100%; max-height: 42vh; margin: 8px auto; background: #000; border-radius: 8px; }
+#result { width: 100%; }
+.overlay button { margin: 6px 3px 0; }
+#busy progress { width: 100%; height: 12px; accent-color: var(--acc); }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 80; background: #1e293b; border-radius: 999px; padding: 8px 14px; font-size: .84rem; max-width: 92vw; text-align: center; }
+#media { position: fixed; width: 2px; height: 2px; overflow: hidden; opacity: .01; pointer-events: none; left: 0; top: 0; z-index: -1; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <a href="../index.html">← PlayMixGames</a>
+    <h1>Video Editor</h1>
+    <span class="pill">🔒 Videos stay on your device</span>
+  </header>
+
+  <main>
+    <div id="empty" class="empty">
+      <b>Edit a video</b>
+      Choose videos or photos. No sign-up, no watermark.<br>
+      <button class="primary" type="button" data-pick>🎬 Choose videos or photos</button>
+      <p class="note">Works best with short clips, up to a few minutes.</p>
+    </div>
+
+    <div id="editor" hidden>
+      <div class="viewer">
+      <div id="stage"><canvas id="canvas" width="720" height="1280" aria-label="Video preview"></canvas></div>
+      <div class="transport">
+        <button id="play" type="button" aria-label="Play">▶</button>
+        <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position">
+        <span id="time">0:00 / 0:00</span>
+      </div>
+      </div>
+      <div id="clips" class="row" aria-label="Clips"></div>
+      <div class="row">
+        <button id="split" type="button">✂ Split</button>
+        <button id="left" type="button">◀ Move</button>
+        <button id="right" type="button">Move ▶</button>
+        <button id="remove" type="button">🗑 Delete</button>
+      </div>
+      <div class="row tabs">
+        <button type="button" data-panel="trim" class="on">✂ Trim</button>
+        <button type="button" data-panel="speed">⏩ Speed &amp; Sound</button>
+        <button type="button" data-panel="shape">▭ Shape</button>
+        <button type="button" data-panel="filter">🎨 Filter</button>
+        <button type="button" data-panel="text">🔤 Text</button>
+        <button type="button" data-panel="sticker">😊 Sticker</button>
+        <button type="button" data-panel="music">🎵 Music</button>
+      </div>
+
+      <div class="panel" id="panel-trim">
+        <div id="trim-video">
+          <label><span>Start</span><input id="in" type="range" min="0" step="0.1"><output id="in-out"></output></label>
+          <label><span>End</span><input id="out" type="range" min="0" step="0.1"><output id="out-out"></output></label>
+        </div>
+        <label id="trim-photo"><span>Show for</span><input id="length" type="range" min="1" max="15" step="0.5"><output id="length-out"></output></label>
+      </div>
+      <div class="panel" id="panel-speed" hidden>
+        <div id="speed-box">
+          <div id="speeds" class="row"></div>
+          <label><span>Volume</span><input id="volume" type="range" min="0" max="1" step="0.05"><output id="volume-out"></output></label>
+        </div>
+        <p id="speed-photo" class="note">Photos have no speed or sound.</p>
+      </div>
+      <div class="panel" id="panel-shape" hidden>
+        <div id="ratios" class="row"></div>
+        <div id="fits" class="row"></div>
+        <p class="note">Space around the picture:</p>
+        <div id="backs" class="row"></div>
+        <div class="row"><button id="rotate" type="button">⟳ Rotate clip</button><button id="flip" type="button">⇋ Mirror clip</button></div>
+      </div>
+      <div class="panel" id="panel-filter" hidden>
+        <div id="filters" class="row"></div>
+        <p id="no-filter" class="note" hidden>This browser does not support filters.</p>
+        <div class="row"><button id="fade" type="button" aria-pressed="false">🌓 Fade between clips</button></div>
+      </div>
+      <div class="panel" id="panel-text" hidden>
+        <input id="text" type="text" maxlength="60" placeholder="Type a title or caption" aria-label="Text on video">
+        <label><span>Size</span><input id="text-size" type="range" min="4" max="14" value="7"></label>
+        <div id="positions" class="row"></div>
+      </div>
+      <div class="panel" id="panel-sticker" hidden>
+        <div id="stickers" class="row"></div>
+        <label><span>Size</span><input id="sticker-size" type="range" min="8" max="40" value="18"></label>
+        <p class="note">Drag on the video to move the sticker.</p>
+      </div>
+      <div class="panel" id="panel-music" hidden>
+        <div class="row"><button id="music-pick" type="button">🎵 Choose music</button><button id="music-remove" type="button" hidden>Remove</button></div>
+        <p id="music-name" class="note">No music added. Use only music you are allowed to use.</p>
+        <label><span>Volume</span><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+      </div>
+    </div>
+
+    <section class="about">
+      <h2>Free online video editor</h2>
+      <p>Make short videos for birthdays, travel, school and social media. Trim and split clips, join videos and photos, add your own music, a caption and stickers, change speed, shape and colour filter, and save the result without a watermark. Your videos are edited in your browser and are not uploaded.</p>
+    </section>
+  </main>
+</div>
+
+<div id="actions" class="actions" hidden>
+  <button id="add" type="button">＋ Add clips</button>
+  <button id="export" class="primary" type="button">⬇ Save video</button>
+</div>
+
+<div id="preview" class="overlay" role="dialog" aria-label="Preview before saving" hidden>
+  <div>
+    <b>Preview: this is what will be saved</b>
+    <canvas id="preview-canvas"></canvas>
+    <p class="note"><span id="preview-time"></span><br><span id="preview-info"></span></p>
+    <button id="preview-play" type="button">▶ Play again</button>
+    <button id="preview-save" class="primary" type="button">⬇ Looks good, save</button>
+    <button id="preview-back" type="button">Back to editing</button>
+  </div>
+</div>
+
+<div id="busy" class="overlay" role="dialog" aria-label="Saving video" hidden>
+  <div>
+    <div id="working">
+      <b>Making your video…</b>
+      <p class="note">Keep this screen open. It takes about as long as the video.</p>
+      <progress id="progress" max="1" value="0"></progress>
+      <button id="cancel" type="button">Cancel</button>
+    </div>
+    <div id="done" hidden>
+      <b>Your video is ready</b>
+      <video id="result" controls playsinline></video>
+      <p id="result-length" class="note"></p>
+      <p id="done-info" class="note"></p>
+      <a id="download"><button class="primary" type="button">⬇ Download</button></a>
+      <button id="share" type="button" hidden>↗ Share</button>
+      <button id="close" type="button">Back to editing</button>
+    </div>
+  </div>
+</div>
+
+<input id="file" type="file" accept="video/*,image/*" multiple hidden>
+<input id="music-file" type="file" accept="audio/*" hidden>
+<div id="media" aria-hidden="true"></div>
+<div id="toast" role="status" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
