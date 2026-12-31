@@ -2,14 +2,14 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const STYLES = [['cartoon', 'Cartoon'], ['toon3d', '3D cartoon'], ['figure', '3D figure'], ['comic', 'Comic'], ['anime', 'Anime soft'], ['sketch', 'Sketch'], ['pencil', 'Colour pencil'], ['pop', 'Pop art'], ['original', 'Original']];
+  const STYLES = [['pencil', 'Colour pencil'], ['sketch', 'Sketch'], ['cartoon', 'Cartoon'], ['comic', 'Comic'], ['anime', 'Anime soft'], ['pop', 'Pop art'], ['original', 'Original']];
   const MAX = 1200;   // longest side of the saved picture; larger takes too long on a phone
 
   let photo = null;          // canvas holding the photo being edited (after any crop)
   let full = null;           // the whole photo, kept so that a crop can be changed or undone
   let area = { x: 0, y: 0, w: 1, h: 1 };   // the crop, as parts of the whole photo
   let pixels = null, cache = {}, toon = null;
-  let style = 'cartoon', showOriginal = false, timer = 0, result = null;
+  let style = 'pencil', showOriginal = false, timer = 0, result = null;
 
   function toast(msg) {
     const t = $('toast');
@@ -30,90 +30,14 @@
     return out;
   }
 
-  // Puts the figure picture in a toy package. The caption becomes the name on the box.
-  function toyBox(source, name) {
-    const c = makeCanvas(900, 1200), g = c.getContext('2d');
-    const round = (x, y, w, h, r) => {
-      g.beginPath();
-      g.moveTo(x + r, y);
-      g.arcTo(x + w, y, x + w, y + h, r);
-      g.arcTo(x + w, y + h, x, y + h, r);
-      g.arcTo(x, y + h, x, y, r);
-      g.arcTo(x, y, x + w, y, r);
-      g.closePath();
-    };
-    const write = (text, y, size, colour, maxWidth = 800) => {
-      g.font = `900 ${size}px system-ui, sans-serif`;
-      const wide = g.measureText(text).width;
-      if (wide > maxWidth) g.font = `900 ${size * maxWidth / wide}px system-ui, sans-serif`;
-      g.fillStyle = colour;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(text, 450, y);
-    };
-    const card = g.createLinearGradient(0, 0, 900, 1200);
-    card.addColorStop(0, '#f97316');
-    card.addColorStop(1, '#9f1239');
-    g.fillStyle = card;
-    g.fillRect(0, 0, 900, 1200);
-    g.fillStyle = 'rgba(255,255,255,.08)';
-    for (let i = -1200; i < 900; i += 110) { g.beginPath(); g.moveTo(i, 1200); g.lineTo(i + 1200, 0); g.lineTo(i + 1250, 0); g.lineTo(i + 50, 1200); g.fill(); }
-    g.fillStyle = '#2a0f08';
-    round(385, 22, 130, 34, 17); g.fill();              // hanging hole
-    write(name.toUpperCase(), 120, 76, '#fff');
-    write('ACTION FIGURE', 185, 34, '#ffe08a');
-
-    // window with the figure; a little more is kept at the top, where faces usually are
-    const wx = 55, wy = 235, ww = 590, wh = 860;
-    g.save();
-    g.shadowColor = 'rgba(0,0,0,.5)';
-    g.shadowBlur = 34;
-    g.shadowOffsetY = 14;
-    g.fillStyle = '#fff6e8';
-    round(wx - 12, wy - 12, ww + 24, wh + 24, 42); g.fill();
-    g.restore();
-    g.save();
-    round(wx, wy, ww, wh, 34); g.clip();
-    const cover = Math.max(ww / source.width, wh / source.height);
-    const whole = Math.min(ww / source.width, wh / source.height);
-    const k = Math.min(cover, whole * 1.35);   // a wide photo is not cut down to a thin middle strip
-    g.drawImage(source, wx + (ww - source.width * cover) / 2, wy + (wh - source.height * cover) * 0.3, source.width * cover, source.height * cover);
-    g.fillStyle = 'rgba(30,10,5,.55)';
-    g.fillRect(wx, wy, ww, wh);
-    g.drawImage(source, wx + (ww - source.width * k) / 2, wy + (wh - source.height * k) * 0.45, source.width * k, source.height * k);
-    const shine = g.createLinearGradient(wx, wy, wx + ww, wy + wh * 0.6);   // clear plastic cover
-    shine.addColorStop(0.16, 'rgba(255,255,255,0)');
-    shine.addColorStop(0.24, 'rgba(255,255,255,.3)');
-    shine.addColorStop(0.3, 'rgba(255,255,255,.04)');
-    shine.addColorStop(0.36, 'rgba(255,255,255,.16)');
-    shine.addColorStop(0.42, 'rgba(255,255,255,0)');
-    g.fillStyle = shine;
-    g.fillRect(wx, wy, ww, wh);
-    g.restore();
-
-    ['📱', '🎧', '☕', '⭐'].forEach((item, i) => {       // accessories in their own slots
-      const y = 235 + i * 218;
-      g.fillStyle = 'rgba(255,246,232,.93)';
-      round(680, y, 170, 200, 30); g.fill();
-      g.font = '92px system-ui, sans-serif';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillStyle = '#000';
-      g.fillText(item, 765, y + 104);
-    });
-    write('COLLECTOR EDITION  ★  MADE FROM MY PHOTO', 1148, 30, '#fff');
-    return c;
-  }
-
   // Draws the finished picture, with the caption on top
   function paint() {
-    const boxed = !showOriginal && style === 'figure';
-    const source = showOriginal ? photo : boxed && toon ? toyBox(toon, $('caption').value.trim() || 'Super Hero') : toon;
+    const source = showOriginal ? photo : toon;
     if (!source) return;
     if (canvas.width !== source.width || canvas.height !== source.height) { canvas.width = source.width; canvas.height = source.height; }
     ctx.drawImage(source, 0, 0);
     const text = $('caption').value.trim();
-    if (!text || showOriginal || boxed) return;
+    if (!text || showOriginal) return;
     const W = canvas.width, H = canvas.height;
     let size = Math.min(W, H) * 0.085;
     const font = () => { ctx.font = `900 ${size}px system-ui, sans-serif`; };
@@ -138,7 +62,6 @@
       try { toon = filtered(photo, style, cache); }
       catch (e) { toast('This photo is too big for this device. Try a smaller one.'); toon = photo; }
       $('working').hidden = true;
-      $('caption').placeholder = style === 'figure' ? 'Name on the toy box' : 'Add a caption (optional)';
       paint();
     }, delay);
   }
@@ -157,7 +80,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.style = id;
-      const view = id === 'figure' ? toyBox(filtered(small, id, store), 'Hero') : filtered(small, id, store);
+      const view = filtered(small, id, store);
       const copy = makeCanvas(view.width, view.height);
       copy.getContext('2d').drawImage(view, 0, 0);
       b.append(copy, name);

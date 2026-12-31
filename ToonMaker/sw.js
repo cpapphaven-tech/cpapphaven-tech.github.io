@@ -1,6 +1,6 @@
 /* Offline support for Toon Maker. Uses the internet copy when there is one,
    so updates show up at once, and the saved copy when there is not. */
-const CACHE = 'pmg-toon-v2';
+const CACHE = 'pmg-toon-v3';
 const FILES = ['./', 'index.html', 'app.js', 'filters.js', 'icon.svg'];
 const HOME = new URL('./', self.location).pathname;
 
