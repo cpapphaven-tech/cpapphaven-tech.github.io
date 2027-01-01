@@ -65,14 +65,14 @@
             <span>AI</span>
         </div>
 
-        <!-- 10 Round Bowling-style Scoreboard -->
-        <div id="ui-overlay" style="position: absolute; top: 10px; left: 0; width: 100%; z-index: 10000; display: flex; justify-content: center; pointer-events: none;">
-            <div class="detailed-scoreboard" id="scoreboard-container" style="pointer-events: auto;">
-                <div class="score-header">
-                    <div class="player-name" style="color: #fff; width: 50px;">Rounds</div>
-                    <div class="frames-container" id="round-frames"></div>
-                    <div class="total-score" id="match-score" style="width: 70px;">0-0</div>
-                </div>
+        <!-- Compact match score -->
+        <div id="ui-overlay" style="position: absolute; top: 10px; right: 10px; z-index: 10000; display: flex; justify-content: flex-end; pointer-events: none;">
+            <div class="match-scoreboard" id="scoreboard-container" aria-label="Match score">
+                <span class="score-name">YOU</span>
+                <span class="score-number player-score" id="player-score">0</span>
+                <span class="score-separator">-</span>
+                <span class="score-number ai-score" id="ai-score">0</span>
+                <span class="score-name">AI</span>
             </div>
         </div>
 

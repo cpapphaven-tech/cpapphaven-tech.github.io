@@ -196,7 +196,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0a0a10);
 scene.fog = new THREE.FogExp2(0x0a0a10, 0.015);
 
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 // Top down angled view
 camera.position.set(0, 22, 28);
 camera.lookAt(0, 0, 4);
@@ -208,12 +208,25 @@ const renderer = new THREE.WebGLRenderer({
     antialias: !isMobile,
     powerPreference: "high-performance"
 });
-renderer.setSize(window.innerWidth, window.innerHeight - 110); // Minus header and banner ad
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // Cap resolution for performance
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+function resizeRenderer() {
+    const canvas = renderer.domElement;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+}
+
+resizeRenderer();
+window.addEventListener('resize', resizeRenderer);
+window.visualViewport?.addEventListener('resize', resizeRenderer);
 
 // HDR Environment
 const rgbeLoader = new THREE.RGBELoader();
@@ -826,9 +839,3 @@ async function updateGameSession(fields) {
     } catch (e) { }
 }
 
-// Resize handling
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / (window.innerHeight - 110);
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight - 110);
-});

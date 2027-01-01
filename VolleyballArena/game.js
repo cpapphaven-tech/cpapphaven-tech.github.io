@@ -30,37 +30,13 @@ setTimeout(resetMatch, 200);
 let score1 = 0;
 let score2 = 0;
 let currentRound = 0;
-let playerPoints = Array(10).fill(null);
-let aiPoints = Array(10).fill(null);
 let gameState = "MENU"; // MENU, PLAY, POINT, OVER
 
 function updateScoreboard() {
-    const rFrames = document.getElementById("round-frames");
-    if (!rFrames) return;
-    
-    let rHTML = '';
-    
-    for (let i = 0; i < 10; i++) {
-        let content = '';
-        let color = '#fff';
-        if (playerPoints[i] === 1) {
-            content = 'P';
-            color = '#00e5ff';
-        } else if (aiPoints[i] === 1) {
-            content = 'AI';
-            color = '#f43f5e';
-        }
-
-        rHTML += `<div class="frame-box ${i === currentRound ? 'active-frame' : ''}">
-            <div class="frame-number">${i+1}</div>
-            <div class="frame-bottom" style="color: ${color}; text-shadow: 0 0 5px rgba(0,0,0,0.5);">${content}</div>
-        </div>`;
-    }
-    
-    rFrames.innerHTML = rHTML;
-    
-    const mTot = document.getElementById("match-score");
-    if(mTot) mTot.innerHTML = `<span style="color:#00e5ff">${score1}</span>-<span style="color:#f43f5e">${score2}</span>`;
+    const playerScore = document.getElementById("player-score");
+    const aiScore = document.getElementById("ai-score");
+    if (playerScore) playerScore.textContent = score1;
+    if (aiScore) aiScore.textContent = score2;
 }
 
 // Difficulty scaling
@@ -76,7 +52,8 @@ updateDifficulty();
 // Physics Config
 const GRAVITY = 0.45;
 const FRICTION = 0.992;
-const AIR_FRICTION = 0.997;
+const AIR_FRICTION = 0.99;
+const MAX_BALL_SPEED = 5;
 const BOUNCE = 0.85;
 
 // Input
@@ -310,8 +287,15 @@ class Ball {
 
     update() {
         this.vy += GRAVITY * 0.2; // Extra slow gravity
-        this.vx *= AIR_FRICTION * 0.98; // Extra drag
-        this.vy *= AIR_FRICTION * 0.98;
+        this.vx *= AIR_FRICTION;
+        this.vy *= AIR_FRICTION;
+
+        const speed = Math.hypot(this.vx, this.vy);
+        if (speed > MAX_BALL_SPEED) {
+            const scale = MAX_BALL_SPEED / speed;
+            this.vx *= scale;
+            this.vy *= scale;
+        }
 
         this.x += this.vx;
         this.y += this.vy;
@@ -421,8 +405,8 @@ class Player {
             if (targetX > maxX) targetX = maxX;
 
             let maxY = groundY - this.r;
-            const netHeight = Math.max(CH * 0.35, 180);
-            let minY = groundY - netHeight; // Player cannot move higher than the net
+            const maxJumpHeight = Math.max(CH * 0.35, 180);
+            let minY = groundY - maxJumpHeight;
             
             if (targetY > maxY) targetY = maxY;
             if (targetY < minY) targetY = minY;
@@ -482,7 +466,7 @@ class Player {
             else if (this.x > defX + 20) this.vx = -aiSpeed * 0.6;
             else this.vx *= 0.8;
             
-            if(ball.vx > 5 && by < this.y) {
+            if(ball.vx > MAX_BALL_SPEED * 0.5 && by < this.y) {
                this.vx = -aiSpeed; 
             }
         }
@@ -561,7 +545,7 @@ function checkCollisions() {
     });
 
     const groundY = CH - CH * 0.15;
-    const netHeight = Math.max(CH * 0.35, 180);
+    const netHeight = Math.max(CH * 0.175, 90);
     const netWidth = 20;
     const netX = CW / 2;
 
@@ -609,12 +593,8 @@ function handleGoal(scorer) {
     gameState = "POINT";
 
     if (scorer === 1) {
-        playerPoints[currentRound] = 1;
-        aiPoints[currentRound] = 0;
         score1++;
     } else {
-        playerPoints[currentRound] = 0;
-        aiPoints[currentRound] = 1;
         score2++;
     }
     
@@ -664,8 +644,6 @@ function resetMatch() {
     score1 = 0;
     score2 = 0;
     currentRound = 0;
-    playerPoints = Array(10).fill(null);
-    aiPoints = Array(10).fill(null);
     updateScoreboard();
 
     startScreen.classList.add("hidden");
@@ -714,7 +692,7 @@ function drawCourt() {
     ctx.lineTo(CW, groundY);
     ctx.stroke();
 
-    const netHeight = Math.max(CH * 0.35, 180);
+    const netHeight = Math.max(CH * 0.175, 90);
     const netWidth = 16;
     const poleWidth = 8;
     

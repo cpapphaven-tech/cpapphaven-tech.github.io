@@ -317,7 +317,6 @@ function initCandyMatch() {
             if(!matched) preMatch = false;
         }
         
-        document.addEventListener("pointerup", pointerUp);
     }
 
     function checkInitialMatches(i) {
@@ -356,6 +355,7 @@ function initCandyMatch() {
 
         // Fresh interaction (could be start of a drag, or a tap)
         isDragging = true;
+        squareIdBeingReplaced = null;
         squareIdBeingDragged = clickedId;
         this.classList.add("dragging");
     }
@@ -363,6 +363,13 @@ function initCandyMatch() {
     function pointerEnter(e) {
         if (!isDragging || !isPlaying || isAnimating) return;
         squareIdBeingReplaced = parseInt(this.id);
+    }
+
+    function pointerMove(e) {
+        if (!isDragging || !isPlaying || isAnimating) return;
+        const target = document.elementFromPoint(e.clientX, e.clientY)?.closest(".candy-square");
+        const targetId = target && grid.contains(target) ? parseInt(target.id) : null;
+        squareIdBeingReplaced = targetId === squareIdBeingDragged ? null : targetId;
     }
 
     function pointerUp(e) {
@@ -377,6 +384,18 @@ function initCandyMatch() {
             isDragging = false;
         }
     }
+
+    function pointerCancel() {
+        if (squareIdBeingDragged !== null) squares[squareIdBeingDragged].classList.remove("dragging");
+        if (squareIdBeingReplaced !== null) squares[squareIdBeingReplaced].classList.remove("dragging");
+        squareIdBeingDragged = null;
+        squareIdBeingReplaced = null;
+        isDragging = false;
+    }
+
+    document.addEventListener("pointermove", pointerMove);
+    document.addEventListener("pointerup", pointerUp);
+    document.addEventListener("pointercancel", pointerCancel);
 
     function attemptSwap() {
         if (squareIdBeingDragged !== null && squareIdBeingReplaced !== null) {
