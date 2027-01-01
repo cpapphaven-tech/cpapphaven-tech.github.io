@@ -1,6 +1,6 @@
 /* Offline support for My Friend. Uses the internet copy when there is one,
    so updates show up at once, and the saved copy when there is not. */
-const CACHE = 'pmg-myfriend-v1';
+const CACHE = 'pmg-myfriend-v2';
 const FILES = ['./', 'index.html', 'app.js', 'lines.js', 'audio/manifest.js', 'icon.svg'];
 const HOME = new URL('./', self.location).pathname;
 

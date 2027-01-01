@@ -253,15 +253,15 @@
   $('sound').onclick = () => { saved.sound = !saved.sound; if (!saved.sound) hush(); store(); looks(); };
   system.addEventListener('change', looks);
 
-  // The advert runs in a locked frame, so it cannot read anything on this page or saved by it
+  // Keep the ad on a separate origin so its scripts cannot read this page or its saved data.
   function advert() {
     if (/^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:') {
       $('bottom-ad').textContent = 'Ad space (shows on the live site)';
       return;
     }
     const frame = el('iframe', { title: 'Advertisement', scrolling: 'no' });
-    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-    frame.src = '../ad-bottom.html';
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    frame.src = 'https://cpapphaven-tech.github.io/ad-bottom.html';
     $('bottom-ad').append(frame);
   }
 
