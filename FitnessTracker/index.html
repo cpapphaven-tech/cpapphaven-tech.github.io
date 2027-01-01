@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<title>Fitness Tracker – Free Diet Plan Maker, Daily Checklist and Body Tracker | PlayMixGames</title>
+<meta name="description" content="Free fitness tracker with sample Indian diet plans, your own diet plan with a daily tick list, calories and protein, water count, body measurements, progress charts and CSV or Excel export. No sign-up. Works offline.">
+<link rel="canonical" href="https://playmixgames.in/FitnessTracker/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="foods.js?v=1"></script>
+<script defer src="app.js?v=3"></script>
+<style>
+:root { color-scheme: light; --bg:#f3f8f4; --card:#fff; --text:#14261b; --muted:#5b7264; --line:#d8e7dd; --main:#15803d; --soft:#dcfce7; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#0e1712; --card:#17231c; --text:#e8f5ec; --muted:#96b3a1; --line:#2a3d31; --main:#22a352; --soft:#163825; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+button { cursor: pointer; }
+button.primary, button.on { background: var(--main); border-color: var(--main); color: #fff; font-weight: 600; }
+[hidden] { display: none !important; }
+.app { max-width: 640px; margin: 0 auto; padding: 8px 12px 92px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+h1 { font-size: 1.25rem; margin: 6px 0; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.tabs { display: flex; gap: 5px; position: sticky; top: 0; background: var(--bg); padding: 4px 0; z-index: 5; }
+.tabs button { flex: 1; padding: 7px 2px; font-size: .86rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; }
+.row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+.row > .grow { flex: 1; min-width: 0; }
+.datebar button { padding: 6px 14px; }
+.datebar input { flex: 1; text-align: center; }
+.numbers { display: flex; gap: 8px; text-align: center; }
+.numbers div { flex: 1; }
+.numbers b { display: block; font-size: 1.5rem; }
+.numbers small, .note { color: var(--muted); font-size: .8rem; }
+.meter { height: 8px; background: var(--soft); border-radius: 9px; overflow: hidden; margin: 8px 0 0; }
+.meter span { display: block; height: 100%; background: var(--main); }
+.item { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; }
+.item span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item small { display: block; color: var(--muted); }
+.item button { padding: 3px 9px; }
+.tick { cursor: pointer; padding: 9px 0; }
+.tick input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--main); }
+.tick.done span { color: var(--muted); }
+summary { cursor: pointer; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid label { font-size: .8rem; color: var(--muted); }
+.grid input { width: 100%; display: block; color: var(--text); }
+.wide { width: 100%; }
+svg.chart { width: 100%; height: auto; display: block; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .8rem; width: 100%; white-space: nowrap; }
+th, td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; }
+#toast { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: #111827; color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 50; width: max-content; max-width: 90vw; }
+#bottom-ad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--bg); }
+@media (min-width: 820px) {
+  body.pmg-sidebar-open .app { margin-left: calc(280px + max(0px, (100% - 920px) / 2)); margin-right: 0; max-width: min(640px, calc(100% - 280px)); }
+  html body.pmg-sidebar-open #bottom-ad { left: 280px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><a href="../index.html?tab=apps">← PlayMixGames</a><button id="theme" type="button"></button></div>
+  <h1>Fitness Tracker</h1>
+  <nav class="tabs">
+    <button type="button" data-tab="create">Create plan</button>
+    <button type="button" data-tab="diet">Diet plan</button>
+    <button type="button" data-tab="body">Body</button>
+    <button type="button" data-tab="progress">Progress</button>
+    <button type="button" data-tab="sheet">Sheet</button>
+  </nav>
+  <main id="view"></main>
+  <p class="note">For healthy adults. Calorie and protein figures are estimates, and the diet plans are samples, not medical advice. Ask a doctor or dietitian if you are pregnant, under 18 or have a health condition. If tracking food starts to feel stressful, stop and talk to one. Your data stays on this device, so export a backup now and then.</p>
+</div>
+<div id="toast" role="status" hidden></div>
+<input id="import-file" type="file" accept=".csv,text/csv" hidden>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

@@ -292,5 +292,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #0d9488 0%, #6366f1 52%, #134e4a 100%)',
     accent: '#99f6e4',
     features: ['Girl or boy voice', 'Daily planner', 'Mood check-in', 'Private']
+  },
+  {
+    id: 'fitness-tracker',
+    description: "Free fitness tracker with sample Indian diet plans, daily food tick list, water count, body measurements, progress charts and CSV or Excel export. Works offline.",
+    name: 'Fitness Tracker – Diet and Body Diary',
+    shortName: 'Fitness Tracker',
+    tagline: 'Diet plan, daily ticks and measurements.',
+    genre: 'Health & Fitness',
+    icon: 'FitnessTracker/icon.svg',
+    emoji: '🥗',
+    href: 'FitnessTracker/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #16a34a 0%, #0891b2 52%, #14532d 100%)',
+    accent: '#bbf7d0',
+    features: ['Diet plans', 'Daily tick list', 'Body tracking', 'Excel export']
   }
 ];
