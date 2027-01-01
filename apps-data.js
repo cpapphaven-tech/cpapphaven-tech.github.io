@@ -276,5 +276,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #4f46e5 0%, #0ea5e9 52%, #312e81 100%)',
     accent: '#c7d2fe',
     features: ['Visual lessons', 'Quick quizzes', 'Daily streak', 'Works offline']
+  },
+  {
+    id: 'my-friend',
+    description: "Free private companion for your day. Chat about stress, sleep or plans with a girl or boy voice, check your mood, plan three tasks and breathe calmly.",
+    name: 'My Friend – Wellbeing Companion',
+    shortName: 'My Friend',
+    tagline: 'Talk, plan your day and feel calmer.',
+    genre: 'Health & Fitness',
+    icon: 'MyFriend/icon.svg',
+    emoji: '🤗',
+    href: 'MyFriend/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #0d9488 0%, #6366f1 52%, #134e4a 100%)',
+    accent: '#99f6e4',
+    features: ['Girl or boy voice', 'Daily planner', 'Mood check-in', 'Private']
   }
 ];
