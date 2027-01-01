@@ -260,5 +260,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #57534e 0%, #78716c 52%, #292524 100%)',
     accent: '#d6d3d1',
     features: ['New puzzle daily', 'Newspaper style', 'Print or play', 'Works offline']
+  },
+  {
+    id: 'learn-daily',
+    description: "Free micro-learning app with short visual lessons and quizzes on planning, sleep, confidence, stress, exercise, yoga, careers, online safety and more. Works offline.",
+    name: 'Learn Daily – Short Lessons',
+    shortName: 'Learn Daily',
+    tagline: 'Learn something useful in five minutes.',
+    genre: 'Education',
+    icon: 'LearnDaily/icon.svg',
+    emoji: '💡',
+    href: 'LearnDaily/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #4f46e5 0%, #0ea5e9 52%, #312e81 100%)',
+    accent: '#c7d2fe',
+    features: ['Visual lessons', 'Quick quizzes', 'Daily streak', 'Works offline']
   }
 ];

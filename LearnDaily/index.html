@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Learn Daily – Free Visual Micro-Learning Lessons | PlayMixGames</title>
+<meta name="description" content="Free micro-learning: short visual lessons with quizzes on money basics, memory, habits, planning, sleep, confidence, stress, exercise, yoga, communication, careers, online safety and more. No sign-up. Works offline after the first visit.">
+<link rel="canonical" href="https://playmixgames.in/LearnDaily/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="lessons.js?v=2"></script>
+<script defer src="more.js?v=1"></script>
+<script defer src="app.js?v=2"></script>
+<script>
+  // Chosen theme is set before the page is drawn, so there is no white flash
+  try { const t = JSON.parse(localStorage.getItem('pmg-learndaily-v1') || '{}').theme; document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { /* light */ }
+</script>
+<style>
+:root { --bg:#f6f6fd; --card:#fff; --text:#1e1b3a; --muted:#64628a; --line:#e3e2f5; --main:#4f46e5; --soft:#ecebff; }
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121122; --card:#1d1b33; --text:#eeedfb; --muted:#aaa8d0; --line:#34315a; --soft:#2b2850; }
+[data-theme="dark"] .box { background: #2b2850; border-color: #5b55b8; }
+[data-theme="dark"] .box:nth-of-type(4n+2) { background: #12324a; border-color: #1d6f9c; }
+[data-theme="dark"] .box:nth-of-type(4n+3) { background: #14362a; border-color: #2a7a52; }
+[data-theme="dark"] .box:nth-of-type(4n) { background: #3a2f12; border-color: #8a6a1c; }
+[data-theme="dark"] .vs .box b { border-color: rgba(255,255,255,.18); }
+[data-theme="dark"] .big b { color: #a5b4fc; }
+[data-theme="dark"] .answers button.right { background: #14452c; }
+[data-theme="dark"] .answers button.wrong { background: #4c1d1d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+button.primary { background: var(--main); border-color: var(--main); color: #fff; font-weight: 700; }
+button:disabled { opacity: .4; cursor: default; }
+[hidden] { display: none !important; }
+.app { max-width: 680px; margin: 0 auto; padding: 10px 14px 96px; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
+.top a { color: var(--muted); text-decoration: none; }
+.top .right { display: flex; align-items: center; gap: 10px; }
+#theme { padding: 4px 10px; font-size: .82rem; }
+.chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+.chips button { flex: none; border-radius: 99px; padding: 6px 12px; font-size: .85rem; }
+.chips button.on { background: var(--main); border-color: var(--main); color: #fff; }
+h1 { font-size: 1.35rem; margin: 8px 0; }
+h2 { font-size: 1.05rem; margin: 18px 0 8px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { flex: 1; padding: 8px; }
+.tabs button.on { background: var(--main); color: #fff; border-color: var(--main); }
+.hero { display: block; width: 100%; text-align: left; border: 0; color: #fff; background: linear-gradient(135deg,#4f46e5,#0ea5e9); border-radius: 18px; padding: 16px; margin-top: 12px; }
+.hero small, .hero span { display: block; opacity: .9; }
+.hero b { display: block; font-size: 1.25rem; }
+.goal { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; color: var(--muted); margin-top: 8px; }
+#search { background: var(--card); color: var(--text); width: 100%; margin-top: 12px; padding: 10px 14px; font: inherit; border: 1px solid var(--line); border-radius: 12px; }
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+.course { text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.course i { font-style: normal; font-size: 1.8rem; }
+.course small, .row small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.meter { height: 6px; background: var(--soft); border-radius: 9px; margin-top: auto; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--main); }
+.row { display: flex; width: 100%; text-align: left; align-items: center; gap: 12px; margin-bottom: 8px; }
+.row em { font-style: normal; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.row.done em { background: #16a34a; color: #fff; }
+.row span { flex: 1; }
+.row span b, .row span small { display: block; }
+.segments { display: flex; gap: 4px; margin: 10px 0; }
+.segments i { flex: 1; height: 5px; border-radius: 9px; background: var(--line); }
+.segments i.on { background: var(--main); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-height: 380px; }
+.card h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.card p { margin: 0 0 14px; }
+.controls { display: flex; gap: 8px; margin-top: 10px; position: sticky; bottom: 66px; background: var(--bg); padding: 6px 0; z-index: 5; }
+.controls .primary { flex: 1; }
+.answers button { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+.answers button:disabled { opacity: .55; }
+.answers button.right, .answers button.wrong { opacity: 1; }
+.answers button.right { background: #dcfce7; border-color: #16a34a; }
+.answers button.wrong { background: #fee2e2; border-color: #dc2626; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 6px; text-align: center; font-size: .78rem; color: var(--muted); }
+.stats b { display: block; font-size: 1.5rem; color: var(--text); }
+.about { color: var(--muted); font-size: .88rem; margin-top: 24px; border-top: 1px solid var(--line); }
+
+/* pictures */
+.pic { margin-top: 6px; text-align: center; font-weight: 600; font-size: .92rem; }
+.pic > * { animation: rise .45s ease both; animation-delay: calc(var(--i, 0) * .12s); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .pic > * { animation: none; } }
+.box { border-radius: 12px; padding: 9px 10px; background: var(--soft); border: 2px solid #c7c4ff; }
+.box:nth-of-type(4n+2) { background: #e0f2fe; border-color: #7dd3fc; }
+.box:nth-of-type(4n+3) { background: #dcfce7; border-color: #86efac; }
+.box:nth-of-type(4n) { background: #fef3c7; border-color: #fcd34d; }
+.flow .arrow { color: var(--muted); line-height: 1.3; }
+.cycle, .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cycle .box:nth-child(1) { order: 1; } .cycle .box:nth-child(2) { order: 2; } .cycle .box:nth-child(3) { order: 4; } .cycle .box:nth-child(4) { order: 3; }
+.cycle .box::after { content: " →"; color: var(--muted); }
+.cycle .box:nth-child(2)::after { content: " ↓"; }
+.cycle .box:nth-child(3)::after { content: ""; } .cycle .box:nth-child(3)::before { content: "← "; color: var(--muted); }
+.cycle .box:nth-child(4)::after { content: " ↑"; }
+.stack .box { margin: 0 auto 6px; }
+.stack .box:nth-child(1) { width: 66%; } .stack .box:nth-child(2) { width: 83%; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vs .box b { display: block; border-bottom: 1px solid rgba(0,0,0,.12); margin-bottom: 4px; }
+.vs .box span { display: block; font-weight: 400; }
+.bars { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 170px; }
+.bars div { flex: 1; max-width: 90px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; font-size: .8rem; }
+.bars i { display: block; background: linear-gradient(#0ea5e9,#4f46e5); border-radius: 8px 8px 0 0; transform-origin: bottom; animation: grow .8s ease both; animation-delay: calc(var(--i) * .12s); }
+@keyframes grow { from { transform: scaleY(0); } }
+.bars small { color: var(--muted); font-weight: 400; }
+.big b { display: block; font-size: clamp(2rem, 11vw, 3.4rem); color: var(--main); line-height: 1.15; }
+.big span { color: var(--muted); }
+
+#bottom-ad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--bg); }
+@media (min-width: 820px) {
+  body.pmg-sidebar-open .app { margin-left: calc(280px + max(0px, (100% - 960px) / 2)); margin-right: 0; max-width: min(680px, calc(100% - 280px)); }
+  html body.pmg-sidebar-open #bottom-ad { left: 280px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><a href="../index.html?tab=apps">← PlayMixGames</a><span class="right"><span id="streak"></span><button type="button" id="theme">🌙 Dark</button></span></div>
+  <h1>Learn Daily</h1>
+  <nav class="tabs">
+    <button type="button" data-tab="learn">Learn</button>
+    <button type="button" data-tab="saved">Saved</button>
+    <button type="button" data-tab="progress">Progress</button>
+  </nav>
+  <main id="view"></main>
+  <section class="about">
+    <h2>Learn something in five minutes</h2>
+    <p>Learn Daily is a free micro-learning app. Each lesson has four short picture cards and a two-question quiz. Topics include planning, sleep, decision making, confidence, stress, focus, exercise, yoga, relationships, parenting, careers, public speaking, online safety, money, memory, science and philosophy. Lessons are for general learning, not financial or medical advice. See a professional for health concerns. Your progress is saved only on this device.</p>
+  </section>
+</div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>
