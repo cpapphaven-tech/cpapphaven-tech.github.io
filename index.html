@@ -404,7 +404,7 @@ function sizeBooksFrame() {
   const frame = document.getElementById('books-frame');
   if (!frame) return;
   const header = document.querySelector('.as-header')?.offsetHeight || 0;
-  frame.style.height = Math.max(320, window.innerHeight - header - 52) + 'px';
+  frame.style.height = Math.max(0, window.innerHeight - header - 72) + 'px';
 }
 
 function syncBooksFrame(visible) {
