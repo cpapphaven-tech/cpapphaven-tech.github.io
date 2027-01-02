@@ -414,10 +414,9 @@
         gameCanvas.width = w;
         gameCanvas.height = h;
 
-        // "Keep space for 320 x 50 at bottom and 160 x 600 at right side for ad. we display ad from ads.js file."
-        // We ensure we do not touch bottom 60px and right 160px on large screens.
+        // Keep a generous bottom buffer for the ad overlay, including when this game is inside an iframe.
         let safeW = w;
-        let safeH = h - 60; // 50px ad + 10px buffer
+        let safeH = h - 120; // 50px ad + 70px clearance
         if (w >= 768) safeW = w - 160;
 
         // Circle dimensions (shrink to prevent overlap)
