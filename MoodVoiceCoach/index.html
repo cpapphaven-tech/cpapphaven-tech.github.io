@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<title>Mood &amp; Voice Coach – Free Expression Tracker and Speaking Practice | PlayMixGames</title>
+<meta name="description" content="Practise speaking and check your facial expression free in your browser. Live smile and frown scores, photo summary, 60-second video practice with voice clarity, pace, filler words and tips. No sign-up, no uploads to us.">
+<link rel="canonical" href="https://playmixgames.in/MoodVoiceCoach/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="voice.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+<style>
+:root { color-scheme: light; --bg:#f6f5fb; --card:#fff; --text:#1c1830; --muted:#655f7d; --line:#e4e1f0; --main:#6d28d9; --soft:#ede9fe; --warn:#b45309; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#100e19; --card:#1a1727; --text:#eeecf8; --muted:#a39dbd; --line:#2e2a42; --main:#8b5cf6; --soft:#2a2243; --warn:#fbbf24; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, select, textarea, .btn { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px; min-width: 0; }
+button, .btn { cursor: pointer; text-align: center; text-decoration: none; }
+button.primary, .btn.primary { background: var(--main); border-color: var(--main); color: #fff; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+[hidden] { display: none !important; }
+.app { max-width: 680px; margin: 0 auto; padding: 8px 12px 92px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+h1 { font-size: 1.35rem; margin: 6px 0; letter-spacing: -.01em; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.tabs { display: flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 14px; }
+.tabs button { flex: 1; border: 0; background: none; padding: 8px 4px; }
+.tabs button.on { background: var(--card); font-weight: 700; box-shadow: 0 1px 4px #0002; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-top: 12px; }
+.badge { display: inline-block; background: var(--soft); border-radius: 99px; padding: 4px 12px; font-size: .78rem; margin-top: 10px; }
+.note { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+.error { border-color: var(--warn); color: var(--warn); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.row > * { flex: 1 1 130px; }
+.stage { position: relative; background: #0b0a12; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; display: grid; place-items: center; color: #b9b4d0; text-align: center; max-height: 52vh; width: 100%; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage .mirror { transform: scaleX(-1); }
+.timer { position: absolute; top: 8px; right: 8px; background: #000a; color: #fff; border-radius: 99px; padding: 3px 12px; font-variant-numeric: tabular-nums; z-index: 2; }
+#wave { width: 100%; height: 56px; display: block; margin-top: 8px; color: var(--main); }
+.meter { height: 9px; background: var(--soft); border-radius: 9px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--main); border-radius: 9px; transition: width .15s; }
+.score { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-top: 10px; }
+.score b { font-variant-numeric: tabular-nums; }
+.score .meter { grid-column: 1 / -1; }
+.rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.ring { width: 88px; max-width: 100%; aspect-ratio: 1; margin: 0 auto 4px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--main) calc(var(--p) * 1%), var(--soft) 0); position: relative; }
+.ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--card); }
+.ring b { position: relative; font-size: 1.25rem; }
+.big { font-size: 1.6rem; font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .card { margin-top: 0; }
+.chips span { display: inline-block; background: var(--soft); border-radius: 99px; padding: 2px 10px; margin: 0 6px 6px 0; font-size: .85rem; }
+textarea { width: 100%; min-height: 90px; resize: vertical; border-radius: 12px; }
+label.check { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: .85rem; }
+label.check input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--main); }
+.item { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 7px 0; font-size: .88rem; }
+.item small { color: var(--muted); white-space: nowrap; }
+img.shot { width: 100%; border-radius: 14px; display: block; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; }
+#toast { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: #111827; color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 70; width: max-content; max-width: 90vw; }
+#bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; min-height: 50px; display: flex; justify-content: center; background: var(--bg); z-index: 60; }
+@media (max-width: 420px) { .two { grid-template-columns: 1fr; } }
+@media (min-width: 820px) {
+  body.pmg-sidebar-open .app { margin-left: calc(280px + max(0px, (100% - 960px) / 2)); margin-right: 0; max-width: min(680px, calc(100% - 280px)); }
+  html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><a href="../index.html?tab=apps">← PlayMixGames</a><button id="theme" type="button"></button></div>
+  <h1>Mood &amp; Voice Coach</h1>
+  <nav class="tabs">
+    <button type="button" data-tab="face" class="on">Expression</button>
+    <button type="button" data-tab="voice">Speaking</button>
+    <button type="button" data-tab="progress">Progress</button>
+  </nav>
+
+  <section id="face">
+    <span class="badge">🔒 Live camera processing stays on your device.</span>
+    <div class="card error" id="face-error" role="alert" hidden></div>
+    <div class="card">
+      <div class="stage"><p id="face-hint">Turn on the camera, or choose a photo,<br>to see your expression scores.</p><video id="cam" class="mirror" playsinline muted hidden></video></div>
+      <div class="row">
+        <button type="button" id="cam-start" class="primary">Start camera</button>
+        <button type="button" id="capture" class="primary" hidden>Capture Photo</button>
+        <button type="button" id="cam-stop" hidden>Stop camera</button>
+        <button type="button" id="pick-photo">Choose a photo</button>
+      </div>
+      <input id="photo-file" type="file" accept="image/*" hidden>
+    </div>
+    <div class="card" id="live">
+      <div class="score"><span>😊 Smile / happiness</span><b id="v-smile">–</b><div class="meter"><span id="m-smile"></span></div></div>
+      <div class="score"><span>🙁 Sadness / frown</span><b id="v-sad">–</b><div class="meter"><span id="m-sad"></span></div></div>
+      <div class="score"><span>😐 Neutral</span><b id="v-neutral">–</b><div class="meter"><span id="m-neutral"></span></div></div>
+      <div class="score"><span>👀 Engagement (facing the camera)</span><b id="v-engaged">–</b><div class="meter"><span id="m-engaged"></span></div></div>
+      <p class="note">These measure face movements, not how you really feel. They are not a health check.</p>
+    </div>
+    <div class="card" id="summary" hidden></div>
+  </section>
+
+  <section id="voice" hidden>
+    <span class="badge">🔒 Your video is analysed on your device and is not uploaded to us.</span>
+    <div class="card error" id="voice-error" role="alert" hidden></div>
+    <div class="card">
+      <h2>Your topic</h2>
+      <p id="topic" style="margin:0"></p>
+      <div class="row"><button type="button" id="new-topic">Another topic</button></div>
+    </div>
+    <div class="card">
+      <div class="stage"><p id="rec-hint">Record up to 60 seconds,<br>or upload an MP4 or WebM video.</p><video id="rec-cam" class="mirror" playsinline muted hidden></video><video id="playback" playsinline controls hidden></video><span class="timer" id="timer" hidden></span></div>
+      <canvas id="wave" width="600" height="56" hidden></canvas>
+      <div class="meter" id="level" hidden><span></span></div>
+      <label class="check"><input type="checkbox" id="words-on"><span>Write down my words while I record, for pace and filler words. Your browser may send the sound to its own speech service (such as Google or Apple). <select id="lang" aria-label="Speaking language"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></span></label>
+      <div class="row">
+        <button type="button" id="rec-start" class="primary">Record</button>
+        <button type="button" id="rec-stop" class="primary" hidden>Stop</button>
+        <button type="button" id="pick-video">Upload video</button>
+      </div>
+      <input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
+    </div>
+    <div class="card" id="review" hidden>
+      <h2>What you said</h2>
+      <textarea id="transcript" placeholder="Your words appear here. You can fix them, add the “um”s the browser missed, or type them for an uploaded video."></textarea>
+      <div class="row"><button type="button" id="analyze" class="primary">Analyze Communication</button><a class="btn" id="save-video">Download video</a></div>
+    </div>
+    <div id="results" hidden></div>
+  </section>
+
+  <section id="progress" hidden></section>
+
+  <p class="note">Scores are automatic estimates for practice. They are not a medical, psychological or hiring assessment. Videos and photos are not saved by this app; only your scores are kept on this device.</p>
+</div>
+<div id="toast" role="status" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad"></div>
+<script>addEventListener('load', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

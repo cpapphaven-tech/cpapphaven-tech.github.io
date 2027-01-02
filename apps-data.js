@@ -308,5 +308,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #16a34a 0%, #0891b2 52%, #14532d 100%)',
     accent: '#bbf7d0',
     features: ['Diet plans', 'Daily tick list', 'Body tracking', 'Excel export']
+  },
+  {
+    id: 'mood-voice-coach',
+    description: "Free speaking practice and expression tracker in your browser. Live smile and frown scores, photo summary, 60-second video practice with voice clarity, pace, filler words and tips.",
+    name: 'Mood & Voice Coach',
+    shortName: 'Mood & Voice',
+    tagline: 'Check your smile and practise speaking.',
+    genre: 'Education',
+    icon: 'MoodVoiceCoach/icon.svg',
+    emoji: '🎙️',
+    href: 'MoodVoiceCoach/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #7c3aed 0%, #0891b2 52%, #312e81 100%)',
+    accent: '#ddd6fe',
+    features: ['Expression scores', 'Speaking practice', 'Tips', 'Private']
   }
 ];
