@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1024">
+<title>Memory Trainer – Free Memory Games &amp; Brain Exercises | PlayMixGames</title>
+<meta name="description" content="Play free memory games online with Memory Trainer. Improve recall and focus with 6 brain exercises (number span, card pairs, spatial grid, names &amp; faces, word chain, sound sequence), a Mind Palace builder, and daily streaks. No sign-up required.">
+<meta name="keywords" content="memory trainer, memory games, free memory games online, brain training games, brain exercises, improve memory, mind palace app, working memory test, card matching game, spatial memory game">
+<link rel="canonical" href="https://playmixgames.in/MemoryTrainer/index.html">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Memory Trainer – Free Memory Games &amp; Brain Exercises">
+<meta property="og:description" content="Improve recall, focus, names, numbers and spatial memory with 6 free memory games and a Mind Palace builder. Play online in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playmixgames.in/MemoryTrainer/index.html">
+<meta property="og:image" content="https://playmixgames.in/MemoryTrainer/icon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Memory Trainer – Free Memory Games",
+  "description": "Free online memory trainer with 6 brain exercises, a visual Mind Palace builder, short memory lessons, and daily progress tracking.",
+  "url": "https://playmixgames.in/MemoryTrainer/index.html",
+  "image": "https://playmixgames.in/MemoryTrainer/icon.svg",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "PlayMixGames", "url": "https://playmixgames.in" }
+}
+</script>
+<script>window.PMG_DISABLE_FCM_AUTOPROMPT = true;</script>
+<script type="module" src="../analytics.js"></script>
+<script defer src="../ads.js"></script>
+<script defer src="../sidebar.js"></script>
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0f1024;
+  --surface: #181a36;
+  --surface2: #23264d;
+  --border: #323666;
+  --text: #f3f5ff;
+  --muted: #aeb3d8;
+  --acc: #38bdf8;
+  --acc2: #818cf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -15%, #272268 0, var(--bg) 38rem);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  background: var(--surface2);
+  padding: 9px 14px;
+  transition: transform .1s, background .15s, opacity .15s;
+}
+button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: default; transform: none; }
+button.primary {
+  background: linear-gradient(135deg, var(--acc2), var(--acc));
+  color: #081229;
+  font-weight: 800;
+}
+button.good { background: var(--ok); color: #052e20; font-weight: 800; }
+button.danger { background: rgba(248, 113, 113, .16); color: var(--bad); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 132px;
+}
+@media (min-width: 761px) {
+  body.pmg-sidebar-open .app-shell { margin-left: 280px; }
+  html body.pmg-sidebar-open #bottom-ad { left: calc(50% + 140px) !important; }
+}
+
+header.top-head {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(15, 16, 36, .92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.back-link { color: var(--muted); text-decoration: none; font-size: .8rem; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand img { width: 28px; height: 28px; border-radius: 8px; }
+.brand h1 { font-size: 1.05rem; margin: 0; letter-spacing: -.01em; }
+.head-stats { display: flex; align-items: center; gap: 6px; }
+.stat-pill {
+  font-size: .74rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.stat-pill.streak { color: var(--warn); border-color: rgba(251,191,36,.38); background: rgba(251,191,36,.1); }
+.stat-pill.lvl { color: var(--acc); border-color: rgba(56,189,248,.38); background: rgba(56,189,248,.1); }
+
+.view { padding: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.hero {
+  background: linear-gradient(135deg, rgba(67,56,202,.55), rgba(14,165,233,.28));
+  border-color: rgba(129,140,248,.48);
+}
+.hero h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.hero p { margin: 0 0 12px; color: #dbe2ff; font-size: .88rem; }
+.xp-track { height: 8px; background: rgba(255,255,255,.12); border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+.xp-fill { height: 100%; background: linear-gradient(90deg, var(--acc2), var(--acc)); transition: width .3s; }
+.muted { color: var(--muted); }
+.small { font-size: .8rem; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
+.section-head h3 { margin: 0; font-size: .98rem; }
+
+.daily-list { display: grid; gap: 8px; }
+.daily-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.daily-item.done { border-color: rgba(52,211,153,.55); background: rgba(52,211,153,.09); }
+.d-ico {
+  width: 40px; height: 40px; border-radius: 11px;
+  display: grid; place-items: center; font-size: 1.35rem;
+  background: rgba(255,255,255,.07); flex: none;
+}
+.d-mid { flex: 1; min-width: 0; }
+.d-mid b { display: block; font-size: .94rem; }
+.d-mid small { display: block; color: var(--muted); font-size: .78rem; }
+.d-tag { font-size: .74rem; font-weight: 800; color: var(--acc); white-space: nowrap; }
+.daily-item.done .d-tag { color: var(--ok); }
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 400px) { .games-grid { grid-template-columns: 1fr; } }
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px;
+}
+.game-tile:hover { background: var(--surface2); }
+.g-top { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.g-ico {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 1.4rem;
+}
+.g-best { font-size: .72rem; color: var(--warn); font-weight: 700; }
+.game-tile b { font-size: .95rem; }
+.game-tile small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.g-skill {
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(129,140,248,.16); color: #c7d2fe;
+}
+
+/* Active Game Arena */
+.arena-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.arena-meta { display: flex; gap: 8px; font-size: .82rem; font-weight: 700; }
+.arena-meta span { background: var(--surface2); padding: 4px 10px; border-radius: 999px; }
+.arena-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 14px;
+  text-align: center;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.big-display {
+  font-size: clamp(2rem, 9vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: .16em;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  min-width: 190px;
+}
+.input-lg {
+  width: min(100%, 280px);
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: .12em;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+/* Matrix Grid */
+.matrix { display: grid; gap: 7px; width: min(100%, 300px); margin: 0 auto; }
+.m-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 0;
+}
+.m-cell.lit { background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: #fff; box-shadow: 0 0 18px rgba(56,189,248,.5); }
+.m-cell.hit { background: var(--ok); border-color: #a7f3d0; }
+.m-cell.miss { background: var(--bad); border-color: #fecaca; }
+
+/* Card Pairs */
+.pairs-grid { display: grid; gap: 8px; width: min(100%, 360px); margin: 0 auto; }
+.pair-card {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #272b59, #1d2045);
+  border: 1px solid var(--border);
+  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.pair-card.open, .pair-card.matched {
+  background: var(--surface2);
+  border-color: var(--acc);
+}
+.pair-card.matched { border-color: var(--ok); background: rgba(52,211,153,.16); }
+
+/* Sequence Echo */
+.echo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 270px); margin: 0 auto; }
+.echo-pad { aspect-ratio: 1; border-radius: 20px; opacity: .72; border: 2px solid rgba(255,255,255,.15); font-weight: 900; font-size: 1.1rem; }
+.echo-pad.flash { opacity: 1; transform: scale(1.05); box-shadow: 0 0 28px currentColor; }
+.echo-0 { background: #ef4444; color: #ef4444; }
+.echo-1 { background: #3b82f6; color: #3b82f6; }
+.echo-2 { background: #10b981; color: #10b981; }
+.echo-3 { background: #f59e0b; color: #f59e0b; }
+
+/* Face Match */
+.face-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  width: min(100%, 280px);
+}
+.face-avatar {
+  width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px;
+  display: grid; place-items: center; font-size: 3rem;
+  border: 3px solid rgba(255,255,255,.22);
+}
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 340px); }
+.choice-btn { padding: 11px 10px; font-weight: 700; border: 1px solid var(--border); }
+.choice-btn.right { background: var(--ok); color: #052e20; border-color: var(--ok); }
+.choice-btn.wrong { background: var(--bad); color: #2b0606; border-color: var(--bad); }
+
+/* Word Chain */
+.word-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 440px; }
+.word-chip { padding: 8px 14px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); font-weight: 700; }
+.word-chip.picked { background: var(--acc); color: #081229; border-color: var(--acc); }
+.word-chip.right { background: var(--ok); color: #052e20; border-color: var(--ok); }
+.word-chip.wrong { background: var(--bad); color: #2b0606; border-color: var(--bad); }
+
+/* Mind Palace */
+.room-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.room-tabs::-webkit-scrollbar { display: none; }
+.room-tab { flex: none; padding: 7px 12px; border-radius: 999px; font-size: .82rem; border: 1px solid var(--border); background: var(--surface); }
+.room-tab.active { background: var(--acc); color: #081229; font-weight: 800; border-color: var(--acc); }
+.palace-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 8px 0 12px;
+  background: #141736;
+}
+.palace-stage svg { width: 100%; height: 100%; display: block; }
+.locus-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid; place-items: center;
+  font-weight: 900; font-size: .88rem;
+  background: #1e293b; color: #fff;
+  border: 2px solid #94a3b8;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+.locus-pin.filled { background: var(--acc); color: #081229; border-color: #fff; }
+.locus-pin.active { transform: translate(-50%, -50%) scale(1.18); border-color: var(--warn); }
+.loci-list { display: grid; gap: 7px; }
+.locus-row {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; text-align: left;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 9px 11px;
+}
+.locus-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: .8rem;
+  background: var(--surface); color: var(--acc); flex: none;
+}
+.locus-body { flex: 1; min-width: 0; }
+.locus-body b { display: block; font-size: .88rem; }
+.locus-body small { display: block; color: var(--muted); font-size: .76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Lessons & Stats */
+.lesson-card {
+  width: 100%; text-align: left;
+  display: flex; align-items: center; gap: 11px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 11px 12px; margin-bottom: 8px;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.stat-box b { display: block; font-size: 1.25rem; }
+.stat-box small { color: var(--muted); font-size: .72rem; }
+.week-bars { display: flex; align-items: flex-end; gap: 6px; height: 110px; padding-top: 8px; }
+.w-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.w-bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--acc), var(--acc2)); }
+.w-bar.zero { height: 3px !important; background: var(--border); }
+.w-col small { font-size: .68rem; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row.spread { justify-content: space-between; }
+
+/* Modal */
+.modal-bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 56px;
+  background: rgba(0,0,0,.68); z-index: 50;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px;
+}
+@media (min-width: 560px) { .modal-bg { align-items: center; } }
+.modal {
+  width: 100%; max-width: 460px; max-height: calc(100dvh - 80px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 16px;
+}
+.modal input, .modal textarea {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 10px; margin-top: 6px;
+}
+.modal label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
+
+/* Bottom Tabs + Bottom Ad */
+.tab-bar {
+  position: fixed; left: 0; right: 0; bottom: 52px; z-index: 20;
+  background: rgba(24, 26, 54, .97); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border); display: flex; justify-content: center;
+}
+.tab-inner { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 780px; }
+.tab-btn {
+  background: transparent; border-radius: 0; padding: 7px 2px;
+  font-size: .74rem; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.tab-btn span { font-size: 1.15rem; }
+.tab-btn.active { color: var(--acc); font-weight: 800; }
+
+#bottom-ad {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; min-height: 50px; display: flex; justify-content: center;
+  background: var(--bg); z-index: 60;
+}
+#toast {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  background: #1e293b; color: #fff; border: 1px solid var(--border);
+  border-radius: 999px; padding: 8px 14px; font-size: .84rem; z-index: 80;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-head">
+    <div class="head-top">
+      <div class="brand">
+        <a href="../index.html?tab=apps" class="back-link" aria-label="Back to Apps">← Apps</a>
+        <img src="icon.svg" alt="" width="28" height="28">
+        <h1>Memory Trainer</h1>
+      </div>
+      <div class="head-stats">
+        <span id="hdr-streak" class="stat-pill streak">🔥 0d</span>
+        <span id="hdr-level" class="stat-pill lvl">Lv 1</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="view-home" class="view">
+      <div class="card hero">
+        <h2 id="hero-title">Train Your Memory Daily</h2>
+        <p id="hero-sub">Build recall, focus, and your own Mind Palace. 100% free &amp; private on your device.</p>
+        <div class="row spread small">
+          <span id="xp-label">0 / 100 XP</span>
+          <span id="today-done-label">0 / 3 daily drills</span>
+        </div>
+        <div class="xp-track"><div id="xp-fill" class="xp-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="section-head">
+        <h3>Today's 3-Minute Workout</h3>
+        <button id="start-daily-btn" type="button" class="primary" style="padding:6px 12px;font-size:.8rem;">Start Next →</button>
+      </div>
+      <div id="daily-list" class="daily-list"></div>
+
+      <div class="section-head">
+        <h3>Quick Memory Guides</h3>
+      </div>
+      <div id="home-lessons"></div>
+    </section>
+
+    <!-- GAMES TAB -->
+    <section id="view-games" class="view" hidden>
+      <div id="games-hub">
+        <div class="section-head" style="margin-top:0;">
+          <h3>Memory Games</h3>
+          <span class="muted small">6 brain drills</span>
+        </div>
+        <div id="games-grid" class="games-grid"></div>
+      </div>
+      <div id="game-arena" hidden>
+        <div class="arena-head">
+          <button id="arena-back" type="button">← Games</button>
+          <div class="arena-meta">
+            <span id="arena-round">Round 1</span>
+            <span id="arena-score">0 pts</span>
+          </div>
+        </div>
+        <div id="arena-box" class="arena-box"></div>
+      </div>
+    </section>
+
+    <!-- MIND PALACE TAB -->
+    <section id="view-palace" class="view" hidden>
+      <div class="section-head" style="margin-top:0;">
+        <h3>🏛️ Virtual Mind Palace</h3>
+        <div class="row">
+          <button id="palace-sample-btn" type="button" style="padding:5px 10px;font-size:.78rem;">Load Sample</button>
+          <button id="palace-quiz-btn" type="button" class="primary" style="padding:5px 11px;font-size:.78rem;">Quiz Palace</button>
+        </div>
+      </div>
+      <p class="muted small" style="margin:0 0 8px;">Tap numbered spots to attach things you want to remember with a vivid mental picture.</p>
+      <div id="room-tabs" class="room-tabs"></div>
+      <div id="palace-stage" class="palace-stage"></div>
+      <div id="palace-quiz-box" class="card" hidden></div>
+      <div id="loci-list" class="loci-list"></div>
+    </section>
+
+    <!-- STATS & LESSONS TAB -->
+    <section id="view-stats" class="view" hidden>
+      <div class="stats-grid">
+        <div class="stat-box"><b id="st-played">0</b><small>Games Played</small></div>
+        <div class="stat-box"><b id="st-streak">0</b><small>Day Streak</small></div>
+        <div class="stat-box"><b id="st-xp">0</b><small>Total XP</small></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:.98rem;">Last 7 Days Activity</h3>
+        <small class="muted">Drills completed per day</small>
+        <div id="week-bars" class="week-bars"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:.98rem;">Best Scores</h3>
+        <div id="best-list" class="loci-list"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:.98rem;">Memory Techniques Library</h3>
+        <div id="all-lessons"></div>
+      </div>
+      <div class="card">
+        <div class="row spread">
+          <div>
+            <b style="display:block;font-size:.9rem;">🔒 100% Private on Device</b>
+            <small class="muted">All palaces, scores, and streaks stay in this browser.</small>
+          </div>
+          <button id="reset-btn" type="button" class="danger" style="font-size:.78rem;">Reset Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tab-bar" aria-label="Memory Trainer tabs">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="home" type="button"><span>🏠</span>Home</button>
+    <button class="tab-btn" data-tab="games" type="button"><span>🎮</span>Games</button>
+    <button class="tab-btn" data-tab="palace" type="button"><span>🏛️</span>Palace</button>
+    <button class="tab-btn" data-tab="stats" type="button"><span>📊</span>Stats</button>
+  </div>
+</nav>
+
+<div id="modal-bg" class="modal-bg" hidden>
+  <div id="modal-box" class="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="bottom-ad" class="pmg-bottom-ad" aria-label="Advertisement"></div>
+<script>document.addEventListener('DOMContentLoaded', () => { if (typeof prepSystem === 'function') prepSystem(); });</script>
+</body>
+</html>

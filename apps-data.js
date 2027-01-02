@@ -324,5 +324,21 @@ window.PMG_APPS = [
     gradient: 'linear-gradient(135deg, #7c3aed 0%, #0891b2 52%, #312e81 100%)',
     accent: '#ddd6fe',
     features: ['Expression scores', 'Speaking practice', 'Tips', 'Private']
+  },
+  {
+    id: 'memory-trainer',
+    description: "Free memory games and brain exercises online with Memory Trainer. Practice with 6 daily drills (Spatial Grid, Number Span, Card Pairs, Sequence Echo, Name & Face, Word Chain), build interactive Mind Palace rooms, read short memory guides and track your daily streak. Data stays on your device.",
+    name: 'Memory Trainer – Free Memory Games',
+    shortName: 'Memory Trainer',
+    tagline: '6 free memory games, Mind Palace & daily brain exercises.',
+    genre: 'Education',
+    icon: 'MemoryTrainer/icon.svg',
+    emoji: '🧠',
+    href: 'MemoryTrainer/index.html',
+    badge: 'new',
+    price: 'Free',
+    gradient: 'linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #0ea5e9 100%)',
+    accent: '#38bdf8',
+    features: ['6 memory games', 'Mind Palace builder', 'Short guides', 'Daily streak & XP']
   }
 ];
